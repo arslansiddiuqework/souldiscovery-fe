@@ -122,7 +122,7 @@ export function TaskRunner({ task, open, onClose, onComplete }: TaskRunnerProps)
           <DialogTitle className="font-display text-xl">
             {task.title}
           </DialogTitle>
-          <DialogDescription className="text-[#927C8B]">
+          <DialogDescription className="text-[#806A79]">
             {task.description} · about {task.estimatedMinutes} min. You can leave
             whenever you want. This does not diagnose or treat a condition.
           </DialogDescription>
@@ -139,7 +139,7 @@ export function TaskRunner({ task, open, onClose, onComplete }: TaskRunnerProps)
             <MoodForm onSuccess={() => finish()} />
             <Button
               variant="ghost"
-              className="w-full text-[#927C8B]"
+              className="w-full text-[#806A79]"
               onClick={() => finish({ notes: "Check-in acknowledged" })}
             >
               Mark check-in complete
@@ -193,9 +193,9 @@ export function TaskRunner({ task, open, onClose, onComplete }: TaskRunnerProps)
                     ? "Keep it brief and general — no names or private details required."
                     : "Write freely. Nothing has to be polished."
               }
-              className="w-full resize-none rounded-2xl border border-[#EADCE5] bg-white px-4 py-3 text-sm text-[#49263D] outline-none placeholder:text-[#927C8B] focus:border-[#B74783]/40"
+              className="w-full resize-none rounded-2xl border border-[#EADCE5] bg-white px-4 py-3 text-sm text-[#49263D] outline-none placeholder:text-[#806A79] focus:border-[#B74783]/40"
             />
-            <p className="text-xs text-[#927C8B]">
+            <p className="text-xs text-[#806A79]">
               Optional notes stay on your device/account. Avoid logging anything you
               would not want stored.
             </p>
@@ -215,7 +215,7 @@ export function TaskRunner({ task, open, onClose, onComplete }: TaskRunnerProps)
             <div className="overflow-hidden rounded-[18px] border border-[#EEDCE9] bg-[#FCF8FC] p-2">
               <BreathingGame longerExhale={/exhale|pause/i.test(task.title)} />
             </div>
-            <p className="text-xs text-[#927C8B]">
+            <p className="text-xs text-[#806A79]">
               Stop anytime if breath focus feels uncomfortable. Breathing is not
               enough if you fear harm — move to safety and seek urgent local help.
               This does not treat medical conditions.
@@ -246,7 +246,7 @@ export function TaskRunner({ task, open, onClose, onComplete }: TaskRunnerProps)
               </span>
             </div>
             <Progress value={timerProgress} className="h-1.5" />
-            <p className="text-sm text-[#927C8B]">
+            <p className="text-sm text-[#806A79]">
               {timerDone
                 ? "Session complete — well done."
                 : "Stay with your breath. Let thoughts pass without chasing them."}
@@ -308,7 +308,7 @@ export function TaskRunner({ task, open, onClose, onComplete }: TaskRunnerProps)
         <Button
           type="button"
           variant="ghost"
-          className="w-full text-[#927C8B]"
+          className="w-full text-[#806A79]"
           onClick={leave}
           disabled={saving}
         >
@@ -344,7 +344,7 @@ export function taskIcon(type: PlanTask["type"]) {
 
 export function TaskTypeBadge({ type }: { type: PlanTask["type"] }) {
   return (
-    <span className="text-[10px] font-semibold uppercase tracking-[0.08em] text-[#927C8B]">
+    <span className="text-[10px] font-semibold uppercase tracking-[0.08em] text-[#806A79]">
       {TASK_TYPE_LABELS[type]}
     </span>
   );

@@ -349,7 +349,7 @@ export default function ProfilePage() {
         <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
           <Link
             href="/dashboard"
-            className="inline-flex items-center gap-2 text-sm font-semibold text-[#927C8B] transition-colors hover:text-[#49263D]"
+            className="inline-flex items-center gap-2 text-sm font-semibold text-[#806A79] transition-colors hover:text-[#49263D]"
           >
             <ArrowLeft className="h-4 w-4" />
             Back to Dashboard
@@ -418,14 +418,14 @@ export default function ProfilePage() {
                       <span
                         className={cn(
                           "mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl",
-                          active ? "bg-[#FFF0F7] text-[#B74783]" : "bg-white text-[#927C8B]"
+                          active ? "bg-[#FFF0F7] text-[#B74783]" : "bg-white text-[#806A79]"
                         )}
                       >
                         <Icon className="h-4 w-4" />
                       </span>
                       <span className="min-w-0">
                         <span className="block text-sm font-bold">{tab.label}</span>
-                        <span className="mt-0.5 block text-xs text-[#927C8B]">
+                        <span className="mt-0.5 block text-xs text-[#806A79]">
                           {tab.description}
                         </span>
                       </span>
@@ -453,7 +453,7 @@ export default function ProfilePage() {
                               onError={() => setProfileImage("")}
                             />
                           ) : (
-                            <UserIcon className="h-12 w-12 text-[#927C8B]" />
+                            <UserIcon className="h-12 w-12 text-[#806A79]" />
                           )}
                           {(isUploading || isDeleting) && (
                             <div className="absolute inset-0 flex items-center justify-center bg-black/50">
@@ -500,7 +500,7 @@ export default function ProfilePage() {
                           disabled={isUploading || isDeleting}
                         />
                       </div>
-                      <p className="text-center text-xs text-[#927C8B]">
+                      <p className="text-center text-xs text-[#806A79]">
                         Upload a photo
                       </p>
                     </div>
@@ -602,7 +602,7 @@ export default function ProfilePage() {
                       </div>
                       <div className="text-center">
                         <p className="text-sm font-semibold text-[#49263D]">AI Avatar</p>
-                        <p className="text-xs text-[#927C8B]">Custom companion look</p>
+                        <p className="text-xs text-[#806A79]">Custom companion look</p>
                       </div>
                     </div>
 
@@ -661,7 +661,7 @@ export default function ProfilePage() {
                         <div className="space-y-2 sm:col-span-2">
                           <Label>Voice</Label>
                           {aiVoice && (
-                            <p className="flex items-center gap-1.5 text-xs text-[#927C8B]">
+                            <p className="flex items-center gap-1.5 text-xs text-[#806A79]">
                               <Check className="h-3.5 w-3.5 text-green-500" />
                               Selected:{" "}
                               <strong>
@@ -750,9 +750,9 @@ export default function ProfilePage() {
                           </p>
                         </div>
                       </div>
-                      <ChevronRight className="h-5 w-5 shrink-0 text-[#927C8B] transition group-hover:translate-x-0.5 group-hover:text-[#B74783]" />
+                      <ChevronRight className="h-5 w-5 shrink-0 text-[#806A79] transition group-hover:translate-x-0.5 group-hover:text-[#B74783]" />
                     </Link>
-                    <p className="text-xs leading-relaxed text-[#927C8B]">
+                    <p className="text-xs leading-relaxed text-[#806A79]">
                       These settings stay free and available anytime. They are separate from
                       optional psychologist consultations.
                     </p>

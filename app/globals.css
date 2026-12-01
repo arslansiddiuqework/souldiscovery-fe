@@ -38,7 +38,7 @@
     /* Typography */
     --color-text-primary: #49263D;
     --color-text-secondary: #795A70;
-    --color-text-muted: #927C8B;
+    --color-text-muted: #806A79;
     --color-cta-bg: #B74783;
     --color-cta-text: #FFFFFF;
 
@@ -113,7 +113,7 @@
     --secondary: 340 70% 96%;
     --secondary-foreground: 328 32% 22%;
     --muted: 340 40% 96%;
-    --muted-foreground: 325 12% 52%;
+    --muted-foreground: 319 9% 46%; /* #806A79, ~4.9:1 on white (WCAG AA) */
     --accent: 328 48% 50%;
     --accent-foreground: 0 0% 100%;
     --destructive: 348 68% 42%;

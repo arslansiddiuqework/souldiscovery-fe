@@ -127,6 +127,7 @@ export function ForestGame() {
           <Button
             variant="outline"
             size="icon"
+            aria-label={isPlaying ? "Pause" : "Play"}
             onClick={togglePlay}
             className="rounded-full"
           >

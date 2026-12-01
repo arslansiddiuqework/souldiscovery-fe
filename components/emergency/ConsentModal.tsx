@@ -41,7 +41,7 @@ export function ConsentModal({ onAccept, onClose }: Props) {
           className="absolute right-4 top-4 rounded-full p-2 transition-colors hover:bg-[#FFF0F6] disabled:opacity-50"
           aria-label="Close"
         >
-          <X className="h-4 w-4 text-[#927C8B]" />
+          <X className="h-4 w-4 text-[#806A79]" />
         </button>
 
         <div className="mb-4 flex justify-center">
@@ -57,7 +57,7 @@ export function ConsentModal({ onAccept, onClose }: Props) {
           Emergency Escalation Consent
         </h2>
 
-        <div className="my-6 space-y-4 text-justify text-sm leading-relaxed text-[#927C8B]">
+        <div className="my-6 space-y-4 text-justify text-sm leading-relaxed text-[#806A79]">
           <p>
             Soul Discovery is an AI wellness assistant, not a medical device or
             professional crisis service.

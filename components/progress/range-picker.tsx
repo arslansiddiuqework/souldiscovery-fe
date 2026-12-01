@@ -25,7 +25,7 @@ export function RangePicker({
 
   return (
     <div className="flex min-w-0 shrink-0 items-center gap-2">
-      <p className="hidden text-[11px] font-medium text-[#957F94] sm:block">{periodLabel}</p>
+      <p className="hidden text-[11px] font-medium text-[#826A80] sm:block">{periodLabel}</p>
       <div
         role="radiogroup"
         aria-label={`${windowLabel}. ${periodLabel}. Dates use your local time.`}

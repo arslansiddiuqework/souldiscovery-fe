@@ -67,7 +67,7 @@ export function DailyMoodCheckIn({
   return (
     <div className={cn("min-w-0", compact && "w-full")}>
       <div className="mb-1.5 flex items-center justify-between gap-2">
-        <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-[#927C8B]">
+        <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-[#806A79]">
           How are you feeling?
         </p>
         {saving ? (

@@ -15,11 +15,11 @@ export function CalmBreathingExperience({ onClose }: Props) {
     return (
       <div className="space-y-4 pt-2">
         <h3 className="text-xl font-bold text-[#512943]">Calm Breathing</h3>
-        <p className="text-sm leading-relaxed text-[#957F94]">
+        <p className="text-sm leading-relaxed text-[#826A80]">
           A gentle guided breathing exercise lasting about 2–5 minutes. Follow
           the visual pace at a comfortable speed. You can stop anytime.
         </p>
-        <p className="text-xs leading-relaxed text-[#957F94]">
+        <p className="text-xs leading-relaxed text-[#826A80]">
           If breath-focused exercises feel uncomfortable, try grounding instead
           or simply rest. This practice does not claim to stop panic or treat
           medical conditions.

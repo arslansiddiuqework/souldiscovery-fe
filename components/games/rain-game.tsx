@@ -172,6 +172,7 @@ export function RainGame() {
           <Button
             variant="outline"
             size="icon"
+            aria-label={isPlaying ? "Pause" : "Play"}
             onClick={togglePlay}
             className="rounded-full border-indigo-400/40 hover:bg-indigo-500/10"
           >

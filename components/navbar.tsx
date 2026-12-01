@@ -134,7 +134,7 @@ export function Navbar() {
           compiled.push({
             id: "cooldown",
             title: "Recovery Cooldown Active",
-            message: `Your clinical cooldown is active until ${new Date(
+            message: `Your safety-alert cooldown is active until ${new Date(
               statusData.cooldownExpiresAt
             ).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}.`,
             type: "SAFETY",
@@ -152,10 +152,16 @@ export function Navbar() {
           });
         }
 
+        // The API responds with { success, data: MoodEntry[] }.
+        const moodEntries: any[] = Array.isArray(moodData)
+          ? moodData
+          : Array.isArray(moodData?.data)
+            ? moodData.data
+            : [];
         let loggedToday = false;
-        if (moodData?.length > 0) {
+        if (moodEntries.length > 0) {
           const last = new Date(
-            moodData[0].timestamp || moodData[0].createdAt
+            moodEntries[0].timestamp || moodEntries[0].createdAt
           ).toDateString();
           loggedToday = last === new Date().toDateString();
         }
@@ -461,7 +467,7 @@ export function Navbar() {
                         </div>
                         <div className="max-h-72 overflow-y-auto">
                           {notifications.length === 0 ? (
-                            <div className="px-4 py-8 text-center text-sm text-[#927C8B]">
+                            <div className="px-4 py-8 text-center text-sm text-[#806A79]">
                               <CheckCircle2 className="mx-auto mb-2 h-7 w-7 opacity-40" />
                               All caught up
                             </div>
@@ -488,7 +494,7 @@ export function Navbar() {
                                     <p className="text-sm font-semibold text-[#49263D]">
                                       {notif.title}
                                     </p>
-                                    <p className="mt-0.5 line-clamp-2 text-xs text-[#927C8B]">
+                                    <p className="mt-0.5 line-clamp-2 text-xs text-[#806A79]">
                                       {notif.message}
                                     </p>
                                   </div>
@@ -566,6 +572,8 @@ export function Navbar() {
             <button
               type="button"
               aria-label={mobileOpen ? "Close menu" : "Open menu"}
+              aria-expanded={mobileOpen}
+              aria-controls="mobile-nav-menu"
               onClick={() => setMobileOpen((v) => !v)}
               className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-[#49263D]"
             >
@@ -578,6 +586,7 @@ export function Navbar() {
       <AnimatePresence>
         {mobileOpen && (
           <motion.div
+            id="mobile-nav-menu"
             initial={{ opacity: 0, y: -8 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
@@ -593,7 +602,7 @@ export function Navbar() {
                   onClick={closeMobile}
                   className={cn(
                     "rounded-xl px-4 py-3 text-[15px] font-semibold text-[#795A70] transition hover:bg-[#FFF0F6] hover:text-[#49263D]",
-                    pathname === item.href && "bg-white/5 text-[#49263D]"
+                    pathname === item.href && "bg-[#FFF0F6] text-[#49263D]"
                   )}
                 >
                   {item.label}
@@ -638,7 +647,7 @@ export function Navbar() {
                     Progress
                   </Link>
                   <div className="my-1 border-t border-[#EADCE5]" />
-                  <p className="px-4 pb-1 pt-2 text-[11px] font-bold uppercase tracking-[0.12em] text-[#927C8B]">
+                  <p className="px-4 pb-1 pt-2 text-[11px] font-bold uppercase tracking-[0.12em] text-[#806A79]">
                     Profile
                   </p>
                   <Link

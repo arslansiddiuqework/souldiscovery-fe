@@ -55,7 +55,7 @@ export function PlanRoadmap({ plan, onTaskClick }: PlanRoadmapProps) {
               {plan.durationDays} days · {plan.weeks.length}{" "}
               {plan.weeks.length === 1 ? "week" : "weeks"}
             </h2>
-            <p className="mt-1.5 inline-flex items-center gap-1.5 text-[12px] text-[#927C8B]">
+            <p className="mt-1.5 inline-flex items-center gap-1.5 text-[12px] text-[#806A79]">
               <Clock3 className="h-3.5 w-3.5 text-[#B74783]" />
               About {dailyMinutesLabel(plan)} a day · Day {currentDay} of{" "}
               {plan.durationDays}
@@ -89,7 +89,7 @@ export function PlanRoadmap({ plan, onTaskClick }: PlanRoadmapProps) {
                 <span
                   className={cn(
                     "mt-0.5 block text-[11px] tabular-nums",
-                    selected ? "text-white/80" : "text-[#927C8B]"
+                    selected ? "text-white/80" : "text-[#806A79]"
                   )}
                 >
                   {done} of {weekDays} days · {weekPercent}%
@@ -108,7 +108,7 @@ export function PlanRoadmap({ plan, onTaskClick }: PlanRoadmapProps) {
                 Week {activeWeek.weekNumber}
                 {weekTitle ? ` — ${weekTitle}` : ""}
               </p>
-              <p className="mt-0.5 text-[12px] text-[#927C8B]">
+              <p className="mt-0.5 text-[12px] text-[#806A79]">
                 {activeWeek.days.length} days · {activeWeek.focus}
               </p>
             </div>
@@ -162,7 +162,7 @@ export function PlanRoadmap({ plan, onTaskClick }: PlanRoadmapProps) {
                             {day.theme}
                           </p>
                         </div>
-                        <span className="shrink-0 text-[11px] font-medium tabular-nums text-[#927C8B]">
+                        <span className="shrink-0 text-[11px] font-medium tabular-nums text-[#806A79]">
                           {dayDone}/{day.tasks.length}
                         </span>
                       </div>
@@ -195,7 +195,7 @@ export function PlanRoadmap({ plan, onTaskClick }: PlanRoadmapProps) {
                                 >
                                   {task.title}
                                 </span>
-                                <span className="text-[11px] text-[#927C8B]">
+                                <span className="text-[11px] text-[#806A79]">
                                   {task.estimatedMinutes}m
                                 </span>
                               </button>

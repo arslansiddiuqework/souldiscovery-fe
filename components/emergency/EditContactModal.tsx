@@ -89,7 +89,7 @@ export function EditContactModal({ initialData, onEdit, onClose }: Props) {
           className="absolute top-4 right-4 p-2 rounded-full hover:bg-[#FFF0F6] transition-colors"
           aria-label="Close"
         >
-          <X className="w-4 h-4 text-[#927C8B]" />
+          <X className="w-4 h-4 text-[#806A79]" />
         </button>
 
         <h2 className="text-xl font-bold mb-6 tracking-tight">Edit Emergency Contact</h2>
@@ -102,9 +102,9 @@ export function EditContactModal({ initialData, onEdit, onClose }: Props) {
 
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
-            <label className="block text-sm font-medium mb-1.5 text-[#927C8B]">Full Name</label>
+            <label className="block text-sm font-medium mb-1.5 text-[#806A79]">Full Name</label>
             <div className="relative">
-              <User className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#927C8B]/60" />
+              <User className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#806A79]/60" />
               <input
                 type="text"
                 value={name}
@@ -116,9 +116,9 @@ export function EditContactModal({ initialData, onEdit, onClose }: Props) {
           </div>
 
           <div>
-            <label className="block text-sm font-medium mb-1.5 text-[#927C8B]">Relationship</label>
+            <label className="block text-sm font-medium mb-1.5 text-[#806A79]">Relationship</label>
             <div className="relative">
-              <Heart className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#927C8B]/60" />
+              <Heart className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#806A79]/60" />
               <input
                 type="text"
                 value={relationship}
@@ -130,7 +130,7 @@ export function EditContactModal({ initialData, onEdit, onClose }: Props) {
           </div>
 
           <div>
-            <label className="block text-sm font-medium mb-1.5 text-[#927C8B]">Preferred Emergency Method</label>
+            <label className="block text-sm font-medium mb-1.5 text-[#806A79]">Preferred Emergency Method</label>
             <div className="flex p-1 rounded-xl bg-[#FFF0F6] border border-[#EADCE5]">
               {(["phone", "whatsapp", "both"] as const).map((method) => (
                 <button
@@ -140,7 +140,7 @@ export function EditContactModal({ initialData, onEdit, onClose }: Props) {
                   className={`flex-1 py-1.5 text-sm font-medium rounded-lg transition-all ${
                     preferredContactMethod === method
                       ? "bg-[#FFF0F6] text-[#D9B8F5] shadow-sm"
-                      : "text-[#927C8B] hover:text-[#49263D]"
+                      : "text-[#806A79] hover:text-[#49263D]"
                   }`}
                 >
                   {method === "phone" ? "SMS (phone)" : method === "whatsapp" ? "SMS (alt number)" : "Both numbers"}
@@ -151,7 +151,7 @@ export function EditContactModal({ initialData, onEdit, onClose }: Props) {
 
           {(preferredContactMethod === "phone" || preferredContactMethod === "both") && (
             <div>
-              <label className="block text-sm font-medium mb-1.5 text-[#927C8B]">Phone Number (Voice Calls)</label>
+              <label className="block text-sm font-medium mb-1.5 text-[#806A79]">Phone Number (Voice Calls)</label>
               <div className="w-full px-4 py-2.5 rounded-xl border border-[#EADCE5] bg-white focus-within:ring-2 focus-within:ring-[#B74783]/30 focus-within:border-[rgba(183,71,131,0.55)] transition-shadow phone-input-wrapper">
                 <PhoneInput
                   placeholder="Enter phone number"
@@ -167,7 +167,7 @@ export function EditContactModal({ initialData, onEdit, onClose }: Props) {
 
           {(preferredContactMethod === "whatsapp" || preferredContactMethod === "both") && (
             <div>
-              <label className="block text-sm font-medium mb-1.5 text-[#927C8B]">WhatsApp Number</label>
+              <label className="block text-sm font-medium mb-1.5 text-[#806A79]">WhatsApp Number</label>
               <div className="w-full px-4 py-2.5 rounded-xl border border-[#EADCE5] bg-white focus-within:ring-2 focus-within:ring-[#B74783]/30 focus-within:border-[rgba(183,71,131,0.55)] transition-shadow phone-input-wrapper">
                 <PhoneInput
                   placeholder="Enter WhatsApp number"

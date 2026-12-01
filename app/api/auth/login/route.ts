@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getBackendUrl } from "@/lib/getBackendUrl";
+import { clientIpHeaders } from "@/lib/clientIpHeaders";
 
 export async function POST(req: NextRequest) {
   const body = await req.json();
@@ -8,7 +9,7 @@ export async function POST(req: NextRequest) {
     const API_URL = getBackendUrl();
     const res = await fetch(`${API_URL}/auth/login`, {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers: { "Content-Type": "application/json", ...clientIpHeaders(req) },
       body: JSON.stringify(body),
     });
     const data = await res.json();

@@ -85,7 +85,7 @@ export function MySessions({
               <p className="font-display text-base font-bold tracking-tight text-[#49263D]">
                 My sessions
               </p>
-              <p className="text-[11px] font-medium text-[#927C8B]">
+              <p className="text-[11px] font-medium text-[#806A79]">
                 Professional care · {counts[tab]} {tab}
               </p>
             </div>
@@ -102,7 +102,7 @@ export function MySessions({
                     "rounded-full px-3 py-1.5 text-[10px] font-bold capitalize transition",
                     tab === t
                       ? "bg-white text-[#49263D] shadow-[0_4px_10px_rgba(123,57,98,0.12)]"
-                      : "text-[#927C8B] hover:text-[#795A70]"
+                      : "text-[#806A79] hover:text-[#795A70]"
                   )}
                 >
                   {t}
@@ -131,7 +131,7 @@ export function MySessions({
               <p className="font-display text-sm font-bold text-[#49263D]">
                 Nothing {tab} yet
               </p>
-              <p className="mt-1 max-w-[240px] text-[12px] leading-relaxed text-[#927C8B]">
+              <p className="mt-1 max-w-[240px] text-[12px] leading-relaxed text-[#806A79]">
                 Book a psychologist and your sessions will land here.
               </p>
               {/* Reserve CTA space on every tab so height stays stable */}
@@ -167,7 +167,7 @@ export function MySessions({
                     <p className="truncate text-sm font-bold text-[#49263D]">
                       {session.psychologistName}
                     </p>
-                    <p className="mt-0.5 text-[11px] font-medium text-[#927C8B]">
+                    <p className="mt-0.5 text-[11px] font-medium text-[#806A79]">
                       {format(parseISO(session.date), "EEE, MMM d")} ·{" "}
                       {session.time}
                     </p>
@@ -216,7 +216,7 @@ export function MySessions({
                 "rounded-full border px-3.5 py-1.5 text-xs font-semibold capitalize transition",
                 tab === t
                   ? "border-[#B74783]/40 bg-[rgba(183,71,131,0.14)] text-[#49263D]"
-                  : "border-[#EADCE5] text-[#927C8B] hover:bg-white"
+                  : "border-[#EADCE5] text-[#806A79] hover:bg-white"
               )}
             >
               {t}
@@ -226,7 +226,7 @@ export function MySessions({
       </CardHeader>
       <CardContent className="space-y-3">
         {filtered.length === 0 ? (
-          <div className="rounded-2xl border border-dashed border-[#EADCE5] px-4 py-10 text-center text-sm text-[#927C8B]">
+          <div className="rounded-2xl border border-dashed border-[#EADCE5] px-4 py-10 text-center text-sm text-[#806A79]">
             No {tab} sessions yet.
           </div>
         ) : (
@@ -271,7 +271,7 @@ function SessionCard({
             <p className="font-display text-sm font-semibold text-[#49263D]">
               {session.psychologistName}
             </p>
-            <p className="mt-0.5 text-xs text-[#927C8B]">
+            <p className="mt-0.5 text-xs text-[#806A79]">
               Psychologist Session · ${session.priceUsd}
             </p>
           </div>
@@ -301,7 +301,7 @@ function SessionCard({
       </div>
 
       {(session.reason || session.notes) && (
-        <div className="mt-3 flex gap-2 rounded-xl border border-[#EADCE5] bg-white/[0.02] px-3 py-2.5 text-xs text-[#927C8B]">
+        <div className="mt-3 flex gap-2 rounded-xl border border-[#EADCE5] bg-white/[0.02] px-3 py-2.5 text-xs text-[#806A79]">
           <FileText className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#B74783]" />
           <span>
             {session.reason}
@@ -315,7 +315,7 @@ function SessionCard({
           <Button
             variant="ghost"
             size="sm"
-            className="text-[#927C8B]"
+            className="text-[#806A79]"
             onClick={onCancel}
           >
             Cancel session
@@ -336,10 +336,10 @@ function Meta({
   value: string;
 }) {
   return (
-    <div className="flex items-center gap-2 text-xs text-[#927C8B]">
+    <div className="flex items-center gap-2 text-xs text-[#806A79]">
       <Icon className="h-3.5 w-3.5 text-[#B74783]" />
       <span>
-        <span className="text-[#927C8B]">{label}: </span>
+        <span className="text-[#806A79]">{label}: </span>
         {value}
       </span>
     </div>

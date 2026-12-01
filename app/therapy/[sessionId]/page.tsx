@@ -110,7 +110,7 @@ const MARKDOWN_BASE =
 
 const MARKDOWN_ASSISTANT =
   "text-[#49263D] [&_a]:text-[#D9B8F5] [&_code]:bg-[#B74783]/15 [&_code]:text-[#D9B8F5] " +
-  "[&_pre]:bg-white [&_blockquote]:border-[#B74783]/30 [&_blockquote]:text-[#927C8B] " +
+  "[&_pre]:bg-white [&_blockquote]:border-[#B74783]/30 [&_blockquote]:text-[#806A79] " +
   "[&_hr]:border-[#EADCE5]";
 
 const MARKDOWN_USER =
@@ -502,7 +502,7 @@ export default function TherapyPage() {
               <p className="font-display text-lg font-semibold tracking-tight text-[#49263D]">
                 Preparing your session
               </p>
-              <p className="text-sm text-[#927C8B]">
+              <p className="text-sm text-[#806A79]">
                 Setting up a calm, private space…
               </p>
             </div>
@@ -660,6 +660,7 @@ export default function TherapyPage() {
               <Button
                 variant="ghost"
                 size="icon"
+                aria-label="Close conversation list"
                 onClick={() => setIsSidebarOpen(false)}
                 className="h-8 w-8 rounded-xl text-[#49263D]/70 lg:hidden"
                 title="Close sidebar"
@@ -705,7 +706,7 @@ export default function TherapyPage() {
                   <p className="font-display text-sm font-semibold text-[#49263D]">
                     No conversations yet
                   </p>
-                  <p className="text-xs leading-relaxed text-[#927C8B]">
+                  <p className="text-xs leading-relaxed text-[#806A79]">
                     Start a new chat and it will appear here.
                   </p>
                 </div>
@@ -747,6 +748,7 @@ export default function TherapyPage() {
                     <Button
                       variant="ghost"
                       size="icon"
+                      aria-label="Delete conversation"
                       className="h-7 w-7 shrink-0 rounded-lg text-muted-foreground opacity-0 transition-opacity hover:bg-destructive/10 hover:text-destructive focus-visible:opacity-100 group-hover:opacity-100 lg:opacity-0"
                       onClick={(e) => handleDeleteSession(e, session.sessionId)}
                       title="Delete session"
@@ -754,7 +756,7 @@ export default function TherapyPage() {
                       <Trash2 className="h-3.5 w-3.5" />
                     </Button>
                   </div>
-                  <p className="line-clamp-1 break-words pl-9 text-[11px] leading-relaxed text-[#927C8B]">
+                  <p className="line-clamp-1 break-words pl-9 text-[11px] leading-relaxed text-[#806A79]">
                     {session.messages[session.messages.length - 1]?.content ||
                       "No messages yet"}
                   </p>
@@ -762,7 +764,7 @@ export default function TherapyPage() {
                     <span className="text-[10px] font-medium text-[#B74783]/70">
                       {session.messageCount || 0} msgs
                     </span>
-                    <span className="shrink-0 text-[10px] text-[#927C8B]">
+                    <span className="shrink-0 text-[10px] text-[#806A79]">
                       {formatDistanceToNow(new Date(session.updatedAt), {
                         addSuffix: true,
                       })}
@@ -800,6 +802,7 @@ export default function TherapyPage() {
               <Button
                 variant="ghost"
                 size="icon"
+                aria-label="Open conversation list"
                 className="h-9 w-9 shrink-0 rounded-xl bg-white/70 text-[#49263D] ring-1 ring-[#EADCE5] lg:hidden"
                 onClick={() => setIsSidebarOpen(true)}
                 title="Open chat sessions"
@@ -816,7 +819,7 @@ export default function TherapyPage() {
                 <h2 className="truncate font-display text-[15px] font-bold tracking-tight text-[#49263D] sm:text-base">
                   {currentTitle}
                 </h2>
-                <p className="mt-0.5 flex items-center gap-1.5 text-xs text-[#927C8B]">
+                <p className="mt-0.5 flex items-center gap-1.5 text-xs text-[#806A79]">
                   <span className="inline-flex items-center gap-1 font-medium text-[#B74783]">
                     <span className="h-1.5 w-1.5 rounded-full bg-success" />
                     Online
@@ -886,7 +889,7 @@ export default function TherapyPage() {
                     How can I{" "}
                     <span className="text-gradient-brand">help</span> today?
                   </h1>
-                  <p className="mt-3 max-w-md text-[15px] leading-relaxed text-[#927C8B]">
+                  <p className="mt-3 max-w-md text-[15px] leading-relaxed text-[#806A79]">
                     Share what&apos;s on your mind, or pick a prompt to begin.
                   </p>
                 </motion.div>
@@ -1048,7 +1051,7 @@ export default function TherapyPage() {
                             />
                           ))}
                         </div>
-                        <p className="text-xs font-medium text-[#927C8B]">
+                        <p className="text-xs font-medium text-[#806A79]">
                           {COMPANION_NAME} is thinking…
                         </p>
                       </div>
@@ -1081,7 +1084,7 @@ export default function TherapyPage() {
                   }
                   className={cn(
                     "max-h-[180px] min-h-[44px] flex-1 resize-none border-0 bg-transparent py-2.5 text-[15px] leading-relaxed text-[#49263D] shadow-none outline-none ring-0",
-                    "placeholder:text-[#927C8B]",
+                    "placeholder:text-[#806A79]",
                     "focus:border-0 focus:outline-none focus:ring-0 focus:!shadow-none",
                     "focus-visible:border-0 focus-visible:outline-none focus-visible:ring-0 focus-visible:!shadow-none",
                     (isTyping || isChatPaused || isSessionLocked) &&
@@ -1099,6 +1102,7 @@ export default function TherapyPage() {
                 <Button
                   type="submit"
                   size="icon"
+                  aria-label="Send message"
                   className={cn(
                     "mb-0.5 h-10 w-10 shrink-0 rounded-2xl transition-all duration-200",
                     message.trim() && !isTyping && !isChatPaused && !isSessionLocked
@@ -1121,7 +1125,7 @@ export default function TherapyPage() {
                 </Button>
               </div>
             </form>
-            <p className="mt-2 text-center text-[11px] text-[#927C8B]">
+            <p className="mt-2 text-center text-[11px] text-[#806A79]">
               Enter to send · Shift + Enter for a new line
             </p>
           </div>

@@ -137,7 +137,7 @@ export function HelpMeChoose({
                       "flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-[11px] font-bold",
                       active || done
                         ? "bg-[#B74783] text-white"
-                        : "bg-[#FFF0F6] text-[#927C8B] ring-1 ring-[#EADCE5]"
+                        : "bg-[#FFF0F6] text-[#806A79] ring-1 ring-[#EADCE5]"
                     )}
                   >
                     {done && !active ? <Check className="h-3.5 w-3.5" /> : i + 1}
@@ -182,7 +182,7 @@ export function HelpMeChoose({
                       <span className="block text-sm font-bold text-[#49263D]">
                         {f.title}
                       </span>
-                      <span className="mt-0.5 block text-xs leading-relaxed text-[#927C8B]">
+                      <span className="mt-0.5 block text-xs leading-relaxed text-[#806A79]">
                         {f.description}
                       </span>
                     </span>
@@ -208,7 +208,7 @@ export function HelpMeChoose({
                   <span className="block text-sm font-bold text-[#49263D]">
                     Not sure yet
                   </span>
-                  <span className="mt-0.5 block text-xs leading-relaxed text-[#927C8B]">
+                  <span className="mt-0.5 block text-xs leading-relaxed text-[#806A79]">
                     Get a gentle starting suggestion from available reflections.
                   </span>
                 </span>
@@ -241,7 +241,7 @@ export function HelpMeChoose({
                       <span className="block text-sm font-bold text-[#49263D]">
                         {opt.label}
                       </span>
-                      <span className="mt-0.5 block text-xs text-[#927C8B]">
+                      <span className="mt-0.5 block text-xs text-[#806A79]">
                         {opt.hint}
                       </span>
                     </span>
@@ -258,7 +258,7 @@ export function HelpMeChoose({
                   <p className="font-display text-sm font-semibold text-[#49263D]">
                     No matching assessments right now
                   </p>
-                  <p className="mt-1 text-xs text-[#927C8B]">
+                  <p className="mt-1 text-xs text-[#806A79]">
                     Browse the full library to explore what is available.
                   </p>
                   <button
@@ -294,7 +294,7 @@ export function HelpMeChoose({
                         <p className="mt-1 text-xs leading-relaxed text-[#795A70]">
                           {reason}
                         </p>
-                        <p className="mt-2 text-[11px] font-medium text-[#927C8B]">
+                        <p className="mt-2 text-[11px] font-medium text-[#806A79]">
                           About {assessment.estimatedMinutes} min
                           {assessment.questionCount > 0
                             ? ` · ${assessment.questionCount} questions`
@@ -335,7 +335,7 @@ export function HelpMeChoose({
               <button
                 type="button"
                 onClick={() => onOpenChange(false)}
-                className="inline-flex h-9 items-center rounded-full px-3 text-xs font-semibold text-[#927C8B] transition hover:text-[#B74783]"
+                className="inline-flex h-9 items-center rounded-full px-3 text-xs font-semibold text-[#806A79] transition hover:text-[#B74783]"
               >
                 Close
               </button>

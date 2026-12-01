@@ -30,7 +30,7 @@ export function WellnessEmptyState({ onCreate, suggestionMessage }: EmptyStatePr
             <h2 className="font-display text-3xl font-bold tracking-tight text-[#49263D] md:text-4xl">
               Create Your Personalized Wellness Plan
             </h2>
-            <p className="text-base leading-relaxed text-[#927C8B] md:text-lg">
+            <p className="text-base leading-relaxed text-[#806A79] md:text-lg">
               Answer a few questions and let Soul Discovery create a wellness journey
               tailored to your goals, energy, and preferred practices.
             </p>

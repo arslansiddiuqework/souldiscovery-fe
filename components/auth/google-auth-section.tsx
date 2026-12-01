@@ -28,7 +28,7 @@ export function GoogleAuthSection({
           <span className="w-full border-t border-[#EADCE5]" />
         </div>
         <div className="relative flex justify-center text-xs uppercase tracking-wide">
-          <span className="bg-white px-3 text-[#927C8B]">Or continue with</span>
+          <span className="bg-white px-3 text-[#806A79]">Or continue with</span>
         </div>
       </div>
       <div className="w-full pt-1">

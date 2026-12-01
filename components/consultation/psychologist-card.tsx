@@ -22,7 +22,7 @@ export function PsychologistProfileCard() {
             <UserRound className="h-10 w-10 text-[#B74783]" />
           </div>
           <div className="space-y-2">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#927C8B]">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#806A79]">
               Licensed Psychologist
             </p>
             <CardTitle className="text-2xl md:text-3xl">{p.name}</CardTitle>
@@ -37,7 +37,7 @@ export function PsychologistProfileCard() {
 
         <div className="grid gap-4 sm:grid-cols-2">
           <div className="rounded-2xl border border-[#EADCE5] bg-white p-4">
-            <p className="mb-2 flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.06em] text-[#927C8B]">
+            <p className="mb-2 flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.06em] text-[#806A79]">
               <Award className="h-3.5 w-3.5 text-[#B74783]" />
               Specializations
             </p>
@@ -51,7 +51,7 @@ export function PsychologistProfileCard() {
           </div>
           <div className="space-y-4">
             <div className="rounded-2xl border border-[#EADCE5] bg-white p-4">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.06em] text-[#927C8B]">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.06em] text-[#806A79]">
                 Experience
               </p>
               <p className="mt-1 font-display text-xl font-bold text-[#49263D]">
@@ -59,7 +59,7 @@ export function PsychologistProfileCard() {
               </p>
             </div>
             <div className="rounded-2xl border border-[#EADCE5] bg-white p-4">
-              <p className="mb-2 flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.06em] text-[#927C8B]">
+              <p className="mb-2 flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.06em] text-[#806A79]">
                 <Globe className="h-3.5 w-3.5 text-[#B74783]" />
                 Languages
               </p>

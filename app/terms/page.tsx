@@ -1,3 +1,4 @@
+import { pageMetadata } from "@/lib/site";
 import Link from "next/link";
 import { InfoPageShell } from "@/components/marketing/info-page-shell";
 import { LegalCard, LegalSection } from "@/components/marketing/legal-content";
@@ -6,6 +7,13 @@ import {
   SESSION_DURATION_MINUTES,
   SESSION_PRICE_USD,
 } from "@/lib/consultation/types";
+
+export const metadata = pageMetadata({
+  title: "Terms & Conditions",
+  description:
+    "The terms that apply when you use Soul Discovery's wellness tools and optional psychologist sessions.",
+  path: "/terms",
+});
 
 export default function TermsPage() {
   return (
@@ -20,7 +28,7 @@ export default function TermsPage() {
       description="The basics of using our free AI wellness tools and optional paid psychologist sessions."
     >
       <LegalCard>
-        <p className="text-sm text-[#927C8B]">Last updated: October 13, 2026</p>
+        <p className="text-sm text-[#806A79]">Last updated: October 13, 2026</p>
 
         <LegalSection title="Agreement">
           <p>

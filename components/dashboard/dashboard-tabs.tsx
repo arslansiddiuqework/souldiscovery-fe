@@ -130,7 +130,7 @@ export function DashboardTabs({
                 <span
                   className={cn(
                     "mt-0.5 block truncate text-[11px] font-medium",
-                    active ? "text-[#B74783]" : "text-[#927C8B]"
+                    active ? "text-[#B74783]" : "text-[#806A79]"
                   )}
                 >
                   {tab.hint}

@@ -152,7 +152,7 @@ export function BookingFlow({
           <DialogTitle className="font-display text-xl md:text-2xl">
             {done ? "Session Scheduled" : "Schedule Consultation"}
           </DialogTitle>
-          <DialogDescription className="text-[#927C8B]">
+          <DialogDescription className="text-[#806A79]">
             {done
               ? "Your psychologist session is reserved. Payment gateway coming soon."
               : `90-minute online session · $${SESSION_PRICE_USD}`}
@@ -161,7 +161,7 @@ export function BookingFlow({
 
         {!done && (
           <div className="space-y-2">
-            <div className="flex items-center justify-between text-xs font-semibold text-[#927C8B]">
+            <div className="flex items-center justify-between text-xs font-semibold text-[#806A79]">
               <span>
                 Step {step + 1} of {STEPS.length} · {STEPS[step]}
               </span>
@@ -186,7 +186,7 @@ export function BookingFlow({
                 <p className="font-display text-lg font-semibold text-[#49263D]">
                   You&apos;re booked
                 </p>
-                <p className="text-sm text-[#927C8B]">
+                <p className="text-sm text-[#806A79]">
                   {selectedDate &&
                     format(selectedDate, "EEEE, MMMM d, yyyy")}{" "}
                   at {selectedTime}
@@ -230,7 +230,7 @@ export function BookingFlow({
                       <ArrowRight className="h-4 w-4" />
                     </Button>
                   </div>
-                  <div className="grid grid-cols-7 gap-1 text-center text-[10px] font-semibold uppercase tracking-wider text-[#927C8B]">
+                  <div className="grid grid-cols-7 gap-1 text-center text-[10px] font-semibold uppercase tracking-wider text-[#806A79]">
                     {["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"].map((d) => (
                       <div key={d} className="py-1">
                         {d}
@@ -270,7 +270,7 @@ export function BookingFlow({
 
               {step === 1 && (
                 <div className="space-y-3">
-                  <p className="text-sm text-[#927C8B]">
+                  <p className="text-sm text-[#806A79]">
                     Available slots for{" "}
                     {selectedDate
                       ? format(selectedDate, "MMMM d, yyyy")
@@ -337,7 +337,7 @@ export function BookingFlow({
                       onChange={(e) => setNotes(e.target.value)}
                       rows={3}
                       placeholder="Anything helpful for your psychologist to know…"
-                      className="w-full resize-none rounded-2xl border border-[#EADCE5] bg-white px-3 py-2.5 text-sm text-[#49263D] outline-none placeholder:text-[#927C8B] focus:border-[#B74783]/40"
+                      className="w-full resize-none rounded-2xl border border-[#EADCE5] bg-white px-3 py-2.5 text-sm text-[#49263D] outline-none placeholder:text-[#806A79] focus:border-[#B74783]/40"
                     />
                   </div>
                 </div>
@@ -345,7 +345,7 @@ export function BookingFlow({
 
               {step === 3 && (
                 <div className="space-y-3 rounded-[20px] border border-[#EADCE5] bg-white p-5">
-                  <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.08em] text-[#927C8B]">
+                  <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.08em] text-[#806A79]">
                     <Sparkles className="h-3.5 w-3.5 text-[#B74783]" />
                     Booking Summary
                   </p>
@@ -389,7 +389,7 @@ export function BookingFlow({
                     <h3 className="font-display text-xl font-bold text-[#49263D]">
                       Coming Soon
                     </h3>
-                    <p className="text-sm leading-relaxed text-[#927C8B]">
+                    <p className="text-sm leading-relaxed text-[#806A79]">
                       Stripe Integration / Payment Gateway Integration is being
                       prepared. Confirm to reserve your session — payment will
                       be collected when the gateway goes live.
@@ -456,7 +456,7 @@ function SummaryRow({
 }) {
   return (
     <div className="flex items-center justify-between gap-3 border-t border-[#EADCE5] pt-3 text-sm">
-      <span className="flex items-center gap-2 text-[#927C8B]">
+      <span className="flex items-center gap-2 text-[#806A79]">
         <Icon className="h-3.5 w-3.5 text-[#B74783]" />
         {label}
       </span>

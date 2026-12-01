@@ -111,5 +111,3 @@ build/
 # Keep environment examples
 !.env.example
 
-
-.env*

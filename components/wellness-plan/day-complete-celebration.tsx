@@ -199,7 +199,7 @@ export function DayCompleteCelebration({
               Day {dayNumber} is complete
             </motion.h2>
             <motion.p
-              className="mt-1.5 max-w-[260px] text-[13px] leading-relaxed text-[#927C8B]"
+              className="mt-1.5 max-w-[260px] text-[13px] leading-relaxed text-[#806A79]"
               initial={{ opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.34 }}

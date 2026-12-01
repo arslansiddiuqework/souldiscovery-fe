@@ -98,7 +98,7 @@ export function PlanDashboard({
                 {plan.challengeLevel} · {plan.durationDays} days
               </span>
             </div>
-            <p className="mt-0.5 text-[12px] leading-relaxed text-[#927C8B]">
+            <p className="mt-0.5 text-[12px] leading-relaxed text-[#806A79]">
               {week
                 ? `Week ${week.weekNumber} of ${plan.weeks.length} · ${week.focus} `
                 : ""}
@@ -123,7 +123,7 @@ export function PlanDashboard({
             <Button
               variant="ghost"
               size="sm"
-              className="h-8 rounded-full text-[12px] text-[#927C8B] hover:bg-[#FFF0F6] hover:text-[#49263D]"
+              className="h-8 rounded-full text-[12px] text-[#806A79] hover:bg-[#FFF0F6] hover:text-[#49263D]"
               onClick={onReset}
             >
               New plan
@@ -217,7 +217,7 @@ export function PlanDashboard({
                 style={{ width: `${percent}%` }}
               />
             </div>
-            <div className="mt-2.5 flex flex-wrap gap-1.5 text-[11px] font-semibold text-[#927C8B]">
+            <div className="mt-2.5 flex flex-wrap gap-1.5 text-[11px] font-semibold text-[#806A79]">
               <span className="inline-flex items-center gap-1 rounded-full bg-white/90 px-2 py-1 ring-1 ring-[#EADCE5]">
                 <CalendarDays className="h-3 w-3 text-[#B74783]" />
                 Day {currentDayNumber} of {plan.durationDays}
@@ -245,7 +245,7 @@ export function PlanDashboard({
                   <p className="font-display text-[15px] font-bold text-[#49263D]">
                     Insights
                   </p>
-                  <p className="text-[11px] text-[#927C8B]">
+                  <p className="text-[11px] text-[#806A79]">
                     Patterns from your plan
                   </p>
                 </div>
@@ -253,7 +253,7 @@ export function PlanDashboard({
             </div>
             <ul className="mt-3 space-y-2">
               {insights.length === 0 ? (
-                <li className="rounded-2xl border border-dashed border-[#EADCE5] bg-[#FFF8FB] px-3 py-3 text-[12.5px] leading-relaxed text-[#927C8B]">
+                <li className="rounded-2xl border border-dashed border-[#EADCE5] bg-[#FFF8FB] px-3 py-3 text-[12.5px] leading-relaxed text-[#806A79]">
                   Finish a few practices and we&apos;ll surface what&apos;s
                   working for you.
                 </li>
@@ -275,7 +275,7 @@ export function PlanDashboard({
                         {insight.title}
                       </p>
                     </div>
-                    <p className="mt-1 pl-1.5 text-[12px] leading-snug text-[#927C8B]">
+                    <p className="mt-1 pl-1.5 text-[12px] leading-snug text-[#806A79]">
                       {insight.description}
                     </p>
                   </li>
@@ -300,7 +300,7 @@ export function PlanDashboard({
                 <p className="font-display text-[15px] font-bold text-[#49263D]">
                   Weekly review
                 </p>
-                <p className="mt-0.5 text-[11px] text-[#927C8B]">
+                <p className="mt-0.5 text-[11px] text-[#806A79]">
                   Week {week?.weekNumber ?? 1} summary
                 </p>
               </div>
@@ -332,7 +332,7 @@ export function PlanDashboard({
               </div>
             ) : (
               <div className="mt-3 rounded-2xl border border-dashed border-[#EADCE5] bg-[#FFF8FB] px-3 py-3">
-                <p className="text-[12.5px] leading-relaxed text-[#927C8B]">
+                <p className="text-[12.5px] leading-relaxed text-[#806A79]">
                   Complete Week {week?.weekNumber ?? 1} to unlock your first
                   automated review — or preview one now.
                 </p>
@@ -347,7 +347,7 @@ export function PlanDashboard({
                 <p className="font-display text-[15px] font-bold text-[#49263D]">
                   Achievements
                 </p>
-                <p className="mt-0.5 text-[11px] text-[#927C8B]">
+                <p className="mt-0.5 text-[11px] text-[#806A79]">
                   {unlocked} of {plan.achievements.length} unlocked
                 </p>
               </div>
@@ -435,7 +435,7 @@ function MetricChip({
       <span className="font-display text-[12px] font-bold tabular-nums text-[#49263D]">
         {value}
       </span>
-      <span className="hidden text-[9px] font-semibold uppercase tracking-[0.06em] text-[#927C8B] md:inline">
+      <span className="hidden text-[9px] font-semibold uppercase tracking-[0.06em] text-[#806A79] md:inline">
         {label}
       </span>
     </div>
@@ -445,7 +445,7 @@ function MetricChip({
 function TinyStat({ label, value }: { label: string; value: string }) {
   return (
     <span className="inline-flex items-center gap-1 rounded-full bg-[#FFF0F6] px-2 py-0.5 text-[10px] font-semibold text-[#795A70] ring-1 ring-[#F0CADA]/70">
-      <span className="text-[#927C8B]">{label}</span>
+      <span className="text-[#806A79]">{label}</span>
       <span className="capitalize text-[#49263D]">{value}</span>
     </span>
   );
@@ -520,7 +520,7 @@ function CompactMoodChart() {
             <p className="font-display text-[15px] font-bold text-[#49263D]">
               Mood
             </p>
-            <p className="text-[11px] text-[#927C8B]">Last 7 days</p>
+            <p className="text-[11px] text-[#806A79]">Last 7 days</p>
           </div>
         </div>
         {hasData && (
@@ -528,7 +528,7 @@ function CompactMoodChart() {
             <p className="font-display text-lg font-bold tabular-nums leading-none text-[#49263D]">
               {avg}
             </p>
-            <p className="mt-0.5 text-[10px] font-semibold uppercase tracking-[0.08em] text-[#927C8B]">
+            <p className="mt-0.5 text-[10px] font-semibold uppercase tracking-[0.08em] text-[#806A79]">
               avg
             </p>
           </div>
@@ -541,7 +541,7 @@ function CompactMoodChart() {
           </div>
         ) : !hasData ? (
           <div className="flex h-full flex-col items-center justify-center rounded-2xl border border-dashed border-[#EADCE5] bg-[#FFF8FB] px-3 text-center">
-            <p className="text-[12.5px] font-medium text-[#927C8B]">
+            <p className="text-[12.5px] font-medium text-[#806A79]">
               No mood data yet
             </p>
             <p className="mt-0.5 text-[11px] text-[#A8939E]">
@@ -559,7 +559,7 @@ function CompactMoodChart() {
               </defs>
               <XAxis
                 dataKey="label"
-                tick={{ fill: "#927C8B", fontSize: 10 }}
+                tick={{ fill: "#806A79", fontSize: 10 }}
                 axisLine={false}
                 tickLine={false}
               />

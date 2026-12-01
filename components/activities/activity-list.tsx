@@ -38,7 +38,7 @@ export function ActivityList({
 
   if (!activities.length) {
     return (
-      <div className="rounded-[16px] border border-dashed border-[#EADCE5] bg-white py-10 text-center text-[#927C8B]">
+      <div className="rounded-[16px] border border-dashed border-[#EADCE5] bg-white py-10 text-center text-[#806A79]">
         <p className="text-sm">No activities scheduled for today</p>
       </div>
     );
@@ -60,7 +60,7 @@ export function ActivityList({
                 <h4 className="truncate font-display text-sm font-semibold text-[#49263D]">
                   {activity.title}
                 </h4>
-                <p className="text-sm text-[#927C8B]">
+                <p className="text-sm text-[#806A79]">
                   {new Date(activity.scheduledFor).toLocaleTimeString()} -{" "}
                   {activity.duration} mins
                 </p>
@@ -101,7 +101,7 @@ export function ActivityList({
             </div>
           </div>
           {activity.description && (
-            <p className="mt-2 text-sm leading-relaxed text-[#927C8B]">
+            <p className="mt-2 text-sm leading-relaxed text-[#806A79]">
               {activity.description}
             </p>
           )}

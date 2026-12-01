@@ -134,7 +134,7 @@ export function UpcomingConsultationCard({
       <Card className="relative overflow-hidden">
         <div className="pointer-events-none absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-primary/[0.1] to-transparent" />
         <CardHeader className="relative pb-2">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#927C8B]">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#806A79]">
             Upcoming Consultation
           </p>
           <CardTitle className="text-lg md:text-xl">

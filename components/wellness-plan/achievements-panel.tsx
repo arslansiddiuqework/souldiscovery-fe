@@ -68,7 +68,7 @@ export function AchievementsPanel({ achievements }: AchievementsPanelProps) {
                   <Icon
                     className={cn(
                       "h-4 w-4",
-                      unlocked ? "text-[#B74783]" : "text-[#927C8B]"
+                      unlocked ? "text-[#B74783]" : "text-[#806A79]"
                     )}
                   />
                 </div>
@@ -76,7 +76,7 @@ export function AchievementsPanel({ achievements }: AchievementsPanelProps) {
                   <p className="font-display text-sm font-semibold text-[#49263D]">
                     {a.title}
                   </p>
-                  <p className="mt-0.5 text-xs leading-relaxed text-[#927C8B]">
+                  <p className="mt-0.5 text-xs leading-relaxed text-[#806A79]">
                     {a.description}
                   </p>
                   {unlocked && a.unlockedAt && (

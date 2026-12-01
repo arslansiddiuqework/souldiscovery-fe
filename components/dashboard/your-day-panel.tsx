@@ -193,7 +193,7 @@ export function YourDayPanel() {
             <h3 className="font-display text-base font-bold tracking-tight text-[#49263D] sm:text-lg">
               Your Day
             </h3>
-            <p className="mt-0.5 text-[12px] leading-relaxed text-[#927C8B]">
+            <p className="mt-0.5 text-[12px] leading-relaxed text-[#806A79]">
               Small steps from your wellness plan — one gentle check at a time.
             </p>
           </div>
@@ -201,7 +201,7 @@ export function YourDayPanel() {
 
         <div className="relative mt-4">
           <div className="mb-2 flex items-end justify-between gap-2">
-            <p className="text-[11px] font-bold uppercase tracking-[0.1em] text-[#927C8B]">
+            <p className="text-[11px] font-bold uppercase tracking-[0.1em] text-[#806A79]">
               Today&apos;s Activities
             </p>
             {loadState === "ready" && total > 0 && (
@@ -224,7 +224,7 @@ export function YourDayPanel() {
           )}
 
           {loadState === "loading" && (
-            <div className="flex items-center justify-center gap-2 rounded-2xl bg-[#FBF9FF] px-4 py-10 text-[#927C8B]">
+            <div className="flex items-center justify-center gap-2 rounded-2xl bg-[#FBF9FF] px-4 py-10 text-[#806A79]">
               <Loader2 className="h-4 w-4 animate-spin text-[#B74783]" />
               <span className="text-sm">Loading today&apos;s activities…</span>
             </div>
@@ -235,7 +235,7 @@ export function YourDayPanel() {
               <p className="text-sm font-semibold text-[#49263D]">
                 Something went wrong
               </p>
-              <p className="mt-1 text-xs text-[#927C8B]">
+              <p className="mt-1 text-xs text-[#806A79]">
                 We couldn&apos;t load your plan just now.
               </p>
               <button
@@ -259,7 +259,7 @@ export function YourDayPanel() {
               <p className="text-sm font-bold text-[#49263D]">
                 No active plan yet
               </p>
-              <p className="mx-auto mt-1 max-w-[240px] text-xs leading-relaxed text-[#927C8B]">
+              <p className="mx-auto mt-1 max-w-[240px] text-xs leading-relaxed text-[#806A79]">
                 Start a wellness plan to see simple daily activities here.
               </p>
               <Link
@@ -277,7 +277,7 @@ export function YourDayPanel() {
               <p className="text-sm font-bold text-[#49263D]">
                 Nothing scheduled today
               </p>
-              <p className="mx-auto mt-1 max-w-[240px] text-xs leading-relaxed text-[#927C8B]">
+              <p className="mx-auto mt-1 max-w-[240px] text-xs leading-relaxed text-[#806A79]">
                 {plan.status !== "active"
                   ? "Your plan is paused or finished. Open it to continue."
                   : "Enjoy the rest day — or peek at your full plan anytime."}
@@ -360,7 +360,7 @@ export function YourDayPanel() {
         </div>
 
         <div className="relative mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-[#F1E9EF] pt-3">
-          <p className="text-[11px] font-medium text-[#927C8B]">
+          <p className="text-[11px] font-medium text-[#806A79]">
             {loadState === "ready" && total > 0
               ? `${done} completed · ${remaining} remaining`
               : "Your private daily checklist"}

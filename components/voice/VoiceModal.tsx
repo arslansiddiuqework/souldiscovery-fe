@@ -89,7 +89,7 @@ const VoiceAura = ({ state, activityActive }: { state: string; activityActive: b
               key="mic"
               className={cn(
                 "h-8 w-8 md:h-10 md:w-10",
-                isListening ? "text-[#49263D]" : "text-[#927C8B]"
+                isListening ? "text-[#49263D]" : "text-[#806A79]"
               )}
             />
           )}
@@ -534,7 +534,7 @@ export function VoiceModal({
                 <span className="font-display text-lg font-semibold leading-none text-[#49263D]">
                   {BRAND_NAME}
                 </span>
-                <span className="text-[11px] text-[#927C8B]">
+                <span className="text-[11px] text-[#806A79]">
                   Voice companion
                 </span>
               </div>
@@ -582,7 +582,7 @@ export function VoiceModal({
                       animate={{ opacity: 1, scale: 1 }}
                       className="space-y-1.5 py-2"
                     >
-                      <p className="sticky top-0 bg-[#FFF6FA]/80 py-1 text-[10px] font-bold uppercase tracking-[0.18em] text-[#927C8B] backdrop-blur-sm">
+                      <p className="sticky top-0 bg-[#FFF6FA]/80 py-1 text-[10px] font-bold uppercase tracking-[0.18em] text-[#806A79] backdrop-blur-sm">
                         You said
                       </p>
                       <p className="text-base font-medium italic leading-snug text-[#49263D] md:text-lg">
@@ -590,7 +590,7 @@ export function VoiceModal({
                       </p>
                     </motion.div>
                   ) : (
-                    <motion.div key="idle" className="py-8 text-[#927C8B]">
+                    <motion.div key="idle" className="py-8 text-[#806A79]">
                       {activityActive ? (
                         <p className="text-base font-medium opacity-60">Activity in progress…</p>
                       ) : isConversationMode ? (
@@ -645,7 +645,7 @@ export function VoiceModal({
                     <p className="font-display text-sm font-semibold text-[#49263D]">
                       No history yet
                     </p>
-                    <p className="text-xs text-[#927C8B]">
+                    <p className="text-xs text-[#806A79]">
                       Your voice exchange will appear here.
                     </p>
                   </div>

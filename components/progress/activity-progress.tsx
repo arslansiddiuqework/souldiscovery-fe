@@ -128,7 +128,7 @@ export function ActivityProgress({
                     dataKey="label"
                     axisLine={false}
                     tickLine={false}
-                    tick={{ fill: "#957F94", fontSize: 10 }}
+                    tick={{ fill: "#826A80", fontSize: 10 }}
                     interval="preserveStartEnd"
                     minTickGap={10}
                   />
@@ -136,7 +136,7 @@ export function ActivityProgress({
                     allowDecimals={false}
                     axisLine={false}
                     tickLine={false}
-                    tick={{ fill: "#957F94", fontSize: 10 }}
+                    tick={{ fill: "#826A80", fontSize: 10 }}
                     width={24}
                   />
                   <Tooltip
@@ -147,7 +147,7 @@ export function ActivityProgress({
                       if (!bar) return null;
                       return (
                         <div className="rounded-xl border border-[#EADCE5] bg-white px-3 py-2 shadow-md">
-                          <p className="text-[11px] text-[#957F94]">{bar.fullLabel}</p>
+                          <p className="text-[11px] text-[#826A80]">{bar.fullLabel}</p>
                           <p className="mt-0.5 text-sm font-semibold text-[#49263D]">
                             {bar.count === 0 ? "None finished" : `${bar.count} finished`}
                           </p>
@@ -190,7 +190,7 @@ export function ActivityProgress({
                 return (
                   <div key={week[0]?.key ?? index}>
                     {showMonth && first ? (
-                      <p className="mb-0.5 text-[9px] font-semibold text-[#957F94]">
+                      <p className="mb-0.5 text-[9px] font-semibold text-[#826A80]">
                         {monthTitle(first.key)}
                       </p>
                     ) : null}

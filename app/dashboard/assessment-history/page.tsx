@@ -112,7 +112,7 @@ export default function AssessmentHistoryPage() {
                   <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
                     <div>
                       <h2 className="text-lg font-bold">{item.title}</h2>
-                      <p className="mt-1 text-xs text-[#927C8B]">
+                      <p className="mt-1 text-xs text-[#806A79]">
                         {new Date(item.completedAt).toLocaleString()} · Version{" "}
                         {item.instrumentVersion}
                         {item.clinicallyValidated ? "" : " · Non-clinical reflection"}

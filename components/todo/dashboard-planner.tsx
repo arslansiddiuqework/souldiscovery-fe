@@ -157,7 +157,7 @@ export function DashboardPlanner() {
           {WEEKDAYS.map((d) => (
             <div
               key={d}
-              className="py-0.5 text-center text-[10px] font-semibold text-[#927C8B]"
+              className="py-0.5 text-center text-[10px] font-semibold text-[#806A79]"
             >
               {d}
             </div>
@@ -210,11 +210,11 @@ export function DashboardPlanner() {
         </div>
 
         <div className="mt-auto border-t border-[#F1E9EF] px-3 py-2.5">
-          <p className="mb-1.5 text-[9px] font-bold uppercase tracking-[0.12em] text-[#927C8B]">
+          <p className="mb-1.5 text-[9px] font-bold uppercase tracking-[0.12em] text-[#806A79]">
             {formatDayLabel(selectedDate)}
           </p>
           {previewTodos.length === 0 ? (
-            <p className="rounded-xl bg-[#FBF9FF] px-2.5 py-2 text-[11px] text-[#927C8B]">
+            <p className="rounded-xl bg-[#FBF9FF] px-2.5 py-2 text-[11px] text-[#806A79]">
               No plans yet — add a soft task for this day.
             </p>
           ) : (
@@ -263,7 +263,7 @@ export function DashboardPlanner() {
                 </span>
               )}
             </div>
-            <p className="mt-0.5 text-[11px] font-medium text-[#927C8B]">
+            <p className="mt-0.5 text-[11px] font-medium text-[#806A79]">
               {formatDayShort(selectedDate)}
             </p>
             {totalCount > 0 && (
@@ -326,7 +326,7 @@ export function DashboardPlanner() {
                 </label>
 
                 <div className="relative mt-3">
-                  <p className="mb-1.5 text-[9px] font-bold uppercase tracking-[0.12em] text-[#927C8B]">
+                  <p className="mb-1.5 text-[9px] font-bold uppercase tracking-[0.12em] text-[#806A79]">
                     Pace
                   </p>
                   <div className="grid grid-cols-3 gap-1.5 rounded-2xl bg-[#F7F3F8] p-1">
@@ -341,7 +341,7 @@ export function DashboardPlanner() {
                             "flex items-center justify-center gap-1.5 rounded-xl px-1.5 py-2 text-[10px] font-bold transition",
                             active
                               ? "bg-white text-[#49263D] shadow-[0_4px_12px_rgba(123,57,98,0.12)]"
-                              : "text-[#927C8B] hover:text-[#795A70]"
+                              : "text-[#806A79] hover:text-[#795A70]"
                           )}
                         >
                           <span
@@ -388,7 +388,7 @@ export function DashboardPlanner() {
                 <Sparkles className="h-5 w-5" />
               </div>
               <p className="text-sm font-bold text-[#49263D]">Clear day</p>
-              <p className="mt-1 max-w-[180px] text-[11px] leading-relaxed text-[#927C8B]">
+              <p className="mt-1 max-w-[180px] text-[11px] leading-relaxed text-[#806A79]">
                 Tap + to plan something gentle for this date.
               </p>
             </div>
@@ -469,7 +469,7 @@ function PlannerTaskRow({
         </p>
         <p
           className={cn(
-            "mt-0.5 text-[11px] leading-snug text-[#927C8B]",
+            "mt-0.5 text-[11px] leading-snug text-[#806A79]",
             todo.completed && "text-[#C9B8C4]"
           )}
         >

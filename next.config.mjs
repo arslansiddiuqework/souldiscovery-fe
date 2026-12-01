@@ -41,8 +41,10 @@ const nextConfig = {
           { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
           { key: "X-Frame-Options", value: "DENY" },
           {
+            // Camera powers on-device face mood detection; microphone powers
+            // voice chat. Both are limited to this site's own origin.
             key: "Permissions-Policy",
-            value: "camera=(), microphone=(), geolocation=(), payment=()",
+            value: "camera=(self), microphone=(self), geolocation=(), payment=()",
           },
           {
             key: "Strict-Transport-Security",

@@ -31,7 +31,7 @@ export function PanicSupportExperience({ onClose }: Props) {
     return (
       <div className="space-y-4 pt-2">
         <h3 className="text-xl font-bold text-[#512943]">You made it through this moment</h3>
-        <p className="text-sm leading-relaxed text-[#957F94]">
+        <p className="text-sm leading-relaxed text-[#826A80]">
           Optional: notice one thing that helped, even slightly. You do not need
           to share anything.
         </p>
@@ -63,7 +63,7 @@ export function PanicSupportExperience({ onClose }: Props) {
     return (
       <div className="space-y-4 pt-2">
         <h3 className="text-xl font-bold text-[#512943]">Choose one support</h3>
-        <p className="text-sm text-[#957F94]">
+        <p className="text-sm text-[#826A80]">
           Pick whatever feels easiest right now. You can leave at any time.
         </p>
         <div className="flex flex-col gap-2">
@@ -91,7 +91,7 @@ export function PanicSupportExperience({ onClose }: Props) {
   return (
     <div className="space-y-4 pt-2">
       <h3 className="text-xl font-bold text-[#512943]">You are not alone</h3>
-      <p className="text-sm leading-relaxed text-[#957F94]">
+      <p className="text-sm leading-relaxed text-[#826A80]">
         Intense fear or body sensations can feel overwhelming. This space offers
         calm next steps — it does not diagnose a panic attack, and it is not a
         substitute for emergency care.

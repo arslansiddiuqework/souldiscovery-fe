@@ -92,7 +92,7 @@ export function WeeklyReview({ reports, onGenerate }: WeeklyReviewProps) {
       <Card className="relative overflow-hidden">
         <div className="pointer-events-none absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-primary/[0.08] to-transparent" />
         <CardHeader className="relative">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#927C8B]">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#806A79]">
             Week {latest.weekNumber}
           </p>
           <CardTitle className="text-lg md:text-xl">Weekly Wellness Report</CardTitle>
@@ -113,7 +113,7 @@ export function WeeklyReview({ reports, onGenerate }: WeeklyReviewProps) {
               >
                 <div className="mb-2 flex items-center gap-2">
                   <m.icon className="h-3.5 w-3.5 text-[#B74783]" />
-                  <p className="text-[11px] font-semibold uppercase tracking-[0.06em] text-[#927C8B]">
+                  <p className="text-[11px] font-semibold uppercase tracking-[0.06em] text-[#806A79]">
                     {m.label}
                   </p>
                 </div>

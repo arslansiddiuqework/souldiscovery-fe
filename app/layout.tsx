@@ -16,6 +16,7 @@ import {
   BRAND_NAME,
   BRAND_TITLE,
 } from "@/lib/branding";
+import { SITE_URL, SOCIAL_PROFILES } from "@/lib/site";
 
 const quicksand = Quicksand({
   subsets: ["latin"],
@@ -36,9 +37,18 @@ const display = Playfair_Display({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL(
-    process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000"
-  ),
+  metadataBase: new URL(SITE_URL),
+  alternates: { canonical: "/" },
+  keywords: [
+    "mental wellness",
+    "self-discovery",
+    "emotional awareness",
+    "mood tracker",
+    "mindfulness",
+    "self-care",
+    "AI wellness companion",
+    "breathing exercises",
+  ],
   title: {
     default: BRAND_TITLE,
     template: `%s | ${BRAND_NAME}`,
@@ -53,6 +63,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     type: "website",
+    url: "/",
     siteName: BRAND_NAME,
     title: BRAND_TITLE,
     description: BRAND_CAPTION,
@@ -122,11 +133,46 @@ export default function RootLayout({
     </Providers>
   );
 
+  const structuredData = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": `${SITE_URL}/#organization`,
+        name: BRAND_NAME,
+        url: SITE_URL,
+        logo: `${SITE_URL}${BRAND_LOGO_SRC}`,
+        description: BRAND_DESCRIPTION,
+        sameAs: SOCIAL_PROFILES,
+      },
+      {
+        "@type": "WebSite",
+        "@id": `${SITE_URL}/#website`,
+        name: BRAND_NAME,
+        url: SITE_URL,
+        publisher: { "@id": `${SITE_URL}/#organization` },
+      },
+    ],
+  };
+
   return (
     <html lang="en" className="light" suppressHydrationWarning>
       <body
         className={`${quicksand.variable} ${script.variable} ${display.variable} font-sans antialiased`}
       >
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[200] focus:rounded-full focus:bg-white focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-[#49263D] focus:shadow-lg"
+        >
+          Skip to content
+        </a>
+        <script
+          type="application/ld+json"
+          // Static, server-built JSON (no user input); "<" escaped defensively.
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(structuredData).replace(/</g, "\\u003c"),
+          }}
+        />
         {googleClientId ? (
           <GoogleOAuthProvider clientId={googleClientId}>{app}</GoogleOAuthProvider>
         ) : (

@@ -62,12 +62,12 @@ export function WellnessPlanCard({
       <h3 className="mt-3 text-[14px] font-bold leading-snug tracking-[-0.02em] text-[#512943] sm:text-[15px]">
         {plan.title}
       </h3>
-      <p className="mt-1.5 line-clamp-2 flex-1 text-[12px] leading-relaxed text-[#957F94]">
+      <p className="mt-1.5 line-clamp-2 flex-1 text-[12px] leading-relaxed text-[#826A80]">
         {plan.shortDescription}
       </p>
 
       <div className="mt-3 flex flex-col gap-2.5">
-        <div className="flex flex-col gap-1 text-[11px] font-medium text-[#957F94]">
+        <div className="flex flex-col gap-1 text-[11px] font-medium text-[#826A80]">
           <span className="inline-flex items-center gap-1">
             <CalendarDays className="h-3 w-3 shrink-0" aria-hidden />
             {plan.suggestedDurationDays} days

@@ -37,12 +37,12 @@ export function EmergencyContactCard({ contact, onDelete, onToggle, onEdit, onTe
         <div className="min-w-0">
           <div className="flex items-center gap-2 flex-wrap">
             <h3 className="font-bold text-sm tracking-tight text-[#49263D]">{contact.name}</h3>
-            <span className="text-[10px] px-2 py-0.5 rounded-full uppercase tracking-wider font-bold bg-[#FFF0F6] text-[#927C8B]">
+            <span className="text-[10px] px-2 py-0.5 rounded-full uppercase tracking-wider font-bold bg-[#FFF0F6] text-[#806A79]">
               {contact.relationship}
             </span>
           </div>
 
-          <div className="flex flex-col gap-1 mt-1 text-sm text-[#927C8B]">
+          <div className="flex flex-col gap-1 mt-1 text-sm text-[#806A79]">
             {(!contact.preferredContactMethod || contact.preferredContactMethod === "phone" || contact.preferredContactMethod === "both") && contact.phone && (
               <div className="flex items-center gap-1.5">
                 <PhoneCall className="w-3.5 h-3.5" />
@@ -66,7 +66,7 @@ export function EmergencyContactCard({ contact, onDelete, onToggle, onEdit, onTe
           className={`px-3 py-1 text-xs font-bold rounded-lg transition-colors ${
             contact.enabled
               ? "bg-info/10 text-info hover:bg-info/20"
-              : "bg-[#FFF0F6] text-[#927C8B] cursor-not-allowed"
+              : "bg-[#FFF0F6] text-[#806A79] cursor-not-allowed"
           }`}
           title="Send a test emergency call"
         >
@@ -75,7 +75,7 @@ export function EmergencyContactCard({ contact, onDelete, onToggle, onEdit, onTe
 
         <button
           onClick={onEdit}
-          className="px-2 py-1.5 text-xs font-medium text-[#927C8B] hover:bg-[#FFF0F6] hover:text-[#49263D] rounded-lg transition-colors"
+          className="px-2 py-1.5 text-xs font-medium text-[#806A79] hover:bg-[#FFF0F6] hover:text-[#49263D] rounded-lg transition-colors"
           title="Edit contact"
         >
           Edit

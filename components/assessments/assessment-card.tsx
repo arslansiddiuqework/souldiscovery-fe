@@ -207,7 +207,7 @@ export function AssessmentCard({
         </div>
 
         {assessment.privacyNote ? (
-          <p className="mt-2.5 text-[11px] leading-snug text-[#927C8B]">
+          <p className="mt-2.5 text-[11px] leading-snug text-[#806A79]">
             {assessment.privacyNote}
           </p>
         ) : null}
@@ -269,7 +269,7 @@ export function ComingSoonSection({
           </span>
           <div className="min-w-0">
             <p className="text-sm font-bold leading-none text-[#302B3D]">Coming soon</p>
-            <p className="mt-1.5 text-xs leading-none text-[#927C8B]">
+            <p className="mt-1.5 text-xs leading-none text-[#806A79]">
               {assessments.length} more assessment
               {assessments.length === 1 ? "" : "s"} pending clinical or licensing review
             </p>
@@ -314,7 +314,7 @@ export function ComingSoonSection({
                       {typeBadgeLabel(a.typeBadge)}
                     </span>
                   </div>
-                  <p className="mt-0.5 line-clamp-1 text-xs leading-relaxed text-[#927C8B]">
+                  <p className="mt-0.5 line-clamp-1 text-xs leading-relaxed text-[#806A79]">
                     {a.shortDescription}
                   </p>
                 </div>

@@ -5,6 +5,7 @@ import { FormEvent, useState } from "react";
 import { ArrowRight, Heart, Leaf, Mail, MapPin, Sparkles } from "lucide-react";
 import { BrandLogo } from "@/components/brand-logo";
 import { BRAND_NAME } from "@/lib/branding";
+import { subscribeToNewsletter } from "@/lib/api/community";
 
 /** Colors matched to IMAGE 1 (target). */
 const C = {
@@ -16,7 +17,8 @@ const C = {
   blush: "#F9DCEB",
   pale: "#FFF1F7",
   white: "#FFFFFF",
-  muted: "#A67D9B",
+  // Darkened from #A67D9B so body text on the light band meets WCAG AA (~5.7:1).
+  muted: "#7F5C74",
   link: "#F3D5E6",
 } as const;
 
@@ -250,16 +252,28 @@ function DarkFooterAtmosphere() {
 
 function NewsletterCard() {
   const [email, setEmail] = useState("");
+  const [website, setWebsite] = useState("");
   const [error, setError] = useState("");
+  const [status, setStatus] = useState<"idle" | "sending" | "done">("idle");
 
-  function onSubmit(event: FormEvent<HTMLFormElement>) {
+  async function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (status === "sending") return;
     const value = email.trim();
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) {
       setError("Enter a valid email address.");
       return;
     }
     setError("");
+    setStatus("sending");
+    try {
+      await subscribeToNewsletter(value, website);
+      setStatus("done");
+      setEmail("");
+    } catch (err) {
+      setStatus("idle");
+      setError(err instanceof Error ? err.message : "Couldn't subscribe. Please try again.");
+    }
   }
 
   return (
@@ -305,6 +319,17 @@ function NewsletterCard() {
         <label htmlFor="footer-email" className="sr-only">
           Email address
         </label>
+        {/* Honeypot for bots: hidden from people and screen readers. */}
+        <input
+          type="text"
+          name="website"
+          tabIndex={-1}
+          autoComplete="off"
+          aria-hidden="true"
+          value={website}
+          onChange={(event) => setWebsite(event.target.value)}
+          className="absolute left-[-9999px] h-px w-px opacity-0"
+        />
         <div className="flex flex-col gap-2 sm:h-[48px] sm:flex-row sm:items-center sm:gap-0 sm:rounded-full sm:border sm:border-[#F0D0E2] sm:bg-white sm:pl-4 sm:pr-1 sm:shadow-[0_4px_14px_rgba(192,68,139,0.05)] sm:transition sm:focus-within:border-[#E8A8C8] sm:focus-within:shadow-[0_4px_16px_rgba(192,68,139,0.1)]">
           <input
             id="footer-email"
@@ -316,24 +341,32 @@ function NewsletterCard() {
             onChange={(event) => {
               setEmail(event.target.value);
               if (error) setError("");
+              if (status === "done") setStatus("idle");
             }}
             className="h-12 min-w-0 flex-1 rounded-full border border-[#F0D0E2] bg-white px-4 text-[13.5px] shadow-none outline-none ring-0 placeholder:text-[#C4A8B8] focus:border-[#E8A8C8] focus:shadow-none focus:outline-none focus:ring-0 focus-visible:border-[#E8A8C8] focus-visible:shadow-none focus-visible:outline-none focus-visible:ring-0 sm:h-full sm:rounded-none sm:border-0 sm:bg-transparent sm:px-0"
             style={{ color: C.deepPlum, boxShadow: "none" }}
           />
           <button
             type="submit"
-            className="inline-flex h-11 w-full shrink-0 items-center justify-center gap-1 rounded-full px-4 text-[13px] font-semibold text-white transition hover:brightness-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E65BA5] focus-visible:ring-offset-2 sm:h-9 sm:w-auto"
+            disabled={status === "sending"}
+            className="inline-flex h-11 w-full disabled:cursor-wait disabled:opacity-70 shrink-0 items-center justify-center gap-1 rounded-full px-4 text-[13px] font-semibold text-white transition hover:brightness-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E65BA5] focus-visible:ring-offset-2 sm:h-9 sm:w-auto"
             style={{
               background: `linear-gradient(90deg, ${C.bright}, ${C.rose})`,
               boxShadow: "0 6px 14px rgba(192, 68, 139, 0.25)",
             }}
           >
-            Subscribe
+            {status === "sending" ? "Subscribing…" : "Subscribe"}
             <ArrowRight className="h-3.5 w-3.5" />
           </button>
         </div>
         <p className="mt-1.5 min-h-[1rem] px-1 text-[12px]" aria-live="polite">
-          {error ? <span className="text-[#B4233D]">{error}</span> : null}
+          {error ? (
+            <span className="text-[#B4233D]">{error}</span>
+          ) : status === "done" ? (
+            <span className="font-medium text-[#287D58]">
+              You&apos;re subscribed. Thanks for joining us.
+            </span>
+          ) : null}
         </p>
       </form>
 

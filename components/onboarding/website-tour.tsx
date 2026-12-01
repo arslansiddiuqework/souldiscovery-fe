@@ -374,7 +374,7 @@ export function WebsiteTour() {
             >
               A calmer way to understand yourself and build healthier habits.
             </p>
-            <p className="mt-1 text-center text-xs text-[#927C8B]">{BRAND_CAPTION}</p>
+            <p className="mt-1 text-center text-xs text-[#806A79]">{BRAND_CAPTION}</p>
             <div className="mt-6 flex flex-col gap-2.5">
               <Button
                 type="button"
@@ -447,7 +447,7 @@ export function WebsiteTour() {
           >
             <div className="mb-2 flex items-start justify-between gap-3">
               <div>
-                <p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#927C8B]">
+                <p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#806A79]">
                   {stepLabel}
                   {routeSettling ? " · loading…" : null}
                 </p>
@@ -462,7 +462,7 @@ export function WebsiteTour() {
                 type="button"
                 aria-label="Close tour"
                 onClick={skip}
-                className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-[#927C8B] transition hover:bg-[#FFF0F6] hover:text-[#49263D] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D98CB4]"
+                className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-[#806A79] transition hover:bg-[#FFF0F6] hover:text-[#49263D] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D98CB4]"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -474,7 +474,7 @@ export function WebsiteTour() {
               <button
                 type="button"
                 onClick={skip}
-                className="rounded-md px-1 text-xs font-semibold text-[#927C8B] transition hover:text-[#B74783] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D98CB4]"
+                className="rounded-md px-1 text-xs font-semibold text-[#806A79] transition hover:text-[#B74783] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D98CB4]"
               >
                 Skip tour
               </button>

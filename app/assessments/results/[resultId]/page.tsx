@@ -72,7 +72,7 @@ function ResultPulse({
             <span className="font-display text-[2.4rem] font-bold leading-none tracking-tight text-[#49263D] sm:text-[2.75rem]">
               {scorePct}
             </span>
-            <span className="mt-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#927C8B]">
+            <span className="mt-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#806A79]">
               score
             </span>
           </>
@@ -81,7 +81,7 @@ function ResultPulse({
             <span className="font-display text-[2.4rem] font-bold leading-none tracking-tight text-[#49263D] sm:text-[2.75rem]">
               {answered}
             </span>
-            <span className="mt-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#927C8B]">
+            <span className="mt-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#806A79]">
               answered
             </span>
           </>
@@ -341,7 +341,7 @@ export default function AssessmentResultsPage() {
               {isAuthenticated && (
                 <Link
                   href="/dashboard/assessment-history"
-                  className="text-[13px] font-semibold text-[#927C8B] hover:text-[#49263D]"
+                  className="text-[13px] font-semibold text-[#806A79] hover:text-[#49263D]"
                 >
                   History
                 </Link>

@@ -252,7 +252,7 @@ export default function EmergencySettingsPage() {
       <div className="flex min-h-screen items-center justify-center text-[#49263D]">
         <div className="animate-pulse text-center">
           <Shield className="mx-auto mb-3 h-12 w-12 text-[#B74783]/40" />
-          <p className="text-[#927C8B]">Loading emergency settings…</p>
+          <p className="text-[#806A79]">Loading emergency settings…</p>
         </div>
       </div>
     );
@@ -294,7 +294,7 @@ export default function EmergencySettingsPage() {
         <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
           <Link
             href="/profile"
-            className="inline-flex items-center gap-2 text-sm font-semibold text-[#927C8B] transition-colors hover:text-[#49263D]"
+            className="inline-flex items-center gap-2 text-sm font-semibold text-[#806A79] transition-colors hover:text-[#49263D]"
           >
             <ArrowLeft className="h-4 w-4" />
             Back to Profile
@@ -398,7 +398,7 @@ export default function EmergencySettingsPage() {
                             ? "bg-[#EAF7EF] text-[#287D58]"
                             : active
                               ? "bg-[#FFF0F7] text-[#B74783]"
-                              : "bg-white text-[#927C8B]"
+                              : "bg-white text-[#806A79]"
                         )}
                       >
                         {done ? <CheckCircle2 className="h-4 w-4" /> : tab.step}
@@ -408,7 +408,7 @@ export default function EmergencySettingsPage() {
                           <Icon className="h-3.5 w-3.5 opacity-70" />
                           {tab.label}
                         </span>
-                        <span className="mt-0.5 block text-xs text-[#927C8B]">
+                        <span className="mt-0.5 block text-xs text-[#806A79]">
                           {tab.description}
                         </span>
                       </span>
@@ -445,7 +445,7 @@ export default function EmergencySettingsPage() {
                               "flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl",
                               status?.consentAccepted
                                 ? "bg-[#287D58] text-white"
-                                : "bg-white text-[#927C8B] ring-1 ring-[#EADCE5]"
+                                : "bg-white text-[#806A79] ring-1 ring-[#EADCE5]"
                             )}
                           >
                             {status?.consentAccepted ? (
@@ -526,7 +526,7 @@ export default function EmergencySettingsPage() {
                     </div>
 
                     {contacts.length === 0 ? (
-                      <div className="rounded-2xl border-2 border-dashed border-[#EADCE5] bg-[#FBF9FF] py-12 text-center text-[#927C8B]">
+                      <div className="rounded-2xl border-2 border-dashed border-[#EADCE5] bg-[#FBF9FF] py-12 text-center text-[#806A79]">
                         <Phone className="mx-auto mb-2 h-8 w-8 opacity-50" />
                         <p className="text-sm font-medium text-[#716B7D]">
                           No emergency contacts yet
@@ -572,7 +572,7 @@ export default function EmergencySettingsPage() {
                               "flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl",
                               autoCallEnabled
                                 ? "bg-[#EAF7EF] text-[#287D58]"
-                                : "bg-white text-[#927C8B] ring-1 ring-[#EADCE5]"
+                                : "bg-white text-[#806A79] ring-1 ring-[#EADCE5]"
                             )}
                           >
                             <PhoneCall className="h-5 w-5" />
@@ -619,7 +619,7 @@ export default function EmergencySettingsPage() {
 
                     {status?.lastEscalation && (
                       <div className="flex items-start gap-2 rounded-2xl border border-[#EADCE5] bg-white px-4 py-3 text-sm text-[#716B7D]">
-                        <ChevronRight className="mt-0.5 h-4 w-4 shrink-0 text-[#927C8B]" />
+                        <ChevronRight className="mt-0.5 h-4 w-4 shrink-0 text-[#806A79]" />
                         <span>
                           Last escalation:{" "}
                           <strong className="text-[#49263D]">
@@ -634,7 +634,7 @@ export default function EmergencySettingsPage() {
                 )}
               </div>
 
-              <div className="mt-auto flex flex-col gap-2 border-t border-[#EADCE5] bg-[#FBF9FF]/90 px-5 py-3.5 text-xs text-[#927C8B] sm:flex-row sm:items-center sm:justify-between sm:px-7">
+              <div className="mt-auto flex flex-col gap-2 border-t border-[#EADCE5] bg-[#FBF9FF]/90 px-5 py-3.5 text-xs text-[#806A79] sm:flex-row sm:items-center sm:justify-between sm:px-7">
                 <p>
                   Steps completed:{" "}
                   <strong className="text-[#49263D]">

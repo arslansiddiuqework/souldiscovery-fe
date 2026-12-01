@@ -121,7 +121,7 @@ export function MoodJourney({
                 dataKey="label"
                 axisLine={false}
                 tickLine={false}
-                tick={{ fill: "#957F94", fontSize: 10 }}
+                tick={{ fill: "#826A80", fontSize: 10 }}
                 interval="preserveStartEnd"
                 minTickGap={16}
               />
@@ -141,7 +141,7 @@ export function MoodJourney({
                   if (!point || point.averageMood == null) return null;
                   return (
                     <div className="rounded-xl border border-[#EADCE5] bg-white px-3 py-2 shadow-md">
-                      <p className="text-[11px] text-[#957F94]">{point.fullLabel}</p>
+                      <p className="text-[11px] text-[#826A80]">{point.fullLabel}</p>
                       <p className="mt-0.5 text-sm font-semibold text-[#49263D]">
                         {point.emoji} {point.moodLabel} ({Math.round(point.averageMood)}/100)
                       </p>

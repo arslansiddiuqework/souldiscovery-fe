@@ -1,6 +1,14 @@
+import { pageMetadata } from "@/lib/site";
 import { InfoPageShell } from "@/components/marketing/info-page-shell";
 import { LegalCard, LegalSection } from "@/components/marketing/legal-content";
 import { BRAND_NAME } from "@/lib/branding";
+
+export const metadata = pageMetadata({
+  title: "Privacy Policy",
+  description:
+    "How Soul Discovery collects, uses and protects your account information, wellness data and conversations.",
+  path: "/privacy",
+});
 
 export default function PrivacyPage() {
   return (
@@ -15,7 +23,7 @@ export default function PrivacyPage() {
       description="How we handle account information, wellness data, and optional professional consultations."
     >
       <LegalCard>
-        <p className="text-sm text-[#927C8B]">Last updated: October 13, 2026</p>
+        <p className="text-sm text-[#806A79]">Last updated: December 1, 2026</p>
 
         <LegalSection title="Overview">
           <p>
@@ -32,8 +40,14 @@ export default function PrivacyPage() {
             and booking details when you schedule a psychologist session.
           </p>
           <p>
-            Optional features (for example camera-based mood tools) process data only
-            when you enable them and are designed with privacy in mind.
+            If you use the contact form or join our newsletter, we store your name,
+            email address and message so we can reply or send you updates. You can
+            ask us to remove your newsletter address at any time.
+          </p>
+          <p>
+            Camera-based mood detection runs on your device, in your browser. Video
+            from your camera is not uploaded to our servers; only the mood result you
+            choose to save is stored.
           </p>
         </LegalSection>
 
@@ -47,11 +61,24 @@ export default function PrivacyPage() {
 
         <LegalSection title="Sharing">
           <p>
-            We do not sell your personal information. Limited sharing may occur with
-            trusted processors needed to run the service (for example hosting,
-            authentication, or payment providers when booking paid sessions), or when
-            required by law.
+            We do not sell your personal information. We share data only with service
+            providers that run parts of the service for us, or when required by law:
           </p>
+          <ul className="list-disc space-y-1 pl-5">
+            <li>
+              AI model providers, reached through OpenRouter: the messages you send to
+              the AI companion are processed by a third-party language model to
+              generate replies.
+            </li>
+            <li>Cloudinary: stores profile and AI companion images you upload.</li>
+            <li>
+              SMS provider (TextBee): sends safety alerts to the emergency contacts you
+              add, only after you give consent in Emergency settings.
+            </li>
+            <li>Email provider: sends password resets and replies to your messages.</li>
+            <li>Google: only if you choose to sign in with Google.</li>
+            <li>Hosting and database providers that store your account data.</li>
+          </ul>
           <p>
             Emergency contact features only notify contacts you configure, according to
             the permissions and workflows available in Emergency settings.

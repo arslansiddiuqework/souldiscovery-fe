@@ -52,7 +52,7 @@ export function ImmediateSupportSection({
   return (
     <>
       <div className={cn("min-w-0", compact && "w-full")}>
-        <p className="mb-1.5 text-[10px] font-bold uppercase tracking-[0.14em] text-[#927C8B]">
+        <p className="mb-1.5 text-[10px] font-bold uppercase tracking-[0.14em] text-[#806A79]">
           Need help now?
         </p>
         <div className="flex gap-1.5 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:flex-wrap sm:overflow-visible">
@@ -75,7 +75,7 @@ export function ImmediateSupportSection({
                 <span className="block text-[12px] font-bold leading-none text-[#512943]">
                   {action.title}
                 </span>
-                <span className="mt-0.5 block text-[10px] font-medium text-[#927C8B]">
+                <span className="mt-0.5 block text-[10px] font-medium text-[#806A79]">
                   {action.meta}
                 </span>
               </span>

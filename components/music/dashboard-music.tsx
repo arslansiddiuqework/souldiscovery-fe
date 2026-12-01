@@ -95,7 +95,7 @@ export function DashboardMusic({ compact = false }: { compact?: boolean }) {
         <p className="mt-3 text-[13px] font-bold text-[#49263D]">
           Sign in for music
         </p>
-        <p className="mt-1 text-[12px] text-[#927C8B]">
+        <p className="mt-1 text-[12px] text-[#806A79]">
           Relaxation library is available to signed-in members.
         </p>
       </div>
@@ -175,7 +175,7 @@ export function DashboardMusic({ compact = false }: { compact?: boolean }) {
         {loading && tracks.length === 0 ? (
           <div className="flex h-full min-h-[100px] flex-col items-center justify-center gap-2">
             <Loader2 className="h-5 w-5 animate-spin text-[#B74783]" />
-            <p className="text-[11px] text-[#927C8B]">Loading library…</p>
+            <p className="text-[11px] text-[#806A79]">Loading library…</p>
           </div>
         ) : error && tracks.length === 0 ? (
           <div className="flex h-full min-h-[100px] flex-col items-center justify-center gap-2 px-2 text-center">
@@ -236,7 +236,7 @@ export function DashboardMusic({ compact = false }: { compact?: boolean }) {
                       <span className="block truncate text-[12px] font-bold text-[#49263D]">
                         {track.title}
                       </span>
-                      <span className="block truncate text-[10px] text-[#927C8B]">
+                      <span className="block truncate text-[10px] text-[#806A79]">
                         {track.creator}
                         {" · "}
                         {Math.round(track.duration)}s

@@ -188,7 +188,7 @@ export default function FeaturesPage() {
                   <Sparkles className="h-3 w-3" aria-hidden />
                   Platform Features
                 </span>
-                <span className="hidden text-xs font-medium text-[#927C8B] sm:inline">
+                <span className="hidden text-xs font-medium text-[#806A79] sm:inline">
                   {activeIndex + 1} / {features.length}
                 </span>
               </div>
@@ -317,7 +317,7 @@ export default function FeaturesPage() {
 
             {/* Feature filmstrip — replaces scrolling card grid */}
             <div className="shrink-0 border-t border-[#EADCE5]/80 bg-white/90 px-3 py-2.5 sm:px-4 sm:py-3.5">
-              <p className="mb-2 px-1 text-center text-[10px] font-bold uppercase tracking-[0.16em] text-[#927C8B] sm:text-left">
+              <p className="mb-2 px-1 text-center text-[10px] font-bold uppercase tracking-[0.16em] text-[#806A79] sm:text-left">
                 Choose a capability
               </p>
               <div
@@ -356,7 +356,7 @@ export default function FeaturesPage() {
                                 "bg-gradient-to-br text-white shadow-sm",
                                 toneStyles[feature.tone].icon
                               )
-                            : "bg-white text-[#927C8B] group-hover:text-[#B74783]"
+                            : "bg-white text-[#806A79] group-hover:text-[#B74783]"
                         )}
                       >
                         <Icon className="h-4 w-4 sm:h-[18px] sm:w-[18px]" />
@@ -386,7 +386,7 @@ export default function FeaturesPage() {
             </div>
           </motion.div>
 
-          <p className="mt-3 text-center text-[11px] leading-relaxed text-[#927C8B] sm:mt-4 sm:text-xs">
+          <p className="mt-3 text-center text-[11px] leading-relaxed text-[#806A79] sm:mt-4 sm:text-xs">
             Privacy-minded by design · Personalized support · Built for everyday
             emotional wellness
           </p>

@@ -43,12 +43,12 @@ export default function AboutPage() {
           <p className="mx-auto mt-4 max-w-2xl text-lg font-medium leading-relaxed text-[#795A70] md:text-xl">
             Discover clarity. Find balance. Grow with confidence.
           </p>
-          <p className="mx-auto mt-3 max-w-2xl text-lg leading-relaxed text-[#927C8B] md:text-xl">
+          <p className="mx-auto mt-3 max-w-2xl text-lg leading-relaxed text-[#806A79] md:text-xl">
             Soul Discovery is an AI-powered emotional wellness platform that helps
             users understand and reflect on their emotional state through
             intelligent conversations, mood tracking, and personalized insights.
           </p>
-          <p className="mx-auto mt-3 max-w-2xl text-base leading-relaxed text-[#927C8B]">
+          <p className="mx-auto mt-3 max-w-2xl text-base leading-relaxed text-[#806A79]">
             Designed with privacy and accessibility in mind, Soul Discovery processes
             emotional interactions responsibly while providing a simple and
             engaging experience for everyday emotional support and self-reflection.
@@ -70,7 +70,7 @@ export default function AboutPage() {
                 <h3 className="mb-2 text-xl font-semibold text-[#49263D]">
                   {mission.title}
                 </h3>
-                <p className="text-sm leading-relaxed text-[#927C8B] md:text-base">
+                <p className="text-sm leading-relaxed text-[#806A79] md:text-base">
                   {mission.description}
                 </p>
               </Card>
@@ -87,7 +87,7 @@ export default function AboutPage() {
           <h2 className="mb-4 text-2xl font-bold text-[#49263D] md:text-3xl">
             Building a more connected emotional experience
           </h2>
-          <p className="text-base leading-relaxed text-[#927C8B] md:text-lg">
+          <p className="text-base leading-relaxed text-[#806A79] md:text-lg">
             Soul Discovery focuses on combining artificial intelligence with emotional
             awareness to create a more interactive and personalized experience.
             The platform considers different aspects of user interaction to provide

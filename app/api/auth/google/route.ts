@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { getBackendUrl } from "@/lib/getBackendUrl";
+import { clientIpHeaders } from "@/lib/clientIpHeaders";
 
 export async function POST(request: Request) {
   try {
@@ -23,6 +24,7 @@ export async function POST(request: Request) {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
+        ...clientIpHeaders(request),
       },
       body: JSON.stringify({ credential }),
     });

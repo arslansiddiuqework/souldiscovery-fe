@@ -16,12 +16,12 @@ export function WellnessWelcomeHero() {
         >
           Find Your Path to Wellness
         </h1>
-        <p className="max-w-[42ch] text-[15px] leading-relaxed text-[#957F94] md:text-[16px]">
+        <p className="max-w-[42ch] text-[15px] leading-relaxed text-[#826A80] md:text-[16px]">
           A little support for whatever you&apos;re feeling today.
         </p>
       </div>
       <aside className="hidden max-w-[200px] shrink-0 text-right md:block">
-        <p className="text-[13px] font-medium italic leading-relaxed text-[#957F94]">
+        <p className="text-[13px] font-medium italic leading-relaxed text-[#826A80]">
           &ldquo;Small steps create big changes.&rdquo;
         </p>
         <Heart

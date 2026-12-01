@@ -45,7 +45,7 @@ export default function ForgotPasswordPage() {
             <h1 className="text-3xl font-bold tracking-tight text-[#49263D]">
               Forgot password
             </h1>
-            <p className="mt-2 text-base text-[#927C8B]">
+            <p className="mt-2 text-base text-[#806A79]">
               Enter your email to receive a password reset link
             </p>
           </div>
@@ -53,7 +53,7 @@ export default function ForgotPasswordPage() {
           {submitted ? (
             <div className="rounded-[16px] border border-success/30 bg-success/10 px-6 py-8 text-center">
               <p className="mb-2 text-lg font-semibold text-success">Check your email!</p>
-              <p className="text-sm text-[#927C8B]">
+              <p className="text-sm text-[#806A79]">
                 If an account exists, a reset link has been sent.
               </p>
             </div>
@@ -64,7 +64,7 @@ export default function ForgotPasswordPage() {
                   Email
                 </label>
                 <div className="relative">
-                  <Mail className="absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-[#927C8B]" />
+                  <Mail className="absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-[#806A79]" />
                   <Input
                     id="email"
                     type="email"
@@ -88,7 +88,7 @@ export default function ForgotPasswordPage() {
           )}
 
           <div className="mt-8 border-t border-[#EADCE5] pt-6">
-            <p className="text-center text-sm text-[#927C8B]">
+            <p className="text-center text-sm text-[#806A79]">
               Remembered your password?{" "}
               <Link href="/login" className="font-semibold text-[#B47BCF] hover:underline">
                 Sign in

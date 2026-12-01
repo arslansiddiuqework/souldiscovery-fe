@@ -314,7 +314,7 @@ export function YogaSession({ exercise, onExit, onCompleted }: Props) {
               </div>
 
               {(exercise.safetyNote || exercise.alternative) && (
-                <p className="max-w-sm text-center text-[10px] font-medium leading-snug text-[#927C8B]">
+                <p className="max-w-sm text-center text-[10px] font-medium leading-snug text-[#806A79]">
                   {exercise.safetyNote}
                   {exercise.safetyNote && exercise.alternative ? " · " : ""}
                   {exercise.alternative}

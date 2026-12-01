@@ -123,6 +123,16 @@ export default function Home() {
     setMounted(true);
   }, []);
 
+  // Close the activity overlay with Escape.
+  useEffect(() => {
+    if (!stressPrompt) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setStressPrompt(null);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [stressPrompt]);
+
   // Fetch the user's last mood when authenticated
   useEffect(() => {
     if (!isAuthenticated) return;
@@ -291,10 +301,10 @@ export default function Home() {
         <div className="mx-auto flex w-full max-w-[1080px] flex-col gap-10 md:gap-12">
           {/* Top row: Discover clarity ‖ Mood */}
           <div className="grid items-center gap-8 lg:grid-cols-[1.1fr_0.9fr] lg:gap-12 xl:gap-14">
+            {/* Visible from the first server render (no fade-in) so the
+                headline is the Largest Contentful Paint, not a hidden block. */}
             <motion.div
-              initial={{ opacity: 0, y: 18 }}
-              animate={{ opacity: mounted ? 1 : 0, y: mounted ? 0 : 18 }}
-              transition={{ duration: 0.65, ease: "easeOut" }}
+              initial={false}
               className="relative text-center lg:text-left"
               data-particles-mask
             >
@@ -382,7 +392,7 @@ export default function Home() {
                         </span>
                         <span
                           className={`text-[11px] font-semibold ${
-                            active ? "text-[#49263D]" : "text-[#957F94]"
+                            active ? "text-[#49263D]" : "text-[#826A80]"
                           }`}
                         >
                           {em.label}
@@ -486,8 +496,8 @@ export default function Home() {
                   <span className="text-gradient-brand">stays with you</span>
                 </h2>
                 <p className="mx-auto mt-2.5 max-w-[44ch] text-[14px] leading-relaxed text-[#795A70] lg:mx-0 sm:text-[15px]">
-                  Powerful tools for reflection, conversation, and calm —
-                  designed to feel quiet, not clinical.
+                  Talk things through, check in with your mood, or take a
+                  short calming break — all in one quiet place.
                 </p>
               </div>
               <Link
@@ -530,7 +540,7 @@ export default function Home() {
                   <h3 className="relative mt-4 text-[15px] font-bold tracking-[-0.02em] text-[#49263D] sm:text-[16px]">
                     {feature.title}
                   </h3>
-                  <p className="relative mt-1.5 text-[13px] leading-relaxed text-[#927C8B]">
+                  <p className="relative mt-1.5 text-[13px] leading-relaxed text-[#806A79]">
                     {feature.description}
                   </p>
                   <div className="relative mt-4 flex items-center gap-2 text-[12px] font-semibold text-[#B74783] opacity-0 transition duration-300 group-hover:opacity-100">
@@ -633,20 +643,40 @@ export default function Home() {
 
       {/* Activity Modal Overlay (shared with voice mode) */}
       {stressPrompt && (
-        <div className="fixed inset-0 z-[100] flex items-center justify-center bg-[#FFF6FA]/75 p-4 backdrop-blur-md">
-          <div className="relative flex max-h-[90vh] w-full max-w-4xl flex-col overflow-y-auto rounded-[22px] border border-[#EADCE5] bg-[rgba(15,12,28,0.95)] shadow-[0_30px_100px_rgba(0,0,0,0.55)] backdrop-blur-3xl">
-            <div className="sticky top-0 z-10 flex items-center justify-between border-b border-[#EADCE5] bg-[rgba(15,12,28,0.95)] p-5 backdrop-blur">
+        <div
+          className="fixed inset-0 z-[100] flex items-center justify-center bg-[#49263D]/30 p-4 backdrop-blur-md"
+          onClick={(e) => {
+            if (e.target === e.currentTarget) setStressPrompt(null);
+          }}
+        >
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="activity-dialog-title"
+            aria-describedby="activity-dialog-description"
+            className="relative flex max-h-[90vh] w-full max-w-4xl flex-col overflow-y-auto rounded-[22px] border border-[#EADCE5] bg-white shadow-[0_30px_100px_rgba(73,38,61,0.25)]"
+          >
+            <div className="sticky top-0 z-10 flex items-center justify-between gap-4 border-b border-[#EADCE5] bg-white/95 p-5 backdrop-blur">
               <div>
-                <h3 className="font-display text-lg font-semibold text-[#49263D]">{stressPrompt.activity.title}</h3>
-                <p className="text-sm text-[#49263D]/50">{stressPrompt.activity.description}</p>
+                <h3
+                  id="activity-dialog-title"
+                  className="text-lg font-semibold text-[#49263D]"
+                >
+                  {stressPrompt.activity.title}
+                </h3>
+                <p id="activity-dialog-description" className="text-sm text-[#795A70]">
+                  {stressPrompt.activity.description}
+                </p>
               </div>
-              <Button 
-                variant="ghost" 
-                size="icon" 
-                className="rounded-full shrink-0"
+              <Button
+                variant="ghost"
+                size="icon"
+                className="shrink-0 rounded-full text-[#49263D] hover:bg-[#FFF0F6]"
+                aria-label="Close activity"
+                autoFocus
                 onClick={() => setStressPrompt(null)}
               >
-                <X className="w-5 h-5" />
+                <X className="w-5 h-5" aria-hidden />
               </Button>
             </div>
             <div className="p-4 flex-1">
@@ -659,7 +689,6 @@ export default function Home() {
         </div>
       )}
 
-      {/* Add custom animations to globals.css */}
     </div>
   );
 }

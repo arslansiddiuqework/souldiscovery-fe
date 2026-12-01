@@ -580,19 +580,19 @@ export default function AssessmentCenterPage() {
                   <div className="flex w-full flex-col gap-2 sm:flex-row sm:items-center lg:w-auto">
                     <label className="relative block min-w-0 flex-1 sm:w-[240px] sm:flex-none">
                       <span className="sr-only">Search assessments</span>
-                      <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#927C8B]" />
+                      <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#806A79]" />
                       <input
                         value={search}
                         onChange={(e) => setSearch(e.target.value)}
                         placeholder="Search assessments..."
-                        className="h-10 w-full rounded-full border border-[#EADCE5] bg-white pl-9 pr-9 text-sm text-[#49263D] shadow-sm transition placeholder:text-[#927C8B] focus:border-[#B74783]/40 focus:outline-none focus:ring-2 focus:ring-[#B74783]/15"
+                        className="h-10 w-full rounded-full border border-[#EADCE5] bg-white pl-9 pr-9 text-sm text-[#49263D] shadow-sm transition placeholder:text-[#806A79] focus:border-[#B74783]/40 focus:outline-none focus:ring-2 focus:ring-[#B74783]/15"
                       />
                       {search && (
                         <button
                           type="button"
                           aria-label="Clear search"
                           onClick={() => setSearch("")}
-                          className="absolute right-2.5 top-1/2 flex h-6 w-6 -translate-y-1/2 items-center justify-center rounded-full text-[#927C8B] hover:bg-[#FFF0F6] hover:text-[#B74783]"
+                          className="absolute right-2.5 top-1/2 flex h-6 w-6 -translate-y-1/2 items-center justify-center rounded-full text-[#806A79] hover:bg-[#FFF0F6] hover:text-[#B74783]"
                         >
                           <X className="h-3.5 w-3.5" />
                         </button>
@@ -760,7 +760,7 @@ export default function AssessmentCenterPage() {
                   </>
                 )}
 
-                <p className="mt-8 text-xs leading-relaxed text-[#927C8B]">
+                <p className="mt-8 text-xs leading-relaxed text-[#806A79]">
                   Screening and reflection results are not a diagnosis. Explore
                   wellness activities anytime in your{" "}
                   <Link

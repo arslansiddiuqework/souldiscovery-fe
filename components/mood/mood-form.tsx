@@ -104,7 +104,7 @@ export function MoodForm({ onSuccess, initialMoodScore = 50 }: MoodFormProps) {
           <p className="font-display text-lg font-semibold text-[#49263D]">
             {currentEmotion.description}
           </p>
-          <p className="text-sm text-[#927C8B]">
+          <p className="text-sm text-[#806A79]">
             Score: {moodScore}%
           </p>
         </div>

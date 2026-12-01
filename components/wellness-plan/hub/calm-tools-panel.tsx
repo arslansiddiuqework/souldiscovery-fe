@@ -302,7 +302,7 @@ export function CalmToolsPanel() {
                       {tile.title}
                     </span>
                   </span>
-                  <span className="mt-0.5 block text-[11px] font-semibold text-[#927C8B]">
+                  <span className="mt-0.5 block text-[11px] font-semibold text-[#806A79]">
                     {tile.hint}
                   </span>
                 </span>
@@ -344,7 +344,7 @@ export function CalmToolsPanel() {
                   <span className="block font-display text-sm font-bold text-[#49263D]">
                     {scene.title}
                   </span>
-                  <span className="block text-[10px] font-semibold text-[#927C8B]">Open scene</span>
+                  <span className="block text-[10px] font-semibold text-[#806A79]">Open scene</span>
                 </span>
               </button>
             );

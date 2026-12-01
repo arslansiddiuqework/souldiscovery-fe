@@ -75,12 +75,12 @@ export function TodoApp() {
       >
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
-            <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#927C8B]">
+            <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#806A79]">
               Today&apos;s rhythm
             </p>
             <p className="mt-1 font-display text-2xl font-bold text-[#49263D]">
               {stats.done}
-              <span className="text-base font-semibold text-[#927C8B]">
+              <span className="text-base font-semibold text-[#806A79]">
                 {" "}
                 / {stats.total} complete
               </span>
@@ -132,7 +132,7 @@ export function TodoApp() {
               <p className="font-display text-lg font-bold text-[#49263D]">
                 {card.value}
               </p>
-              <p className="text-[10px] font-semibold uppercase tracking-wide text-[#927C8B]">
+              <p className="text-[10px] font-semibold uppercase tracking-wide text-[#806A79]">
                 {card.label}
               </p>
             </div>
@@ -172,7 +172,7 @@ export function TodoApp() {
           <button
             type="button"
             onClick={clearCompleted}
-            className="text-xs font-semibold text-[#927C8B] hover:text-[#B74783] hover:underline"
+            className="text-xs font-semibold text-[#806A79] hover:text-[#B74783] hover:underline"
           >
             Clear completed
           </button>
@@ -205,7 +205,7 @@ export function TodoApp() {
                   ? "Nothing tagged for today"
                   : "Your list is clear"}
             </p>
-            <p className="mx-auto mt-1 max-w-[34ch] text-sm text-[#927C8B]">
+            <p className="mx-auto mt-1 max-w-[34ch] text-sm text-[#806A79]">
               {filter === "done"
                 ? "Completed tasks will gather here like soft milestones."
                 : "Add one small step — progress often starts quietly."}

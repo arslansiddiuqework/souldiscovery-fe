@@ -124,7 +124,7 @@ export function MoodTrendChart() {
             <Loader2 className="h-6 w-6 animate-spin text-[#B74783]" />
           </div>
         ) : !hasData ? (
-          <div className="flex h-full items-center justify-center text-sm text-[#927C8B]">
+          <div className="flex h-full items-center justify-center text-sm text-[#806A79]">
             Track your mood to see trends here.
           </div>
         ) : (

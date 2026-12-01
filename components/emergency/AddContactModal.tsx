@@ -185,7 +185,7 @@ export function AddContactModal({ onAdd, onClose }: Props) {
             >
               Add Emergency Contact
             </h2>
-            <p className="mt-1 text-sm leading-relaxed text-[#927C8B]">
+            <p className="mt-1 text-sm leading-relaxed text-[#806A79]">
               Add a trusted person who can be reached in case of an emergency.
             </p>
           </div>
@@ -250,7 +250,7 @@ export function AddContactModal({ onAdd, onClose }: Props) {
                   </option>
                 ))}
               </select>
-              <ChevronDown className="pointer-events-none absolute right-4 top-1/2 h-4 w-4 -translate-y-1/2 text-[#927C8B]" />
+              <ChevronDown className="pointer-events-none absolute right-4 top-1/2 h-4 w-4 -translate-y-1/2 text-[#806A79]" />
             </div>
           </div>
 

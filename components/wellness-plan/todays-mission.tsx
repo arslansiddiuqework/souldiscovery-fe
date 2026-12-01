@@ -23,7 +23,7 @@ export function TodaysMission({
         <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-[#B74783]">
           Today
         </p>
-        <p className="mt-2 text-sm text-[#927C8B]">
+        <p className="mt-2 text-sm text-[#806A79]">
           Your plan window has ended. Start a new plan when you&apos;re ready.
         </p>
       </div>
@@ -56,7 +56,7 @@ export function TodaysMission({
             <p className="text-[11px] font-semibold tracking-wide text-[#B74783]">
               Today · Day {day.dayNumber}
             </p>
-            <p className="text-[12px] font-semibold tabular-nums text-[#927C8B]">
+            <p className="text-[12px] font-semibold tabular-nums text-[#806A79]">
               <span className="text-[#49263D]">{done}</span>/{total}
               {minutesLeft > 0 ? (
                 <span className="font-medium"> · {minutesLeft}m left</span>
@@ -140,7 +140,7 @@ export function TodaysMission({
                   >
                     {task.title}
                   </p>
-                  <p className="truncate text-[12px] text-[#927C8B]">
+                  <p className="truncate text-[12px] text-[#806A79]">
                     {task.estimatedMinutes} min · {task.description}
                   </p>
                 </div>
@@ -316,7 +316,7 @@ function RelaxAmbience({
             ? "Beautifully done. Rest in this quiet moment."
             : `A calm space for ${theme.toLowerCase()}.`}
         </motion.p>
-        <p className="mt-1.5 max-w-[220px] text-[12px] leading-relaxed text-[#927C8B]">
+        <p className="mt-1.5 max-w-[220px] text-[12px] leading-relaxed text-[#806A79]">
           {allDone
             ? `Day ${dayNumber} complete — come back tomorrow for the next unlock.`
             : "Inhale slowly, then continue your next practice when ready."}

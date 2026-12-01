@@ -166,7 +166,7 @@ function MoodCheckInRing({
         <p className="text-[1.85rem] font-bold leading-none tracking-[-0.04em] text-[#49263D]">
           {moodScore == null ? "—" : Math.round(moodScore)}
         </p>
-        <p className="mt-1 text-[11px] font-semibold uppercase tracking-[0.08em] text-[#957F94]">
+        <p className="mt-1 text-[11px] font-semibold uppercase tracking-[0.08em] text-[#826A80]">
           {moodLabel}
         </p>
       </div>
@@ -327,7 +327,7 @@ export function WeeklySummary() {
     return (
       <div className={cn(progressPanelClass, "flex min-h-[420px] items-center justify-center gap-3")}>
         <Loader2 className="h-7 w-7 animate-spin text-[#B74783] motion-reduce:animate-none" />
-        <p className="text-sm text-[#927C8B]">Loading your progress…</p>
+        <p className="text-sm text-[#806A79]">Loading your progress…</p>
       </div>
     );
   }
@@ -372,7 +372,7 @@ export function WeeklySummary() {
           <h1 className="mt-1 text-2xl font-bold tracking-tight text-[#49263D] sm:text-[1.85rem]">
             {greetingFor(now)}, {firstName(user?.name)}
           </h1>
-          <p className="mt-1.5 max-w-xl text-sm leading-relaxed text-[#927C8B]">
+          <p className="mt-1.5 max-w-xl text-sm leading-relaxed text-[#806A79]">
             Take a moment to see how you&apos;ve been feeling and what you&apos;ve finished.
           </p>
         </div>
@@ -413,7 +413,7 @@ export function WeeklySummary() {
           <div className="flex items-start justify-between gap-2">
             <div>
               <h2 className="text-sm font-bold text-[#49263D]">Mood check-in</h2>
-              <p className="mt-0.5 text-[11px] text-[#957F94]">Period average</p>
+              <p className="mt-0.5 text-[11px] text-[#826A80]">Period average</p>
             </div>
             <Sparkles className="h-4 w-4 text-[#B74783]" aria-hidden />
           </div>
@@ -446,7 +446,7 @@ export function WeeklySummary() {
           <div className="flex items-start justify-between gap-2">
             <div>
               <h2 className="text-sm font-bold text-[#49263D]">Your mood trend</h2>
-              <p className="mt-0.5 text-[11px] text-[#957F94]">
+              <p className="mt-0.5 text-[11px] text-[#826A80]">
                 {range === 7 ? "This week" : `Last ${range} days`}
               </p>
             </div>
@@ -483,7 +483,7 @@ export function WeeklySummary() {
                     dataKey="label"
                     axisLine={false}
                     tickLine={false}
-                    tick={{ fill: "#957F94", fontSize: 10 }}
+                    tick={{ fill: "#826A80", fontSize: 10 }}
                     interval="preserveStartEnd"
                     minTickGap={range === 7 ? 4 : 16}
                   />
@@ -497,7 +497,7 @@ export function WeeklySummary() {
                       const parts = moodParts(point.averageMood);
                       return (
                         <div className="rounded-2xl border border-[#EADCE5] bg-white px-3 py-2 shadow-md">
-                          <p className="text-[11px] text-[#957F94]">{point.fullLabel}</p>
+                          <p className="text-[11px] text-[#826A80]">{point.fullLabel}</p>
                           <p className="mt-0.5 text-sm font-semibold text-[#49263D]">
                             Mood score: {Math.round(point.averageMood)}/100
                           </p>
@@ -536,7 +536,7 @@ export function WeeklySummary() {
         <section className={cn(progressPanelClass, "p-5 lg:col-span-4")}>
           <div>
             <h2 className="text-sm font-bold text-[#49263D]">Wellness habits</h2>
-            <p className="mt-0.5 text-[11px] text-[#957F94]">
+            <p className="mt-0.5 text-[11px] text-[#826A80]">
               Finished activities this period
             </p>
           </div>
@@ -557,7 +557,7 @@ export function WeeklySummary() {
                       <p className="truncate text-sm font-semibold text-[#49263D]">
                         {habit.label}
                       </p>
-                      <p className="text-[11px] text-[#957F94]">{habit.display} sessions</p>
+                      <p className="text-[11px] text-[#826A80]">{habit.display} sessions</p>
                     </div>
                   </div>
                   <span className="text-xs font-bold text-[#795A70]">{habit.pct}%</span>
@@ -572,7 +572,7 @@ export function WeeklySummary() {
             ))}
           </ul>
           {!activityTotalsOk ? (
-            <p className="mt-4 text-xs text-[#957F94]">Some activity sources couldn&apos;t load.</p>
+            <p className="mt-4 text-xs text-[#826A80]">Some activity sources couldn&apos;t load.</p>
           ) : null}
         </section>
       </div>
@@ -630,7 +630,7 @@ export function WeeklySummary() {
                   dataKey="label"
                   axisLine={false}
                   tickLine={false}
-                  tick={{ fill: "#957F94", fontSize: 10 }}
+                  tick={{ fill: "#826A80", fontSize: 10 }}
                   interval="preserveStartEnd"
                   minTickGap={range === 7 ? 8 : 18}
                 />
@@ -639,7 +639,7 @@ export function WeeklySummary() {
                   axisLine={false}
                   tickLine={false}
                   width={28}
-                  tick={{ fill: "#957F94", fontSize: 10 }}
+                  tick={{ fill: "#826A80", fontSize: 10 }}
                 />
                 <Tooltip
                   content={({ active, payload }) => {
@@ -648,7 +648,7 @@ export function WeeklySummary() {
                     if (!row) return null;
                     return (
                       <div className="rounded-2xl border border-[#EADCE5] bg-white px-3 py-2 shadow-md">
-                        <p className="text-[11px] text-[#957F94]">{row.fullLabel}</p>
+                        <p className="text-[11px] text-[#826A80]">{row.fullLabel}</p>
                         <p className="mt-1 text-xs font-semibold text-[#49263D]">
                           Mood: {row.mood == null ? "—" : Math.round(row.mood)}
                         </p>

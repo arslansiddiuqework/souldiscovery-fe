@@ -229,6 +229,7 @@ export function CampfireGame() {
           <Button
             variant="outline"
             size="icon"
+            aria-label={isPlaying ? "Pause" : "Play"}
             onClick={togglePlay}
             className="rounded-full border-amber-500/40 hover:bg-amber-500/10"
           >

@@ -127,7 +127,7 @@ export function YogaExperience({ mode = "panel", onOpenSession, onExitPanel }: P
                 {exercises.length} poses
               </span>
             </div>
-            <p className="mt-0.5 truncate text-[11px] font-semibold text-[#927C8B] sm:text-xs">
+            <p className="mt-0.5 truncate text-[11px] font-semibold text-[#806A79] sm:text-xs">
               Move gently. Feel more balanced.
             </p>
           </div>

@@ -65,7 +65,7 @@ export function SummaryCards({
           <div className="min-w-0">
             <p className="truncate text-[10px] font-semibold text-[#795A70]">Latest</p>
             <p className="truncate text-sm font-bold text-[#49263D]">{latestMood.label}</p>
-            <p className="truncate text-[10px] text-[#957F94]">{latestMood.score}/100</p>
+            <p className="truncate text-[10px] text-[#826A80]">{latestMood.score}/100</p>
           </div>
         </article>
       ) : null}

@@ -26,7 +26,7 @@ const SelectTrigger = React.forwardRef<
   >
     {children}
     <SelectPrimitive.Icon asChild>
-      <ChevronDown className="h-4 w-4 shrink-0 self-center text-[#927C8B] transition-transform duration-200" />
+      <ChevronDown className="h-4 w-4 shrink-0 self-center text-[#806A79] transition-transform duration-200" />
     </SelectPrimitive.Icon>
   </SelectPrimitive.Trigger>
 ))

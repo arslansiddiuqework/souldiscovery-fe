@@ -154,7 +154,7 @@ export function AssessmentFlow({
             <h3 className="font-display text-xl font-semibold text-[#49263D]">
               Crafting your wellness plan
             </h3>
-            <p className="max-w-sm text-sm text-[#927C8B]">
+            <p className="max-w-sm text-sm text-[#806A79]">
               Soul Discovery is shaping daily missions around your goals, time, and
               preferred practices…
             </p>
@@ -170,7 +170,7 @@ export function AssessmentFlow({
       <CardContent className="relative space-y-5 p-5 md:p-7">
         <div className="space-y-3">
           <div className="flex items-center justify-between gap-3">
-            <span className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.08em] text-[#927C8B]">
+            <span className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.08em] text-[#806A79]">
               <Sparkles className="h-3.5 w-3.5 text-[#B74783]" />
               Assessment · Step {step + 1} of {TOTAL_STEPS}
             </span>
@@ -223,13 +223,13 @@ export function AssessmentFlow({
                 </QuestionTitle>
                 <div className="space-y-5 px-2 pt-4">
                   <div className="flex items-end justify-between">
-                    <span className="text-sm text-[#927C8B]">
+                    <span className="text-sm text-[#806A79]">
                       Calm
                     </span>
                     <span className="font-display text-5xl font-bold text-[#49263D]">
                       {stressLevel}
                     </span>
-                    <span className="text-sm text-[#927C8B]">
+                    <span className="text-sm text-[#806A79]">
                       Intense
                     </span>
                   </div>
@@ -240,7 +240,7 @@ export function AssessmentFlow({
                     step={1}
                     onValueChange={(v) => setStressLevel(v[0] ?? 5)}
                   />
-                  <div className="flex justify-between text-xs text-[#927C8B]">
+                  <div className="flex justify-between text-xs text-[#806A79]">
                     <span>1</span>
                     <span>10</span>
                   </div>
@@ -289,7 +289,7 @@ export function AssessmentFlow({
                 <QuestionTitle>
                   Which activities do you enjoy?
                 </QuestionTitle>
-                <p className="text-sm text-[#927C8B]">
+                <p className="text-sm text-[#806A79]">
                   Select all that resonate — we&apos;ll weave them into your days.
                 </p>
                 <div className="grid gap-3 sm:grid-cols-2">

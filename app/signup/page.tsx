@@ -74,7 +74,7 @@ export default function SignupPage() {
             <h1 className="text-3xl font-bold tracking-tight text-[#49263D] md:text-4xl">
               Create your account
             </h1>
-            <p className="mt-2 text-base text-[#927C8B]">
+            <p className="mt-2 text-base text-[#806A79]">
               Start your journey with {BRAND_NAME} today
             </p>
           </div>
@@ -87,7 +87,7 @@ export default function SignupPage() {
                     Name
                   </label>
                   <div className="relative">
-                    <User className="absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-[#927C8B]" />
+                    <User className="absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-[#806A79]" />
                     <Input
                       id="name"
                       type="text"
@@ -104,7 +104,7 @@ export default function SignupPage() {
                     Email
                   </label>
                   <div className="relative">
-                    <Mail className="absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-[#927C8B]" />
+                    <Mail className="absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-[#806A79]" />
                     <Input
                       id="email"
                       type="email"
@@ -123,7 +123,7 @@ export default function SignupPage() {
                   Password
                 </label>
                 <div className="relative">
-                  <Lock className="absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-[#927C8B]" />
+                  <Lock className="absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-[#806A79]" />
                   <Input
                     id="password"
                     type={showPassword ? "text" : "password"}
@@ -136,7 +136,7 @@ export default function SignupPage() {
                   <button
                     type="button"
                     onClick={() => setShowPassword(!showPassword)}
-                    className="absolute right-4 top-1/2 -translate-y-1/2 text-[#927C8B] transition-colors hover:text-[#D9B8F5]"
+                    className="absolute right-4 top-1/2 -translate-y-1/2 text-[#806A79] transition-colors hover:text-[#D9B8F5]"
                     aria-label={showPassword ? "Hide password" : "Show password"}
                   >
                     {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
@@ -149,7 +149,7 @@ export default function SignupPage() {
                   Confirm Password
                 </label>
                 <div className="relative">
-                  <Lock className="absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-[#927C8B]" />
+                  <Lock className="absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-[#806A79]" />
                   <Input
                     id="confirmPassword"
                     type={showConfirmPassword ? "text" : "password"}
@@ -162,7 +162,7 @@ export default function SignupPage() {
                   <button
                     type="button"
                     onClick={() => setShowConfirmPassword(!showConfirmPassword)}
-                    className="absolute right-4 top-1/2 -translate-y-1/2 text-[#927C8B] transition-colors hover:text-[#D9B8F5]"
+                    className="absolute right-4 top-1/2 -translate-y-1/2 text-[#806A79] transition-colors hover:text-[#D9B8F5]"
                     aria-label={showConfirmPassword ? "Hide password" : "Show password"}
                   >
                     {showConfirmPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
@@ -190,7 +190,7 @@ export default function SignupPage() {
           />
 
           <div className="mt-8 border-t border-[#EADCE5] pt-6">
-            <p className="text-center text-sm text-[#927C8B]">
+            <p className="text-center text-sm text-[#806A79]">
               Already have an account?{" "}
               <Link href="/login" className="font-semibold text-[#B47BCF] hover:underline">
                 Sign in

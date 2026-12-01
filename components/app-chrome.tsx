@@ -15,9 +15,28 @@ function hideGlobalChrome(pathname: string | null) {
   return false;
 }
 
-/** Footer is home-only; all other routes stay chrome-light for viewport layouts. */
+/**
+ * Footer shows on public marketing, info, and legal pages so visitors can
+ * always reach About, Pricing, Contact and the policies. App screens
+ * (dashboard, therapy, wellness plan…) and the single-screen Features and
+ * Pricing layouts (100dvh) stay chrome-light.
+ */
+const FOOTER_ROUTES = new Set([
+  "/",
+  "/about",
+  "/faq",
+  "/help",
+  "/contact",
+  "/privacy",
+  "/terms",
+  "/cookies",
+  "/assessments",
+]);
+
 function showFooter(pathname: string | null) {
-  return pathname === "/" || pathname === "";
+  if (!pathname) return false;
+  const normalized = pathname.length > 1 ? pathname.replace(/\/+$/, "") : pathname;
+  return FOOTER_ROUTES.has(normalized || "/");
 }
 
 export function AppChrome({ children }: { children: React.ReactNode }) {
@@ -28,7 +47,7 @@ export function AppChrome({ children }: { children: React.ReactNode }) {
   return (
     <div className="relative w-full max-w-[100vw] overflow-x-hidden">
       {!focused && <Navbar />}
-      <main className="min-h-screen w-full overflow-x-hidden">{children}</main>
+      <main id="main-content" tabIndex={-1} className="min-h-screen w-full overflow-x-hidden focus:outline-none">{children}</main>
       {footerVisible && <Footer />}
     </div>
   );

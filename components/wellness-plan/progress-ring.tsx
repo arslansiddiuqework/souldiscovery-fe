@@ -63,7 +63,7 @@ export function ProgressRing({
           {clamped}%
         </span>
         {label && (
-          <span className="text-[10px] font-semibold uppercase tracking-[0.08em] text-[#927C8B]">
+          <span className="text-[10px] font-semibold uppercase tracking-[0.08em] text-[#806A79]">
             {label}
           </span>
         )}

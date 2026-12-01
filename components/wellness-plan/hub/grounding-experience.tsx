@@ -65,7 +65,7 @@ export function GroundingExperience({ onClose }: Props) {
     return (
       <div className="space-y-4 pt-2">
         <h3 className="text-xl font-bold text-[#512943]">Grounding Exercise</h3>
-        <p className="text-sm leading-relaxed text-[#957F94]">
+        <p className="text-sm leading-relaxed text-[#826A80]">
           A short sensory practice to reconnect with the present. Move at your
           own pace — nothing is recorded.
         </p>
@@ -101,7 +101,7 @@ export function GroundingExperience({ onClose }: Props) {
     return (
       <div className="space-y-4 pt-2 text-center">
         <h3 className="text-xl font-bold text-[#512943]">Well done</h3>
-        <p className="text-sm text-[#957F94]">
+        <p className="text-sm text-[#826A80]">
           You gave yourself a few moments of presence. That counts.
         </p>
         <Button
@@ -119,7 +119,7 @@ export function GroundingExperience({ onClose }: Props) {
 
   return (
     <div className="space-y-5 pt-2">
-      <div className="flex items-center justify-between text-xs font-semibold text-[#957F94]">
+      <div className="flex items-center justify-between text-xs font-semibold text-[#826A80]">
         <span>
           Step {step + 1} of {steps.length}
         </span>
@@ -140,7 +140,7 @@ export function GroundingExperience({ onClose }: Props) {
         <p className="mt-2 text-base font-medium text-[#512943]">
           {current.prompt}
         </p>
-        <p className="mt-2 text-sm text-[#957F94]">{current.hint}</p>
+        <p className="mt-2 text-sm text-[#826A80]">{current.hint}</p>
       </div>
       <div className="flex flex-wrap gap-2">
         <Button

@@ -617,7 +617,7 @@ export default function Dashboard() {
       <div className="flex min-h-screen items-center justify-center">
         <div className="flex flex-col items-center gap-4">
           <div className="h-10 w-10 animate-spin rounded-full border-2 border-primary/20 border-t-primary" />
-          <p className="text-sm text-[#927C8B]">
+          <p className="text-sm text-[#806A79]">
             Preparing your dashboard
           </p>
         </div>
@@ -705,6 +705,7 @@ export default function Dashboard() {
                 <Button
                   variant="ghost"
                   size="icon"
+                  aria-label="Refresh today's stats"
                   onClick={fetchDailyStats}
                   className="group h-8 w-8 rounded-full border border-[#EADCE5] bg-white text-[#B74783] shadow-soft"
                   title="Refresh"
@@ -727,7 +728,7 @@ export default function Dashboard() {
                   <h2 className="mt-1 font-display text-lg font-bold tracking-tight text-[#49263D] sm:text-xl">
                     Calendar & tasks
                   </h2>
-                  <p className="mt-1 text-xs text-[#927C8B] sm:text-sm">
+                  <p className="mt-1 text-xs text-[#806A79] sm:text-sm">
                     Pick a date, then keep a simple list just for that day.
                   </p>
                 </div>
@@ -753,7 +754,7 @@ export default function Dashboard() {
                 <h2 className="mt-1 font-display text-lg font-bold tracking-tight sm:text-xl">
                   Talk it through, your way
                 </h2>
-                <p className="mt-1 max-w-md text-xs leading-relaxed text-[#927C8B] sm:text-sm">
+                <p className="mt-1 max-w-md text-xs leading-relaxed text-[#806A79] sm:text-sm">
                   Chat or speak — both are free, private, and ready when you
                   are.
                 </p>
@@ -872,7 +873,7 @@ export default function Dashboard() {
                       <p className="font-display text-lg font-bold text-[#49263D]">
                         Speak Freely
                       </p>
-                      <p className="mt-0.5 text-xs text-[#927C8B]">
+                      <p className="mt-0.5 text-xs text-[#806A79]">
                         Voice support that listens with care
                       </p>
                       <span className="mt-2.5 inline-flex items-center gap-1 rounded-full bg-[#FFF0F6] px-3 py-1.5 text-[11px] font-semibold text-[#C44B86] ring-1 ring-[#F0CADA]">
@@ -939,18 +940,18 @@ export default function Dashboard() {
                                 {insight.title}
                               </p>
                             </div>
-                            <p className="mt-1 text-xs leading-relaxed text-[#927C8B]">
+                            <p className="mt-1 text-xs leading-relaxed text-[#806A79]">
                               {insight.description}
                             </p>
                           </div>
                         ))
                       ) : (
                         <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-[#EADCE5] bg-white/60 px-4 py-8 text-center">
-                          <Activity className="mb-2 h-7 w-7 text-[#927C8B]/40" />
+                          <Activity className="mb-2 h-7 w-7 text-[#806A79]/40" />
                           <p className="text-sm font-medium text-[#49263D]">
                             Insights will appear here
                           </p>
-                          <p className="mt-1 max-w-[26ch] text-xs text-[#927C8B]">
+                          <p className="mt-1 max-w-[26ch] text-xs text-[#806A79]">
                             Complete a few activities and we&apos;ll surface
                             gentle patterns.
                           </p>
@@ -979,11 +980,11 @@ export default function Dashboard() {
                     </div>
                     {checkIns.length === 0 ? (
                       <div className="rounded-2xl border border-dashed border-[#EADCE5] bg-white/60 px-4 py-10 text-center">
-                        <Calendar className="mx-auto mb-2 h-7 w-7 text-[#927C8B]/40" />
+                        <Calendar className="mx-auto mb-2 h-7 w-7 text-[#806A79]/40" />
                         <p className="text-sm font-medium text-[#49263D]">
                           No check-ins yet
                         </p>
-                        <p className="mx-auto mt-1 max-w-[28ch] text-xs text-[#927C8B]">
+                        <p className="mx-auto mt-1 max-w-[28ch] text-xs text-[#806A79]">
                           Log meditation, movement, or anything that supported
                           you today.
                         </p>
@@ -1002,7 +1003,7 @@ export default function Dashboard() {
                               <p className="truncate text-xs font-bold text-[#49263D]">
                                 {activity.name}
                               </p>
-                              <p className="text-[10px] text-[#927C8B]">
+                              <p className="text-[10px] text-[#806A79]">
                                 {formatDistanceToNow(
                                   new Date(activity.timestamp),
                                   { addSuffix: true }
@@ -1016,7 +1017,8 @@ export default function Dashboard() {
                           <Button
                             variant="ghost"
                             size="icon"
-                            className="h-7 w-7 shrink-0 text-[#927C8B] opacity-0 transition group-hover:opacity-100 hover:text-destructive"
+                            aria-label="Delete activity"
+                            className="h-7 w-7 shrink-0 text-[#806A79] opacity-0 transition group-hover:opacity-100 focus-visible:opacity-100 hover:text-destructive"
                             onClick={() =>
                               handleDeleteActivity(activity._id || activity.id)
                             }
@@ -1038,7 +1040,7 @@ export default function Dashboard() {
                       <h2 className="mt-1 font-display text-xl font-bold tracking-tight text-[#49263D]">
                         Care when you need it deeper
                       </h2>
-                      <p className="mt-1 max-w-lg text-xs leading-relaxed text-[#927C8B] sm:text-sm">
+                      <p className="mt-1 max-w-lg text-xs leading-relaxed text-[#806A79] sm:text-sm">
                         AI stays free. Optional ${SESSION_PRICE_USD} · 90-min
                         psychologist sessions — private and on your schedule.
                       </p>
@@ -1107,6 +1109,7 @@ export default function Dashboard() {
                 <Button
                   variant="ghost"
                   size="icon"
+                  aria-label="Close check-in chat"
                   onClick={() => setShowCheckInChat(false)}
                 >
                   <X className="h-4 w-4" />
@@ -1151,13 +1154,14 @@ export default function Dashboard() {
                 <h3 className="font-display text-lg font-semibold text-[#49263D]">
                   {stressPrompt.activity.title}
                 </h3>
-                <p className="text-sm text-[#927C8B]">
+                <p className="text-sm text-[#806A79]">
                   {stressPrompt.activity.description}
                 </p>
               </div>
               <Button
                 variant="ghost"
                 size="icon"
+                aria-label="Close activity"
                 className="shrink-0 rounded-full"
                 onClick={() => setStressPrompt(null)}
               >

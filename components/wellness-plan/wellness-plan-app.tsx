@@ -374,7 +374,7 @@ export function WellnessPlanApp() {
             >
               <ArrowLeft className="h-4 w-4" />
             </Button>
-            <p className="text-[12px] font-semibold text-[#927C8B]">
+            <p className="text-[12px] font-semibold text-[#806A79]">
               Wellness Plan
             </p>
           </div>
@@ -422,7 +422,7 @@ export function WellnessPlanApp() {
               <h1 className="text-2xl font-bold tracking-tight text-[#512943]">
                 Create a plan
               </h1>
-              <p className="mt-1 text-sm text-[#957F94]">
+              <p className="mt-1 text-sm text-[#826A80]">
                 A short check-in to personalise your schedule
               </p>
             </div>

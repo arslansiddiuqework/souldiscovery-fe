@@ -42,7 +42,7 @@ export function ActivePlanSummary({ plan, onContinue }: ActivePlanSummaryProps) 
             <h2 className="mt-1 text-xl font-bold tracking-[-0.02em] text-[#512943] md:text-[1.35rem]">
               {plan.title}
             </h2>
-            <p className="mt-1 max-w-[36ch] text-sm leading-relaxed text-[#957F94]">
+            <p className="mt-1 max-w-[36ch] text-sm leading-relaxed text-[#826A80]">
               {blurb}
             </p>
           </div>
@@ -54,7 +54,7 @@ export function ActivePlanSummary({ plan, onContinue }: ActivePlanSummaryProps) 
             <p className="text-lg font-bold leading-none text-[#512943]">
               {progress.percent}%
             </p>
-            <p className="mt-1 text-[10px] font-semibold uppercase tracking-[0.12em] text-[#957F94]">
+            <p className="mt-1 text-[10px] font-semibold uppercase tracking-[0.12em] text-[#826A80]">
               Progress
             </p>
           </div>
@@ -62,27 +62,27 @@ export function ActivePlanSummary({ plan, onContinue }: ActivePlanSummaryProps) 
 
         <div className="grid flex-1 grid-cols-1 gap-3 border-y border-[#F3E6EF] py-3 sm:grid-cols-3 sm:gap-4 xl:border-y-0 xl:border-l xl:py-0 xl:pl-6">
           <div>
-            <p className="text-[10px] font-semibold uppercase tracking-[0.1em] text-[#957F94]">
+            <p className="text-[10px] font-semibold uppercase tracking-[0.1em] text-[#826A80]">
               Current Streak
             </p>
             <p className="mt-1.5 text-base font-bold text-[#512943]">
               {plan.currentStreak}{" "}
-              <span className="text-sm font-semibold text-[#957F94]">Days</span>
+              <span className="text-sm font-semibold text-[#826A80]">Days</span>
             </p>
           </div>
           <div>
-            <p className="text-[10px] font-semibold uppercase tracking-[0.1em] text-[#957F94]">
+            <p className="text-[10px] font-semibold uppercase tracking-[0.1em] text-[#826A80]">
               Completed Tasks
             </p>
             <p className="mt-1.5 text-base font-bold text-[#512943]">
               {progress.completedTasks}
-              <span className="text-sm font-semibold text-[#957F94]">
+              <span className="text-sm font-semibold text-[#826A80]">
                 /{progress.totalTasks}
               </span>
             </p>
           </div>
           <div>
-            <p className="text-[10px] font-semibold uppercase tracking-[0.1em] text-[#957F94]">
+            <p className="text-[10px] font-semibold uppercase tracking-[0.1em] text-[#826A80]">
               Current Week
             </p>
             <p className="mt-1.5 text-base font-bold text-[#512943]">

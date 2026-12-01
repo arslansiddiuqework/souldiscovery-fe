@@ -55,7 +55,7 @@ export default function FaqPage() {
         })}
       </div>
 
-      <p className="mx-auto mt-8 max-w-3xl text-center text-sm text-[#927C8B]">
+      <p className="mx-auto mt-8 max-w-3xl text-center text-sm text-[#806A79]">
         Still need help?{" "}
         <Link href="/help" className="font-semibold text-[#B74783] hover:underline">
           Visit the Help Center

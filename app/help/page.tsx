@@ -1,3 +1,4 @@
+import { pageMetadata } from "@/lib/site";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -50,6 +51,13 @@ const HELP_LINKS = [
   },
 ];
 
+export const metadata = pageMetadata({
+  title: "Help Center",
+  description:
+    "Guides to your Soul Discovery account, wellness plans, the dashboard, psychologist sessions and emergency settings.",
+  path: "/help",
+});
+
 export default function HelpPage() {
   return (
     <InfoPageShell
@@ -87,7 +95,7 @@ export default function HelpPage() {
         ))}
       </div>
 
-      <p className="mx-auto mt-8 max-w-3xl text-center text-sm text-[#927C8B]">
+      <p className="mx-auto mt-8 max-w-3xl text-center text-sm text-[#806A79]">
         Can&apos;t find an answer?{" "}
         <Link href="/contact" className="font-semibold text-[#B74783] hover:underline">
           Contact Us

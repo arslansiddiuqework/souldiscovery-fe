@@ -64,7 +64,7 @@ export function NeedSupportNow({
                 <p className="text-sm font-semibold text-[#49263D]">{r.name}</p>
                 <p className="mt-0.5 text-xs text-[#716B7D]">{r.description}</p>
                 <p className="mt-1 text-xs font-medium text-[#B74783]">{r.contact}</p>
-                <p className="mt-1 text-[11px] text-[#927C8B]">{r.coverageNote}</p>
+                <p className="mt-1 text-[11px] text-[#806A79]">{r.coverageNote}</p>
                 {r.href && (
                   <a
                     href={r.href}

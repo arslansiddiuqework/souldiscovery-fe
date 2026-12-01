@@ -151,7 +151,7 @@ export function WellnessPlansHub({
                           <span
                             className={cn(
                               "mt-1 block truncate text-[10px] font-medium leading-none",
-                              active ? "text-white/80" : "text-[#927C8B]"
+                              active ? "text-white/80" : "text-[#806A79]"
                             )}
                           >
                             {tab.hint}

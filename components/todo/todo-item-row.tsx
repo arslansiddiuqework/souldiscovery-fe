@@ -54,13 +54,13 @@ export function TodoItemRow({
         <p
           className={cn(
             "text-sm font-semibold leading-snug text-[#49263D]",
-            todo.completed && "text-[#927C8B] line-through decoration-[#DFC7D6]"
+            todo.completed && "text-[#806A79] line-through decoration-[#DFC7D6]"
           )}
         >
           {todo.title}
         </p>
         {!compact && todo.notes && (
-          <p className="mt-1 text-xs leading-relaxed text-[#927C8B]">{todo.notes}</p>
+          <p className="mt-1 text-xs leading-relaxed text-[#806A79]">{todo.notes}</p>
         )}
         <div className="mt-2 flex flex-wrap items-center gap-1.5">
           {priority && (
@@ -80,7 +80,7 @@ export function TodoItemRow({
             </span>
           )}
           {todo.completed && todo.completedAt && (
-            <span className="text-[10px] font-medium text-[#927C8B]">
+            <span className="text-[10px] font-medium text-[#806A79]">
               Done {new Date(todo.completedAt).toLocaleDateString()}
             </span>
           )}
@@ -91,7 +91,7 @@ export function TodoItemRow({
         type="button"
         onClick={() => onRemove(todo.id)}
         aria-label={`Delete “${todo.title}”`}
-        className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-[#927C8B] opacity-100 transition hover:bg-[#FFF0F2] hover:text-[#B4233D] sm:opacity-0 sm:group-hover:opacity-100 focus-visible:opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D98CB4]"
+        className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-[#806A79] opacity-100 transition hover:bg-[#FFF0F2] hover:text-[#B4233D] sm:opacity-0 sm:group-hover:opacity-100 focus-visible:opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D98CB4]"
       >
         <Trash2 className="h-3.5 w-3.5" />
       </button>

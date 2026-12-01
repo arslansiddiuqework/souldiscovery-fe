@@ -189,7 +189,7 @@ export function RelaxationPlayer({
       <div className="flex items-center gap-3 rounded-[18px] bg-[#FBF7FA] px-3 py-2.5">
         <audio ref={audioRef} preload="none" className="hidden" />
         <AnimatedMusicLogo playing={false} />
-        <p className="text-[12px] font-medium text-[#927C8B]">
+        <p className="text-[12px] font-medium text-[#806A79]">
           Choose a track to begin
         </p>
       </div>
@@ -207,7 +207,7 @@ export function RelaxationPlayer({
           <p className="truncate text-[13px] font-bold text-[#49263D]">
             {track.title}
           </p>
-          <p className="truncate text-[11px] text-[#927C8B]">
+          <p className="truncate text-[11px] text-[#806A79]">
             {track.creator}
             {track.attributionRequired ? " · Attribution required" : ""}
           </p>

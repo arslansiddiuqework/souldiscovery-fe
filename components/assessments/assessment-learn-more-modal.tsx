@@ -182,7 +182,7 @@ export function AssessmentLearnMoreModal({
                       {typeBadgeLabel(assessment.typeBadge)}
                     </span>
                     {assessment.status === "coming_soon" && (
-                      <span className="rounded-full bg-[#F3F0F5] px-3 py-1 text-[11px] font-bold text-[#927C8B]">
+                      <span className="rounded-full bg-[#F3F0F5] px-3 py-1 text-[11px] font-bold text-[#806A79]">
                         Coming soon
                       </span>
                     )}
@@ -256,7 +256,7 @@ export function AssessmentLearnMoreModal({
                     <ArrowRight className="h-4 w-4" />
                   </button>
                 ) : (
-                  <span className="inline-flex h-12 flex-1 items-center justify-center rounded-full bg-[#F3F0F5] text-[14px] font-semibold text-[#927C8B]">
+                  <span className="inline-flex h-12 flex-1 items-center justify-center rounded-full bg-[#F3F0F5] text-[14px] font-semibold text-[#806A79]">
                     Coming soon
                   </span>
                 )}
