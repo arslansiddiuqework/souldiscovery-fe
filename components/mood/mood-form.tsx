@@ -53,13 +53,10 @@ export function MoodForm({ onSuccess, initialMoodScore = 50 }: MoodFormProps) {
 
     try {
       setIsLoading(true);
-      const token = localStorage.getItem("token");
-
       const response = await fetch("/api/mood", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
-          Authorization: `Bearer ${token}`,
         },
         body: JSON.stringify({ score: moodScore, source: moodSource, mood: categoricalMood }),
       });

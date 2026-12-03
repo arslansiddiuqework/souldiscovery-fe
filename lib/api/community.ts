@@ -10,8 +10,6 @@ export type ContactTopic =
 
 async function post(path: string, payload: Record<string, unknown>) {
   const headers: Record<string, string> = { "Content-Type": "application/json" };
-  const token = typeof window !== "undefined" ? localStorage.getItem("token") : null;
-  if (token) headers.Authorization = `Bearer ${token}`;
 
   const res = await fetch(`/api/community/${path}`, {
     method: "POST",

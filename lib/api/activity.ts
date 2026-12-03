@@ -1,3 +1,4 @@
+import { hasSessionHint } from "@/lib/auth-client";
 interface ActivityEntry {
   type: string;
   name: string;
@@ -8,14 +9,12 @@ interface ActivityEntry {
 export async function logActivity(
   data: ActivityEntry
 ): Promise<{ success: boolean; data: any }> {
-  const token = localStorage.getItem("token");
-  if (!token) throw new Error("Not authenticated");
+  if (!hasSessionHint()) throw new Error("Not authenticated");
 
   const response = await fetch("/api/activity", {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
-      Authorization: `Bearer ${token}`,
     },
     body: JSON.stringify(data),
   });
@@ -29,14 +28,10 @@ export async function logActivity(
 }
 
 export async function getActivityHistory(): Promise<{ success: boolean; data: any[] }> {
-  const token = localStorage.getItem("token");
-  if (!token) throw new Error("Not authenticated");
+  if (!hasSessionHint()) throw new Error("Not authenticated");
 
   const response = await fetch("/api/activity", {
     method: "GET",
-    headers: {
-      Authorization: `Bearer ${token}`,
-    },
   });
 
   if (!response.ok) {
@@ -48,14 +43,10 @@ export async function getActivityHistory(): Promise<{ success: boolean; data: an
 }
 
 export async function getTodayActivities(): Promise<{ success: boolean; data: any[] }> {
-  const token = localStorage.getItem("token");
-  if (!token) throw new Error("Not authenticated");
+  if (!hasSessionHint()) throw new Error("Not authenticated");
 
   const response = await fetch("/api/activity/today", {
     method: "GET",
-    headers: {
-      Authorization: `Bearer ${token}`,
-    },
   });
 
   if (!response.ok) {
@@ -67,14 +58,10 @@ export async function getTodayActivities(): Promise<{ success: boolean; data: an
 }
 
 export async function deleteActivity(activityId: string): Promise<{ success: boolean; message: string }> {
-  const token = localStorage.getItem("token");
-  if (!token) throw new Error("Not authenticated");
+  if (!hasSessionHint()) throw new Error("Not authenticated");
 
   const response = await fetch(`/api/activity/${activityId}`, {
     method: "DELETE",
-    headers: {
-      Authorization: `Bearer ${token}`,
-    },
   });
 
   if (!response.ok) {

@@ -1,8 +1,11 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getBackendUrl } from "@/lib/getBackendUrl";
+import { clearAuthCookie, getAuthHeader } from "@/lib/server/auth-cookie";
+
+export const dynamic = "force-dynamic";
 
 export async function GET(req: NextRequest) {
-  const token = req.headers.get("Authorization");
+  const token = getAuthHeader(req);
 
   if (!token) {
     return NextResponse.json({ message: "No token provided" }, { status: 401 });
@@ -18,10 +21,13 @@ export async function GET(req: NextRequest) {
     });
 
     if (!res.ok) {
-      return NextResponse.json(
+      const response = NextResponse.json(
         { message: "Failed to fetch user data" },
         { status: res.status }
       );
+      // Expired or revoked token: drop the dead cookie.
+      if (res.status === 401 || res.status === 403) clearAuthCookie(response);
+      return response;
     }
 
     const data = await res.json();

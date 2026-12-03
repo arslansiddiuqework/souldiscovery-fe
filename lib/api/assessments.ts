@@ -105,11 +105,9 @@ export type SubmitResult = {
   duplicate?: boolean;
 };
 
+// The session cookie is sent automatically on same-origin requests.
 function authHeaders(): HeadersInit {
-  const token = typeof window !== "undefined" ? localStorage.getItem("token") : null;
-  const headers: HeadersInit = { "Content-Type": "application/json" };
-  if (token) headers.Authorization = `Bearer ${token}`;
-  return headers;
+  return { "Content-Type": "application/json" };
 }
 
 async function parseJson(res: Response) {

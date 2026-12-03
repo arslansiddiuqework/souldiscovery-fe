@@ -1,3 +1,4 @@
+import { hasSessionHint } from "@/lib/auth-client";
 export interface DailyProgressData {
   date: string;
   dayLabel: string;
@@ -22,14 +23,10 @@ export interface WeeklyProgressResponse {
 }
 
 export async function getWeeklyProgress(): Promise<WeeklyProgressResponse> {
-  const token = localStorage.getItem("token");
-  if (!token) throw new Error("Not authenticated");
+  if (!hasSessionHint()) throw new Error("Not authenticated");
 
   const response = await fetch("/api/progress/weekly", {
     method: "GET",
-    headers: {
-      Authorization: `Bearer ${token}`,
-    },
   });
 
   if (!response.ok) {

@@ -1,11 +1,12 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getBackendUrl } from "@/lib/getBackendUrl";
+import { getAuthHeader } from "@/lib/server/auth-cookie";
 
 export const dynamic = 'force-dynamic';
 
 export async function PUT(req: NextRequest) {
   try {
-    const authHeader = req.headers.get("Authorization");
+    const authHeader = getAuthHeader(req);
     if (!authHeader) {
       return NextResponse.json({ error: "Authorization required" }, { status: 401 });
     }

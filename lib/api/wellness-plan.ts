@@ -1,3 +1,4 @@
+import { hasSessionHint } from "@/lib/auth-client";
 /**
  * Wellness Plan API client.
  * Local persistence + backend sync so admin can track enrollments.
@@ -34,12 +35,10 @@ import { getPlanBySlug } from "@/lib/wellness-plan/catalog";
 import { notifyWellnessUpdated } from "@/lib/journey/events";
 
 function authHeaders(): HeadersInit | null {
-  if (typeof window === "undefined") return null;
-  const token = localStorage.getItem("token");
-  if (!token) return null;
+  // Guests keep a local-only copy; signed-in users sync via the session cookie.
+  if (!hasSessionHint()) return null;
   return {
     "Content-Type": "application/json",
-    Authorization: `Bearer ${token}`,
   };
 }
 

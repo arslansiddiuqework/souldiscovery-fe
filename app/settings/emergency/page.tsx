@@ -1,5 +1,6 @@
 "use client";
 
+import { hasSessionHint } from "@/lib/auth-client";
 import { useState, useEffect, useCallback } from "react";
 import Link from "next/link";
 import {
@@ -74,23 +75,17 @@ const TABS: Array<{
   },
 ];
 
-function getToken(): string {
-  if (typeof window === "undefined") return "";
-  return localStorage.getItem("token") || sessionStorage.getItem("token") || "";
-}
-
 /** Same-origin BFF — do not call the Express host from the browser. */
 async function apiFetch(path: string, options: RequestInit = {}) {
-  const token = getToken();
-  if (!token) {
+  if (!hasSessionHint()) {
     throw new Error("Please sign in again to continue.");
   }
 
+  // The httpOnly session cookie is attached automatically (same origin).
   const res = await fetch(path, {
     ...options,
     headers: {
       "Content-Type": "application/json",
-      Authorization: `Bearer ${token}`,
       ...(options.headers || {}),
     },
   });

@@ -49,8 +49,8 @@ export default function SignupPage() {
     setLoading(true);
     setError("");
     try {
-      const response = await loginWithGoogle(accessToken);
-      localStorage.setItem("token", response.token);
+      // The route handler stores the session in an httpOnly cookie.
+      await loginWithGoogle(accessToken);
       await checkSession();
       await new Promise((resolve) => setTimeout(resolve, 100));
       router.push("/dashboard");

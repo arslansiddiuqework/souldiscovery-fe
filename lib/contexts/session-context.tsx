@@ -1,5 +1,6 @@
 "use client";
 
+import { hasSessionHint } from "@/lib/auth-client";
 import React, { createContext, useContext, useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 
@@ -33,9 +34,8 @@ export function SessionProvider({ children }: { children: React.ReactNode }) {
 
   const checkSession = async () => {
     try {
-      const token = localStorage.getItem("token");
-
-      if (!token) {
+      // The JWT is in an httpOnly cookie; only the non-secret hint is visible.
+      if (!hasSessionHint()) {
         setUser(null);
         setLoading(false);
         return;
@@ -45,9 +45,6 @@ export function SessionProvider({ children }: { children: React.ReactNode }) {
       const timeout = setTimeout(() => controller.abort(), 8000);
 
       const response = await fetch("/api/auth/me", {
-        headers: {
-          Authorization: `Bearer ${token}`,
-        },
         cache: "no-store",
         signal: controller.signal,
       });
@@ -67,9 +64,9 @@ export function SessionProvider({ children }: { children: React.ReactNode }) {
           /* wellness storage optional at boot */
         }
       } else if (response.status === 401 || response.status === 403) {
-        // Only clear on auth rejection — keep token on 5xx / proxy blips
+        // Auth rejection: /api/auth/me already cleared the cookies.
+        // 5xx / proxy blips keep the session.
         setUser(null);
-        localStorage.removeItem("token");
         try {
           const { setWellnessStorageUserId } = await import(
             "@/lib/wellness-plan/storage"
@@ -84,7 +81,7 @@ export function SessionProvider({ children }: { children: React.ReactNode }) {
     } catch (error) {
       console.error("SessionContext: Error checking session:", error);
       setUser(null);
-      // Keep token on network/abort so a flaky backend does not force logout
+      // Keep the session on network/abort so a flaky backend does not force logout
     } finally {
       setLoading(false);
     }
@@ -92,19 +89,11 @@ export function SessionProvider({ children }: { children: React.ReactNode }) {
 
   const logout = async () => {
     try {
-      const token = localStorage.getItem("token");
-      if (token) {
-        await fetch("/api/auth/logout", {
-          method: "POST",
-          headers: {
-            Authorization: `Bearer ${token}`,
-          },
-        });
-      }
+      // Server clears the httpOnly session cookie.
+      await fetch("/api/auth/logout", { method: "POST" });
     } catch (error) {
       console.error("Logout error:", error);
     } finally {
-      localStorage.removeItem("token");
       setUser(null);
       try {
         const { setWellnessStorageUserId } = await import(
@@ -123,6 +112,14 @@ export function SessionProvider({ children }: { children: React.ReactNode }) {
   };
 
   useEffect(() => {
+    // Sessions now live in an httpOnly cookie. Delete any JWT left in
+    // localStorage by the old login flow so XSS cannot read it.
+    try {
+      localStorage.removeItem("token");
+      sessionStorage.removeItem("token");
+    } catch {
+      /* storage unavailable */
+    }
     checkSession();
   }, []);
 

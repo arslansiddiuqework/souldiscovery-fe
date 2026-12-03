@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getBackendApiUrl } from "@/lib/getBackendUrl";
+import { getAuthHeader } from "@/lib/server/auth-cookie";
 
 /**
  * Same-origin BFF proxy for /api/emergency/* → Express.
@@ -11,7 +12,7 @@ export async function proxyEmergencyRequest(
   options?: { method?: string; body?: unknown }
 ) {
   const method = options?.method || req.method;
-  const token = req.headers.get("Authorization");
+  const token = getAuthHeader(req);
 
   if (!token) {
     return NextResponse.json({ message: "No token provided" }, { status: 401 });

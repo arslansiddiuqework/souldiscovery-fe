@@ -1,3 +1,4 @@
+import { hasSessionHint } from "@/lib/auth-client";
 interface MoodEntry {
   score: number;
   note?: string;
@@ -21,14 +22,12 @@ interface MoodStats {
 export async function trackMood(
   data: MoodEntry
 ): Promise<{ success: boolean; data: any }> {
-  const token = localStorage.getItem("token");
-  if (!token) throw new Error("Not authenticated");
+  if (!hasSessionHint()) throw new Error("Not authenticated");
 
   const response = await fetch("/api/mood", {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
-      Authorization: `Bearer ${token}`,
     },
     body: JSON.stringify(data),
   });
@@ -52,8 +51,7 @@ export async function getMoodHistory(params?: {
   endDate?: string;
   limit?: number;
 }): Promise<{ success: boolean; data: any[] }> {
-  const token = localStorage.getItem("token");
-  if (!token) throw new Error("Not authenticated");
+  if (!hasSessionHint()) throw new Error("Not authenticated");
 
   const queryParams = new URLSearchParams();
   if (params?.startDate) queryParams.append("startDate", params.startDate);
@@ -61,9 +59,6 @@ export async function getMoodHistory(params?: {
   if (params?.limit) queryParams.append("limit", params.limit.toString());
 
   const response = await fetch(`/api/mood/history?${queryParams.toString()}`, {
-    headers: {
-      Authorization: `Bearer ${token}`,
-    },
   });
 
   if (!response.ok) {
@@ -80,13 +75,9 @@ export async function getMoodStats(
   success: boolean;
   data: MoodStats;
 }> {
-  const token = localStorage.getItem("token");
-  if (!token) throw new Error("Not authenticated");
+  if (!hasSessionHint()) throw new Error("Not authenticated");
 
   const response = await fetch(`/api/mood/stats?period=${period}`, {
-    headers: {
-      Authorization: `Bearer ${token}`,
-    },
   });
 
   if (!response.ok) {

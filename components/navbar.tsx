@@ -118,13 +118,9 @@ export function Navbar() {
 
     const load = async () => {
       try {
-        const token = localStorage.getItem("token");
-        if (!token) return;
-        const headers = { Authorization: `Bearer ${token}` };
-
-        const statusRes = await fetch("/api/emergency/status", { headers });
+        const statusRes = await fetch("/api/emergency/status");
         const statusData = statusRes.ok ? await statusRes.json() : null;
-        const moodRes = await fetch("/api/mood/history?limit=1", { headers });
+        const moodRes = await fetch("/api/mood/history?limit=1");
         const moodData = moodRes.ok ? await moodRes.json() : null;
         if (!active) return;
 

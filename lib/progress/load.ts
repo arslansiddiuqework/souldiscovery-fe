@@ -1,3 +1,4 @@
+import { hasSessionHint } from "@/lib/auth-client";
 import { fetchAssessmentHistory } from "@/lib/api/assessments";
 import {
   parseActivityPayload,
@@ -24,14 +25,12 @@ export type ProgressLoadResult = {
 const UNAVAILABLE = "We couldn't load this just now.";
 
 async function readJson(url: string): Promise<unknown> {
-  const token = localStorage.getItem("token");
-  if (!token) {
+  if (!hasSessionHint()) {
     const error = new Error("Sign in to see your progress.");
     error.name = "AuthError";
     throw error;
   }
   const response = await fetch(url, {
-    headers: { Authorization: `Bearer ${token}` },
     cache: "no-store",
   });
   if (response.status === 401) {
@@ -52,7 +51,7 @@ export async function loadProgressSources(): Promise<ProgressLoadResult> {
     assessments: [],
     errors: {},
   };
-  if (typeof window === "undefined" || !localStorage.getItem("token")) {
+  if (typeof window === "undefined" || !hasSessionHint()) {
     return { ...empty, authRequired: true };
   }
 

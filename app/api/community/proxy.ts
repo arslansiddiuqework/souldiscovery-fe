@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getBackendApiUrl } from "@/lib/getBackendUrl";
 import { clientIpHeaders } from "@/lib/clientIpHeaders";
+import { getAuthHeader } from "@/lib/server/auth-cookie";
 
 /** Forwards a public community form (contact / newsletter) to the API. */
 export async function forwardCommunityForm(req: NextRequest, path: string) {
@@ -16,7 +17,7 @@ export async function forwardCommunityForm(req: NextRequest, path: string) {
       "Content-Type": "application/json",
       ...clientIpHeaders(req),
     };
-    const auth = req.headers.get("Authorization");
+    const auth = getAuthHeader(req);
     if (auth) headers.Authorization = auth;
 
     const res = await fetch(getBackendApiUrl(`/api/community/${path}`), {

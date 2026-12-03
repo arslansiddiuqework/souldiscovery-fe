@@ -62,11 +62,10 @@ export interface SendMessageResponse {
 
 const API_BASE = "/api/chat";
 
+// The session cookie is sent automatically on same-origin requests.
 function getAuthHeaders() {
-  const token = localStorage.getItem("token");
   return {
     "Content-Type": "application/json",
-    Authorization: token ? `Bearer ${token}` : "",
   };
 }
 

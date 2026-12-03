@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { getBackendUrl } from "@/lib/getBackendUrl";
 import { clientIpHeaders } from "@/lib/clientIpHeaders";
+import { extractToken, setAuthCookie } from "@/lib/server/auth-cookie";
 
 export async function POST(request: Request) {
   try {
@@ -41,8 +42,17 @@ export async function POST(request: Request) {
       );
     }
 
-    // Match email/password login: client stores JWT in localStorage.
-    return NextResponse.json(data);
+    // Match email/password login: JWT goes into an httpOnly cookie only.
+    const { token, body: safeBody } = extractToken(data);
+    if (!token) {
+      return NextResponse.json(
+        { message: "Authentication failed" },
+        { status: 502 }
+      );
+    }
+    const response = NextResponse.json(safeBody);
+    setAuthCookie(response, token);
+    return response;
   } catch (error) {
     console.error("Google login error:", error);
     return NextResponse.json(

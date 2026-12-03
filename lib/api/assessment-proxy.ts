@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getBackendApiUrl } from "@/lib/getBackendUrl";
+import { getAuthHeader } from "@/lib/server/auth-cookie";
 
 export async function proxyAssessmentRequest(
   req: NextRequest,
@@ -7,7 +8,7 @@ export async function proxyAssessmentRequest(
   options?: { method?: string; requireAuth?: boolean; body?: unknown }
 ) {
   const method = options?.method || req.method;
-  const token = req.headers.get("Authorization");
+  const token = getAuthHeader(req);
 
   if (options?.requireAuth && !token) {
     return NextResponse.json({ message: "No token provided" }, { status: 401 });

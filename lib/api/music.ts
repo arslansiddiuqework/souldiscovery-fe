@@ -52,19 +52,12 @@ export type RelaxationLibraryResponse = {
   error?: string;
 };
 
-const getAuthHeader = (): Record<string, string> => {
-  const token =
-    typeof window !== "undefined" ? localStorage.getItem("token") : null;
-  return token ? { Authorization: `Bearer ${token}` } : {};
-};
-
 export const getDashboardMusic = async (): Promise<DashboardMusicResponse> => {
   try {
     const response = await fetch(`/api/music/dashboard`, {
       method: "GET",
       headers: {
         "Content-Type": "application/json",
-        ...getAuthHeader(),
       },
     });
 
@@ -96,7 +89,6 @@ export const getRelaxationLibrary = async (opts?: {
         method: "GET",
         headers: {
           "Content-Type": "application/json",
-          ...getAuthHeader(),
         },
         cache: "no-store",
       }

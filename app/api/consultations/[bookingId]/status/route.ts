@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getBackendApiUrl } from "@/lib/getBackendUrl";
+import { getAuthHeader } from "@/lib/server/auth-cookie";
 
 export const dynamic = "force-dynamic";
 
@@ -7,7 +8,7 @@ export async function PATCH(
   req: NextRequest,
   { params }: { params: { bookingId: string } }
 ) {
-  const token = req.headers.get("Authorization");
+  const token = getAuthHeader(req);
   if (!token) {
     return NextResponse.json({ message: "No token provided" }, { status: 401 });
   }

@@ -1,8 +1,3 @@
-const getAuthHeader = (): Record<string, string> => {
-  const token = typeof window !== "undefined" ? localStorage.getItem("token") : null;
-  return token ? { Authorization: `Bearer ${token}` } : {};
-};
-
 export const updateProfile = async (data: {
   name?: string;
   email?: string;
@@ -17,7 +12,6 @@ export const updateProfile = async (data: {
     method: "PUT",
     headers: {
       "Content-Type": "application/json",
-      ...getAuthHeader(),
     },
     body: JSON.stringify(data),
   });
@@ -30,7 +24,6 @@ export const markWebsiteTourCompleted = async () => {
     method: "PUT",
     headers: {
       "Content-Type": "application/json",
-      ...getAuthHeader(),
     },
     body: JSON.stringify({ websiteTourCompleted: true }),
   });
@@ -47,9 +40,6 @@ export const uploadAvatar = async (file: File) => {
 
   const response = await fetch("/api/user/upload-avatar", {
     method: "POST",
-    headers: {
-      ...getAuthHeader(),
-    },
     body: formData,
   });
   return response.json();
@@ -61,9 +51,6 @@ export const uploadAiAvatar = async (file: File) => {
 
   const response = await fetch("/api/user/upload-ai-avatar", {
     method: "POST",
-    headers: {
-      ...getAuthHeader(),
-    },
     body: formData,
   });
   return response.json();
@@ -72,9 +59,6 @@ export const uploadAiAvatar = async (file: File) => {
 export const deleteAvatar = async () => {
   const response = await fetch("/api/user/delete-avatar", {
     method: "DELETE",
-    headers: {
-      ...getAuthHeader(),
-    },
   });
   const data = await response.json();
   if (!response.ok) {
@@ -86,9 +70,6 @@ export const deleteAvatar = async () => {
 export const deleteAiAvatar = async () => {
   const response = await fetch("/api/user/delete-ai-avatar", {
     method: "DELETE",
-    headers: {
-      ...getAuthHeader(),
-    },
   });
   const data = await response.json();
   if (!response.ok) {
