@@ -22,6 +22,7 @@ import {
   type CrisisPayload,
 } from "@/lib/api/assessments";
 import { useSession } from "@/lib/contexts/session-context";
+import { trackEvent } from "@/lib/analytics";
 import { cn } from "@/lib/utils";
 
 type AnswerState = Record<
@@ -83,6 +84,9 @@ function AssessmentTakeFlow() {
           router.replace(`/assessments?learn=${encodeURIComponent(slug)}`);
           return;
         }
+
+        // Which assessment is deliberately not sent: it reveals health interests.
+        trackEvent("assessment_start");
 
         try {
           const session = await startAssessmentSession(

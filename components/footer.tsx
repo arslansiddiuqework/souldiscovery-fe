@@ -6,6 +6,7 @@ import { ArrowRight, Heart, Leaf, Mail, MapPin, Sparkles } from "lucide-react";
 import { BrandLogo } from "@/components/brand-logo";
 import { BRAND_NAME } from "@/lib/branding";
 import { subscribeToNewsletter } from "@/lib/api/community";
+import { CookieSettingsButton } from "@/components/analytics/consent-banner";
 
 /** Colors matched to IMAGE 1 (target). */
 const C = {
@@ -106,9 +107,11 @@ function FooterLink({
 function LinkColumn({
   title,
   links,
+  extra,
 }: {
   title: string;
   links: { label: string; href: string }[];
+  extra?: React.ReactNode;
 }) {
   return (
     <nav aria-label={title}>
@@ -126,6 +129,7 @@ function LinkColumn({
             <FooterLink href={item.href}>{item.label}</FooterLink>
           </li>
         ))}
+        {extra ? <li>{extra}</li> : null}
       </ul>
     </nav>
   );
@@ -483,7 +487,13 @@ export function Footer() {
 
             <LinkColumn title="Product" links={productLinks} />
             <LinkColumn title="Explore" links={exploreLinks} />
-            <LinkColumn title="Support" links={supportLinks} />
+            <LinkColumn
+              title="Support"
+              links={supportLinks}
+              extra={
+                <CookieSettingsButton className="text-left text-[13px] font-medium text-[#F3D5E6]/90 transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E65BA5]/60 focus-visible:ring-offset-2 focus-visible:ring-offset-[#401B36]" />
+              }
+            />
 
             <div>
               <h3 className="text-[11px] font-semibold uppercase tracking-[0.16em] text-white">

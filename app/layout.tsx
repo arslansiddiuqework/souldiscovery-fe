@@ -4,6 +4,8 @@ import { Great_Vibes, Playfair_Display, Quicksand } from "next/font/google";
 import "./globals.css";
 import { AppChrome } from "@/components/app-chrome";
 import { Toaster } from "@/components/ui/toaster";
+import { GoogleAnalytics } from "@/components/analytics/google-analytics";
+import { ConsentBanner } from "@/components/analytics/consent-banner";
 import { Providers } from "@/components/providers";
 import { GoogleOAuthProvider } from "@react-oauth/google";
 import { ConnectedParticlesBackground } from "@/components/ui/connected-particles-background";
@@ -121,6 +123,8 @@ export default function RootLayout({
       <div className="relative z-10">
         <AppChrome>{children}</AppChrome>
         <Toaster />
+        <ConsentBanner />
+        <GoogleAnalytics />
       </div>
     </Providers>
   );

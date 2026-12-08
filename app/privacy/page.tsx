@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { pageMetadata } from "@/lib/site";
 import { InfoPageShell } from "@/components/marketing/info-page-shell";
 import { LegalCard, LegalSection } from "@/components/marketing/legal-content";
@@ -23,7 +24,7 @@ export default function PrivacyPage() {
       description="How we handle account information, wellness data, and optional professional consultations."
     >
       <LegalCard>
-        <p className="text-sm text-[#806A79]">Last updated: December 1, 2026</p>
+        <p className="text-sm text-[#806A79]">Last updated: December 9, 2026</p>
 
         <LegalSection title="Overview">
           <p>
@@ -77,6 +78,16 @@ export default function PrivacyPage() {
             </li>
             <li>Email provider: sends password resets and replies to your messages.</li>
             <li>Google: only if you choose to sign in with Google.</li>
+            <li>
+              Google Analytics: only if you accept analytics cookies. It records visits
+              to public pages and counts of sign-ups and assessment starts. It never
+              receives your conversations, mood entries, assessment names, answers or
+              results, and advertising features are off. See our{" "}
+              <Link href="/cookies" className="font-semibold text-[#B74783] hover:underline">
+                Cookie Policy
+              </Link>
+              .
+            </li>
             <li>Hosting and database providers that store your account data.</li>
           </ul>
           <p>
@@ -88,7 +99,8 @@ export default function PrivacyPage() {
         <LegalSection title="Your choices">
           <p>
             You can update profile information in your account, manage emergency
-            contacts, and request account-related changes through the Contact or Help
+            contacts, accept or withdraw analytics consent at any time from Cookie
+            settings, and request account-related changes through the Contact or Help
             pages. Some data is retained as needed for security, legal, or service
             continuity reasons.
           </p>

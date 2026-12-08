@@ -9,6 +9,7 @@ import Link from "next/link";
 import { Input } from "@/components/ui/input";
 import { Mail, User, Lock, Eye, EyeOff } from "lucide-react";
 import { registerUser, loginWithGoogle } from "@/lib/api/auth";
+import { trackEvent } from "@/lib/analytics";
 import { GoogleAuthSection } from "@/components/auth/google-auth-section";
 import { useSession } from "@/lib/contexts/session-context";
 import { BrandLogo } from "@/components/brand-logo";
@@ -36,6 +37,7 @@ export default function SignupPage() {
     setLoading(true);
     try {
       await registerUser(name, email, password);
+      trackEvent("sign_up", { method: "email" });
       router.push("/login");
     } catch (err: any) {
       setError(err.message || "Signup failed. Please try again.");
@@ -51,6 +53,7 @@ export default function SignupPage() {
     try {
       // The route handler stores the session in an httpOnly cookie.
       await loginWithGoogle(accessToken);
+      trackEvent("sign_up", { method: "google" });
       await checkSession();
       await new Promise((resolve) => setTimeout(resolve, 100));
       router.push("/dashboard");

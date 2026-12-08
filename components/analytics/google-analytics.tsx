@@ -1,0 +1,97 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+import { usePathname } from "next/navigation";
+import Script from "next/script";
+import {
+  CONSENT_CHANGE_EVENT,
+  GA_MEASUREMENT_ID,
+  type ConsentChoice,
+  readConsent,
+  trackPageView,
+} from "@/lib/analytics";
+
+/** Remove GA cookies after consent is withdrawn. */
+function clearGaCookies() {
+  const host = window.location.hostname;
+  const domains = [host, `.${host}`, `.${host.replace(/^www\./, "")}`];
+  document.cookie
+    .split(";")
+    .map((c) => c.split("=")[0].trim())
+    .filter((name) => name === "_ga" || name.startsWith("_ga_"))
+    .forEach((name) => {
+      for (const domain of domains) {
+        document.cookie = `${name}=; Max-Age=0; path=/; domain=${domain}`;
+      }
+      document.cookie = `${name}=; Max-Age=0; path=/`;
+    });
+}
+
+/**
+ * Loads gtag.js only after the visitor accepts analytics, then reports page
+ * views on client-side navigation (public pages only).
+ */
+export function GoogleAnalytics() {
+  const pathname = usePathname();
+  const [consent, setConsent] = useState<ConsentChoice | null>(null);
+  const [ready, setReady] = useState(false);
+  const lastPath = useRef<string | null>(null);
+
+  useEffect(() => {
+    setConsent(readConsent());
+    const onChange = (e: Event) => {
+      const choice = (e as CustomEvent<ConsentChoice>).detail;
+      setConsent(choice);
+      const w = window as unknown as Record<string, unknown> & { gtag?: (...a: unknown[]) => void };
+      if (choice === "denied") {
+        w[`ga-disable-${GA_MEASUREMENT_ID}`] = true;
+        w.gtag?.("consent", "update", { analytics_storage: "denied" });
+        clearGaCookies();
+      } else {
+        w[`ga-disable-${GA_MEASUREMENT_ID}`] = false;
+        w.gtag?.("consent", "update", { analytics_storage: "granted" });
+      }
+    };
+    window.addEventListener(CONSENT_CHANGE_EVENT, onChange);
+    return () => window.removeEventListener(CONSENT_CHANGE_EVENT, onChange);
+  }, []);
+
+  useEffect(() => {
+    if (!ready || consent !== "granted" || !pathname) return;
+    if (lastPath.current === pathname) return;
+    lastPath.current = pathname;
+    trackPageView(pathname);
+  }, [ready, consent, pathname]);
+
+  if (!GA_MEASUREMENT_ID || consent !== "granted") return null;
+
+  return (
+    <>
+      <Script id="ga-consent-init" strategy="afterInteractive">
+        {`
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+window.gtag = gtag;
+gtag('consent', 'default', {
+  ad_storage: 'denied',
+  ad_user_data: 'denied',
+  ad_personalization: 'denied',
+  analytics_storage: 'granted'
+});
+gtag('js', new Date());
+gtag('config', '${GA_MEASUREMENT_ID}', {
+  send_page_view: false,
+  allow_google_signals: false,
+  allow_ad_personalization_signals: false
+});
+        `}
+      </Script>
+      <Script
+        id="ga-gtag"
+        src={`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`}
+        strategy="afterInteractive"
+        onReady={() => setReady(true)}
+      />
+    </>
+  );
+}
