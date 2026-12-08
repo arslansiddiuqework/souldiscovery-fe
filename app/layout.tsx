@@ -67,20 +67,12 @@ export const metadata: Metadata = {
     siteName: BRAND_NAME,
     title: BRAND_TITLE,
     description: BRAND_CAPTION,
-    images: [
-      {
-        url: BRAND_LOGO_SRC,
-        width: 1024,
-        height: 1024,
-        alt: `${BRAND_NAME} — ${BRAND_CAPTION}`,
-      },
-    ],
+    // Share image comes from app/opengraph-image.tsx (1200x630).
   },
   twitter: {
-    card: "summary",
+    card: "summary_large_image",
     title: BRAND_TITLE,
     description: BRAND_CAPTION,
-    images: [BRAND_LOGO_SRC],
   },
   icons: {
     icon: [

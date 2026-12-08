@@ -51,6 +51,18 @@ export const PRIVATE_ROUTE_PREFIXES = [
   "/api",
 ];
 
+/**
+ * Site-wide share image, served by app/opengraph-image.tsx. Named explicitly
+ * because a page's own openGraph/twitter metadata replaces the inherited
+ * image (pages that export metadata from page.tsx would otherwise lose it).
+ */
+export const SHARE_IMAGE = {
+  url: "/opengraph-image",
+  width: 1200,
+  height: 630,
+  alt: `${BRAND_NAME}: Discover clarity. Find balance. Grow with confidence.`,
+};
+
 /** Metadata for a public page: title, description, canonical, social cards. */
 export function pageMetadata(input: {
   title: string;
@@ -62,8 +74,20 @@ export function pageMetadata(input: {
     title: input.title,
     description: input.description,
     alternates: { canonical: input.path },
-    openGraph: { title: fullTitle, description: input.description, url: input.path },
-    twitter: { title: fullTitle, description: input.description },
+    openGraph: {
+      type: "website",
+      siteName: BRAND_NAME,
+      title: fullTitle,
+      description: input.description,
+      url: input.path,
+      images: [SHARE_IMAGE],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: fullTitle,
+      description: input.description,
+      images: [SHARE_IMAGE.url],
+    },
   };
 }
 
