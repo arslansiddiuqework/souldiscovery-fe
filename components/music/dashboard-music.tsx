@@ -164,7 +164,7 @@ export function DashboardMusic({ compact = false }: { compact?: boolean }) {
         />
       </div>
 
-      <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain pr-0.5">
+      <div className="min-h-0 flex-1 overflow-y-auto app:overscroll-contain pr-0.5">
         {offline && (
           <div className="mb-2 flex items-center gap-2 rounded-2xl bg-[#FFF5F9] px-3 py-2 text-[11px] font-medium text-[#795A70]">
             <WifiOff className="h-3.5 w-3.5" />

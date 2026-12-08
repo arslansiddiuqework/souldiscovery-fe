@@ -68,7 +68,7 @@ export function DashboardTabs({
           "mx-auto flex w-full items-stretch gap-1 rounded-[24px] p-1.5",
           "bg-[linear-gradient(180deg,rgba(255,248,251,0.9),rgba(244,232,255,0.55))]",
           "ring-1 ring-[#EADCE5]/90",
-          "overflow-x-auto overscroll-x-contain [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+          "overflow-hidden"
         )}
       >
         {TABS.map((tab) => {
@@ -84,9 +84,9 @@ export function DashboardTabs({
               layout={reduceMotion ? false : "position"}
               onClick={() => onChange(tab.id)}
               className={cn(
-                "relative flex min-h-[64px] min-w-[148px] items-center gap-3 rounded-[18px] px-3 py-2 text-left sm:min-h-[68px] sm:min-w-0 sm:px-3.5",
+                "relative flex min-h-[60px] min-w-0 flex-col items-center justify-center gap-1 rounded-[18px] px-1 py-2 text-center sm:min-h-[68px] sm:flex-row sm:justify-start sm:gap-3 sm:px-3.5 sm:text-left",
                 "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D98CB4] focus-visible:ring-offset-2",
-                active ? "flex-[1.45]" : "flex-1 hover:bg-white/50"
+                active ? "flex-1 sm:flex-[1.45]" : "flex-1 hover:bg-white/50"
               )}
             >
               {active && (
@@ -107,7 +107,7 @@ export function DashboardTabs({
 
               <span
                 className={cn(
-                  "relative z-[1] flex h-9 w-9 shrink-0 items-center justify-center rounded-2xl",
+                  "relative z-[1] flex h-8 w-8 shrink-0 items-center justify-center rounded-2xl sm:h-9 sm:w-9",
                   active
                     ? "bg-[#B74783] text-white shadow-[0_6px_14px_rgba(183,71,131,0.28)]"
                     : cn("bg-white/80 ring-1 ring-[#EADCE5]", tab.ink)
@@ -116,20 +116,20 @@ export function DashboardTabs({
                 <Icon className="h-4 w-4" strokeWidth={2.1} />
               </span>
 
-              <span className="relative z-[1] min-w-0 flex-1">
+              <span className="relative z-[1] w-full min-w-0 sm:w-auto sm:flex-1">
                 <span
                   className={cn(
                     "block truncate font-bold tracking-[-0.02em]",
                     active
-                      ? "text-[15px] text-[#49263D]"
-                      : "text-[13px] text-[#795A70]"
+                      ? "text-[12px] text-[#49263D] sm:text-[15px]"
+                      : "text-[12px] text-[#795A70] sm:text-[13px]"
                   )}
                 >
                   {tab.label}
                 </span>
                 <span
                   className={cn(
-                    "mt-0.5 block truncate text-[11px] font-medium",
+                    "mt-0.5 hidden truncate text-[11px] font-medium sm:block",
                     active ? "text-[#B74783]" : "text-[#806A79]"
                   )}
                 >
@@ -140,7 +140,7 @@ export function DashboardTabs({
               {active && (
                 <ChevronRight
                   aria-hidden
-                  className="relative z-[1] h-4 w-4 shrink-0 text-[#C9A4E0]"
+                  className="relative z-[1] hidden h-4 w-4 shrink-0 text-[#C9A4E0] sm:block"
                   strokeWidth={2}
                 />
               )}

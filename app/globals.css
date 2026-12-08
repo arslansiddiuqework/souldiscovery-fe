@@ -210,14 +210,33 @@
     }
   }
 
-  /* Premium 2-screen Dashboard (breathing room, not locked to one viewport) */
+  /*
+   * App workspace shell (dashboard, wellness plan, chat).
+   * Phones, tablets and short laptop screens get a normal scrolling page so
+   * panels never shrink into tiny inner scroll boxes. The one-screen locked
+   * layout applies only on large, tall-enough viewports (matches the `app`
+   * Tailwind screen), or always with .is-locked (chat keeps its composer
+   * pinned at the bottom).
+   */
   .dashboard-shell {
     position: relative;
+    min-height: 100dvh;
+    padding-top: 5.5rem;
+    padding-bottom: 0.75rem;
+  }
+
+  .dashboard-shell.is-locked {
     height: 100dvh;
     max-height: 100dvh;
     overflow: hidden;
-    padding-top: 5.5rem;
-    padding-bottom: 0.75rem;
+  }
+
+  @media (min-width: 1024px) and (min-height: 760px) {
+    .dashboard-shell {
+      height: 100dvh;
+      max-height: 100dvh;
+      overflow: hidden;
+    }
   }
 
   @media (min-width: 640px) {

@@ -636,7 +636,7 @@ export default function Dashboard() {
   return (
     <div className="dashboard-shell relative text-[#49263D]">
       <PastelLandscapeBackground />
-      <div className="dashboard-canvas relative z-10 flex h-full min-h-0 flex-col gap-3 overflow-hidden sm:gap-3.5">
+      <div className="dashboard-canvas relative z-10 flex h-full min-h-0 flex-col gap-3 app:overflow-hidden sm:gap-3.5">
         <motion.div
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
@@ -651,13 +651,13 @@ export default function Dashboard() {
             className="shrink-0 border-b border-[#EADCE5]/80 bg-gradient-to-r from-[#FFF8FB] via-white/95 to-[#F8F0FF]/60 px-3 py-2.5 sm:px-4"
           >
             <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
-              <div className="min-w-0 flex-1">
+              <div className="min-w-0 basis-full sm:basis-auto sm:flex-1">
                 <div className="flex flex-wrap items-center gap-2">
-                  <h1 className="font-display text-lg font-bold tracking-tight text-[#49263D] sm:text-xl">
+                  <h1 className="min-w-0 break-words font-display text-lg font-bold tracking-tight text-[#49263D] sm:text-xl">
                     {greeting},{" "}
                     <span className="text-gradient-brand">{firstName}</span>
                   </h1>
-                  <span className="inline-flex items-center gap-1 rounded-full bg-white/90 px-2 py-0.5 text-[10px] font-bold uppercase tracking-[0.1em] text-[#B74783] ring-1 ring-[#EADCE5]">
+                  <span className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full bg-white/90 px-2 py-0.5 text-[10px] font-bold uppercase tracking-[0.1em] text-[#B74783] ring-1 ring-[#EADCE5]">
                     <Calendar className="h-2.5 w-2.5" />
                     {currentTime.toLocaleDateString("en-US", {
                       weekday: "short",
@@ -693,7 +693,7 @@ export default function Dashboard() {
                 ))}
               </div>
 
-              <div className="flex shrink-0 items-center gap-1.5">
+              <div className="ml-auto flex shrink-0 items-center gap-1.5">
                 <Button
                   variant="outline"
                   onClick={() => setShowActivityLogger(true)}
@@ -720,7 +720,7 @@ export default function Dashboard() {
           <div className="flex min-h-0 flex-1 flex-col overflow-hidden">
             <DashboardTabs value={dashTab} onChange={setDashTab} />
             {dashTab === "todo" ? (
-              <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain bg-gradient-to-b from-[#F4E8FF]/35 via-[#FBF9FF] to-[#FFF0F6]/40 p-3 sm:p-4">
+              <div className="min-h-0 flex-1 overflow-y-auto app:overscroll-contain bg-gradient-to-b from-[#F4E8FF]/35 via-[#FBF9FF] to-[#FFF0F6]/40 p-3 sm:p-4">
                 <div className="mb-3">
                   <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-[#B74783]">
                     Daily planner
@@ -745,7 +745,7 @@ export default function Dashboard() {
           >
             {/* Support stage — Insights only */}
             {dashTab === "insights" && (
-            <section className="relative flex min-h-0 flex-col overflow-y-auto overscroll-contain border-b border-[#EADCE5]/80 p-3 sm:p-4 lg:border-b-0 lg:border-r">
+            <section className="relative flex min-h-0 flex-col overflow-y-auto app:overscroll-contain border-b border-[#EADCE5]/80 p-3 sm:p-4 lg:border-b-0 lg:border-r">
               <div className="pointer-events-none absolute -right-12 -top-16 h-44 w-44 rounded-full bg-[radial-gradient(circle,rgba(183,71,131,0.14),transparent_70%)]" />
               <div className="relative flex min-h-0 flex-1 flex-col">
                 <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-[#B74783]">
@@ -759,7 +759,7 @@ export default function Dashboard() {
                   are.
                 </p>
 
-                <div className="mt-3 grid w-full flex-1 gap-2.5 sm:grid-cols-3 sm:gap-3">
+                <div className="mt-3 grid w-full flex-[1_0_auto] gap-2.5 sm:grid-cols-3 sm:gap-3">
                   {/* Open Up — chat */}
                   <button
                     type="button"
@@ -911,7 +911,7 @@ export default function Dashboard() {
 
             {/* Tabbed side panel */}
             <aside className="flex min-h-0 flex-col overflow-hidden bg-gradient-to-b from-[#FFF8FB]/80 to-white">
-              <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain p-3 sm:p-4">
+              <div className="min-h-0 flex-1 overflow-y-auto app:overscroll-contain p-3 sm:p-4">
                 {dashTab === "insights" && (
                   <div className="space-y-4">
                     <YourDayPanel />

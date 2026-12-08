@@ -306,7 +306,7 @@ export function WellnessPlanExplorer({
       </div>
 
       {/* Plan rows — constrained height so overflow-y can scroll */}
-      <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-3 py-2.5 sm:px-4 [scrollbar-gutter:stable]">
+      <div className="min-h-0 flex-1 overflow-y-auto app:overscroll-contain px-3 py-2.5 sm:px-4 [scrollbar-gutter:stable]">
         {orderedPlans.length === 0 ? (
           <div className="flex h-full items-center justify-center rounded-2xl border border-dashed border-[#D5E6DD] bg-[#F7FBF9] p-8 text-center">
             <div>

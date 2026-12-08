@@ -41,7 +41,7 @@ export function WellnessPlansHub({
   }, [searchParams]);
 
   return (
-    <div className="relative h-[100dvh] max-h-[100dvh] overflow-hidden bg-[#FBF9FF] text-[#49263D]">
+    <div className="relative min-h-[100dvh] app:h-[100dvh] app:max-h-[100dvh] app:overflow-hidden bg-[#FBF9FF] text-[#49263D]">
       <div aria-hidden className="pointer-events-none absolute inset-0">
         <div className="absolute inset-x-0 top-0 h-72 bg-[radial-gradient(ellipse_at_top,rgba(183,71,131,0.14),transparent_58%)]" />
         <div className="absolute -left-20 bottom-10 h-64 w-64 rounded-full bg-[rgba(183,71,131,0.08)] blur-3xl" />
@@ -80,7 +80,7 @@ export function WellnessPlansHub({
                   <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-[#B74783]">
                     Wellness desk
                   </p>
-                  <h1 className="truncate font-display text-[1.15rem] font-bold tracking-[-0.03em] text-[#49263D] sm:text-[1.35rem]">
+                  <h1 className="font-display text-[1.15rem] leading-tight sm:truncate font-bold tracking-[-0.03em] text-[#49263D] sm:text-[1.35rem]">
                     Care for today,{" "}
                     <span className="text-gradient-brand">plans for tomorrow</span>
                   </h1>

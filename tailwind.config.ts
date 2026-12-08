@@ -20,6 +20,10 @@ export default {
       },
     },
     extend: {
+      screens: {
+        // One-screen app layouts lock to the viewport only when there is room.
+        app: { raw: "(min-width: 1024px) and (min-height: 760px)" },
+      },
       colors: {
         background: "hsl(var(--background))",
         foreground: "hsl(var(--foreground))",

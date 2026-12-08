@@ -163,7 +163,7 @@ export default function FeaturesPage() {
   const activeIndex = features.findIndex((f) => f.id === activeId);
 
   return (
-    <div className="relative h-[100dvh] max-h-[100dvh] overflow-hidden bg-[#FBF9FF] text-[#302B3D]">
+    <div className="relative min-h-[100dvh] app:h-[100dvh] app:max-h-[100dvh] app:overflow-hidden bg-[#FBF9FF] text-[#302B3D]">
       <div
         aria-hidden
         className="pointer-events-none absolute inset-0"

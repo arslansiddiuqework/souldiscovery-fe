@@ -161,7 +161,7 @@ export function PlanDashboard({
         </div>
       )}
 
-      <div className="relative min-h-0 flex-1 overflow-y-auto overscroll-contain">
+      <div className="relative min-h-0 flex-1 overflow-y-auto app:overscroll-contain">
         <div className="mx-auto flex w-full max-w-3xl flex-col gap-3 p-3 sm:p-4">
           {savedNote && (
             <div className="flex items-start justify-between gap-3 rounded-2xl border border-[#EADCE5] bg-[#FFF8FB] px-4 py-3">

@@ -482,7 +482,7 @@ export default function TherapyPage() {
 
   if (!mounted || isLoading) {
     return (
-      <div className="dashboard-shell relative text-[#49263D]">
+      <div className="dashboard-shell is-locked relative text-[#49263D]">
         <PastelLandscapeBackground />
         <div className="dashboard-canvas relative z-10 flex h-full min-h-0 items-center justify-center">
           <div className="flex flex-col items-center gap-6 rounded-[28px] border border-[#EADCE5]/90 bg-white/78 px-10 py-12 shadow-[0_18px_50px_rgba(123,57,98,0.1)] backdrop-blur-xl">
@@ -629,7 +629,7 @@ export default function TherapyPage() {
   const isSessionLocked = currentSession?.status === "completed" || currentSession?.status === "archived";
 
   return (
-    <div className="dashboard-shell relative text-[#49263D]">
+    <div className="dashboard-shell is-locked relative text-[#49263D]">
       <PastelLandscapeBackground />
       <div className="dashboard-canvas relative z-10 flex h-full min-h-0 gap-3 overflow-hidden sm:gap-3.5">
         {/* Mobile Sidebar Overlay */}
@@ -824,8 +824,8 @@ export default function TherapyPage() {
                     <span className="h-1.5 w-1.5 rounded-full bg-success" />
                     Online
                   </span>
-                  <span className="text-[#EADCE5]">·</span>
-                  <span>{messages.length} messages</span>
+                  <span className="hidden text-[#EADCE5] min-[400px]:inline">·</span>
+                  <span className="hidden whitespace-nowrap min-[400px]:inline">{messages.length} messages</span>
                 </p>
               </div>
             </div>

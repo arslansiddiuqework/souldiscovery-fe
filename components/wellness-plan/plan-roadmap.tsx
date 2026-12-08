@@ -100,7 +100,7 @@ export function PlanRoadmap({ plan, onTaskClick }: PlanRoadmapProps) {
         </div>
       </header>
 
-      <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain p-3 sm:p-4">
+      <div className="min-h-0 flex-1 overflow-y-auto app:overscroll-contain p-3 sm:p-4">
         {activeWeek && (
           <>
             <div className="mb-3 rounded-2xl bg-[#FFF0F6]/80 px-3.5 py-2.5 ring-1 ring-[#F0CADA]">

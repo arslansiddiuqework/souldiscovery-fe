@@ -91,7 +91,7 @@ export default function PricingPage() {
   const psychologist = DEFAULT_PSYCHOLOGIST;
 
   return (
-    <div className="relative h-[100dvh] max-h-[100dvh] overflow-hidden bg-[#FFF6F1] text-[#3D2A28]">
+    <div className="relative min-h-[100dvh] app:h-[100dvh] app:max-h-[100dvh] app:overflow-hidden bg-[#FFF6F1] text-[#3D2A28]">
       <div aria-hidden className="pointer-events-none absolute inset-0">
         <div className="absolute inset-x-0 top-0 h-80 bg-[radial-gradient(ellipse_at_top,rgba(183,71,131,0.14),transparent_55%)]" />
         <div className="absolute -left-16 top-40 h-72 w-72 rounded-full bg-[rgba(212,132,90,0.12)] blur-3xl" />
@@ -131,7 +131,7 @@ export default function PricingPage() {
 
           <div className="grid min-h-0 flex-1 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.95fr)]">
             {/* Offer panels */}
-            <div className="flex min-h-0 flex-col gap-3 overflow-y-auto overscroll-contain border-b border-[#F0D9CE] p-3 sm:p-4 lg:border-b-0 lg:border-r lg:p-5">
+            <div className="flex min-h-0 flex-col gap-3 overflow-y-auto app:overscroll-contain border-b border-[#F0D9CE] p-3 sm:p-4 lg:border-b-0 lg:border-r lg:p-5">
               <div className="grid min-h-0 flex-1 gap-3 sm:grid-cols-2">
                 {/* Free tier */}
                 <motion.article
@@ -272,7 +272,7 @@ export default function PricingPage() {
                   ))}
               </div>
 
-              <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain p-3 sm:p-4">
+              <div className="min-h-0 flex-1 overflow-y-auto app:overscroll-contain p-3 sm:p-4">
                 <AnimatePresence mode="wait">
                   {tab === "psychologist" && (
                     <motion.div
