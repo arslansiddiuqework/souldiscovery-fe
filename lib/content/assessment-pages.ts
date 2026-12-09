@@ -39,6 +39,10 @@ export type AssessmentPageContent = {
   review: AssessmentReview | null;
   /** ISO date the copy was last changed */
   lastUpdated: string;
+  /** Listed but not yet available to take (licensing / clinical review pending) */
+  comingSoon?: boolean;
+  /** Short name for link lists, e.g. "Stress Check-In" */
+  shortName?: string;
 };
 
 const NOT_A_DIAGNOSIS =
@@ -47,6 +51,7 @@ const NOT_A_DIAGNOSIS =
 export const ASSESSMENT_PAGES: Record<string, AssessmentPageContent> = {
   "stress-check-in": {
     slug: "stress-check-in",
+    shortName: "Stress Check-In",
     seoTitle: "Free Stress Quiz for Adults: Am I Stressed?",
     metaDescription:
       "A free 4-minute stress quiz for adults. Reflect on pressure, tension and recovery over the past week and get gentle next steps. Not a diagnosis.",
@@ -108,6 +113,7 @@ export const ASSESSMENT_PAGES: Record<string, AssessmentPageContent> = {
 
   "sleep-rest-check-in": {
     slug: "sleep-rest-check-in",
+    shortName: "Sleep and Rest Check-In",
     seoTitle: "Free Sleep Quality Quiz: How Rested Are You?",
     metaDescription:
       "A free 4-minute sleep quality quiz. Reflect on restfulness, falling asleep, daytime energy and night-time worry, with gentle next steps. Not a diagnosis.",
@@ -164,7 +170,8 @@ export const ASSESSMENT_PAGES: Record<string, AssessmentPageContent> = {
 
   "anger-management": {
     slug: "anger-management",
-    seoTitle: "Free Anger Issues Quiz: Anger Management Reflection",
+    shortName: "Anger Management Reflection",
+    seoTitle: "Free Anger Issues Quiz for Adults",
     metaDescription:
       "A free 6-minute anger reflection for adults. Explore triggers, warning signs, reactions and recovery over the past two weeks. Not a diagnosis.",
     eyebrow: "Free anger issues quiz",
@@ -220,7 +227,8 @@ export const ASSESSMENT_PAGES: Record<string, AssessmentPageContent> = {
 
   "daily-wellbeing-reflection": {
     slug: "daily-wellbeing-reflection",
-    seoTitle: "Daily Mood Check-In: Free Mental Wellbeing Reflection",
+    shortName: "Daily Well-being Reflection",
+    seoTitle: "Daily Mood Check-In: Free Wellbeing Reflection",
     metaDescription:
       "A free 5-minute mental health check-in. Reflect on mood, stress, rest, focus and connection over the past week and find gentle next steps. Not a diagnosis.",
     eyebrow: "Free daily mood check-in",
@@ -275,6 +283,8 @@ export const ASSESSMENT_PAGES: Record<string, AssessmentPageContent> = {
 
   "anxiety-symptoms-screening": {
     slug: "anxiety-symptoms-screening",
+    comingSoon: true,
+    shortName: "Anxiety self-check",
     seoTitle: "Anxiety Self-Check for Adults (Coming Soon)",
     metaDescription:
       "Soul Discovery's anxiety self-check is coming soon, pending licensing and clinical review. Learn what it will cover and try our free check-ins today.",
@@ -345,6 +355,8 @@ type ComingSoonInput = {
 function comingSoon(input: ComingSoonInput): AssessmentPageContent {
   return {
     slug: input.slug,
+    comingSoon: true,
+    shortName: input.topic.charAt(0).toUpperCase() + input.topic.slice(1),
     seoTitle: input.seoTitle,
     metaDescription: input.metaDescription,
     eyebrow: input.eyebrow,
@@ -410,7 +422,7 @@ function comingSoonPages(): Record<string, AssessmentPageContent> {
     {
       slug: "social-anxiety-screening",
       topic: "social anxiety self-check",
-      seoTitle: "Social Anxiety Self-Check for Adults (Coming Soon)",
+      seoTitle: "Social Anxiety Self-Check (Coming Soon)",
       metaDescription:
         "A social anxiety self-check from Soul Discovery is coming soon, pending licensing and clinical review. See what it will cover and what's available now.",
       eyebrow: "Social anxiety self-check",
@@ -435,7 +447,7 @@ function comingSoonPages(): Record<string, AssessmentPageContent> {
     {
       slug: "mood-patterns-education",
       topic: "mood patterns guide",
-      seoTitle: "Understanding Mood Patterns: Free Guide (Coming Soon)",
+      seoTitle: "Mood Patterns Guide (Coming Soon)",
       metaDescription:
         "A free educational guide to mood changes, sleep, energy and daily patterns is coming soon from Soul Discovery. It won't diagnose bipolar disorder.",
       eyebrow: "Mood patterns guide",
@@ -454,7 +466,7 @@ function comingSoonPages(): Record<string, AssessmentPageContent> {
     {
       slug: "attention-focus-screening",
       topic: "attention and focus self-check",
-      seoTitle: "Attention and Focus Self-Check for Adults (Coming Soon)",
+      seoTitle: "Attention and Focus Self-Check (Coming Soon)",
       metaDescription:
         "An attention and focus self-check from Soul Discovery is coming soon, pending licensing and clinical review. It is not an ADHD test.",
       eyebrow: "Attention and focus self-check",
@@ -519,7 +531,7 @@ function comingSoonPages(): Record<string, AssessmentPageContent> {
     {
       slug: "substance-use-screening",
       topic: "substance use self-check",
-      seoTitle: "Alcohol and Substance Use Self-Check (Coming Soon)",
+      seoTitle: "Alcohol and Drug Use Self-Check (Coming Soon)",
       metaDescription:
         "A private alcohol and substance use self-check from Soul Discovery is coming soon, pending licensing and clinical review. Find support options now.",
       eyebrow: "Alcohol and substance use self-check",
@@ -570,7 +582,7 @@ function comingSoonPages(): Record<string, AssessmentPageContent> {
     {
       slug: "postpartum-emotional-wellbeing",
       topic: "postpartum well-being check-in",
-      seoTitle: "Postpartum Emotional Well-being Check-In (Coming Soon)",
+      seoTitle: "Postpartum Well-being Check-In (Coming Soon)",
       metaDescription:
         "A check-in on emotional well-being during pregnancy and after birth is coming soon from Soul Discovery, after clinical review. Support options are listed here.",
       eyebrow: "Pregnancy and postpartum well-being",
@@ -622,7 +634,7 @@ function comingSoonPages(): Record<string, AssessmentPageContent> {
     {
       slug: "general-mental-wellbeing-check-in",
       topic: "general mental well-being check-in",
-      seoTitle: "General Mental Well-being Check-In (Coming Soon)",
+      seoTitle: "Mental Well-being Check-In (Coming Soon)",
       metaDescription:
         "A short, non-diagnostic mental well-being check-in. Until it launches, try Soul Discovery's free Daily Well-being Reflection, available now.",
       eyebrow: "Mental well-being check-in",

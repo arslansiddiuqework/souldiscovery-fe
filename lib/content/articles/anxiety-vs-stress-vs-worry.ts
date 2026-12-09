@@ -2,7 +2,7 @@ import type { Article } from "@/lib/content/blog";
 
 export const anxietyStressWorry: Article = {
   slug: "anxiety-vs-stress-vs-worry",
-  seoTitle: "Anxiety vs. Stress vs. Worry: How to Tell the Difference",
+  seoTitle: "Anxiety vs. Stress vs. Worry: The Difference",
   metaDescription:
     "Worry, stress and anxiety feel similar but aren't the same. Learn the differences, the signs of an anxiety disorder, and what helps with each.",
   title: "Anxiety vs. stress vs. worry: how to tell the difference",

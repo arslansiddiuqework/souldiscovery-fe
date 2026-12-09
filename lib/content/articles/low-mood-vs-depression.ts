@@ -2,7 +2,7 @@ import type { Article } from "@/lib/content/blog";
 
 export const lowMoodVsDepression: Article = {
   slug: "low-mood-vs-depression",
-  seoTitle: "Low Mood vs. Depression: How to Tell the Difference",
+  seoTitle: "Low Mood vs. Depression: Know the Difference",
   metaDescription:
     "Feeling down for a few days is normal. Learn how low mood differs from depression, the signs to watch for, what helps, and when to talk to a doctor.",
   title: "Low mood vs. depression: how to tell the difference",

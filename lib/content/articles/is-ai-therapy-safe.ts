@@ -2,7 +2,7 @@ import type { Article } from "@/lib/content/blog";
 
 export const isAiTherapySafe: Article = {
   slug: "is-ai-therapy-safe",
-  seoTitle: "Is AI Therapy Safe? What Experts Say About Mental Health Chatbots",
+  seoTitle: "Is AI Therapy Safe? What Experts Say",
   metaDescription:
     "Can an AI chatbot replace a therapist? What the American Psychological Association and regulators say, the real benefits and risks, and how to use AI support safely.",
   title: "Is AI therapy safe? What to know before using a mental health chatbot",

@@ -23,6 +23,7 @@ import {
 } from "@/components/assessments/assessment-card";
 import { AssessmentIcon } from "@/components/assessments/assessment-icons";
 import { BreadcrumbJsonLd } from "@/components/seo/json-ld";
+import { AssessmentDirectory } from "@/components/assessments/assessment-directory";
 import { NeedSupportNow } from "@/components/assessments/crisis-support";
 import { AssessmentLearnMoreModal } from "@/components/assessments/assessment-learn-more-modal";
 import { HelpMeChoose } from "@/components/assessments/help-me-choose";
@@ -790,6 +791,8 @@ export default function AssessmentCenterPage() {
               </div>
             </div>
           </section>
+
+          <AssessmentDirectory className="mx-auto mt-12 max-w-4xl" />
         </div>
       </div>
 

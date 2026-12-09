@@ -2,7 +2,7 @@ import type { Article } from "@/lib/content/blog";
 
 export const burnoutVsStress: Article = {
   slug: "burnout-vs-stress",
-  seoTitle: "Burnout vs. Stress: Signs of Burnout and How to Recover",
+  seoTitle: "Burnout vs. Stress: Signs and Recovery",
   metaDescription:
     "Burnout isn't just a bad week. Learn how the WHO defines burnout, how it differs from stress, the warning signs, and practical steps toward recovery.",
   title: "Burnout vs. stress: how to tell the difference and start recovering",

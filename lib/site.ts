@@ -95,5 +95,7 @@ export function pageMetadata(input: {
 
 /** Metadata for a signed-in screen: a tab title, never indexed. */
 export function privateMetadata(title: string): Metadata {
-  return { title, robots: { index: false, follow: false } };
+  // canonical: null drops the site-wide canonical (home page) inherited from
+  // the root layout; private pages shouldn't point search engines anywhere.
+  return { title, robots: { index: false, follow: false }, alternates: { canonical: null } };
 }

@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import { TodoApp } from "@/components/todo/todo-app";
+import { privateMetadata } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "To-Do List",
-  robots: { index: false, follow: false },
+  ...privateMetadata("To-Do List"),
   description: "A calm, modern to-do list for small daily intentions.",
 };
 

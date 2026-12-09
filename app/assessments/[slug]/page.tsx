@@ -8,6 +8,7 @@ import { BRAND_NAME } from "@/lib/branding";
 import { ASSESSMENT_PAGES, type AssessmentPageContent } from "@/lib/content/assessment-pages";
 import { JsonLd } from "@/components/seo/json-ld";
 import { CrisisLines } from "@/components/support/crisis-lines";
+import { AssessmentDirectory } from "@/components/assessments/assessment-directory";
 
 /** Re-check the catalog (status, question count) at most once an hour. */
 export const revalidate = 3600;
@@ -266,6 +267,8 @@ export default async function AssessmentLandingPage({ params }: { params: { slug
               </div>
             </section>
           ) : null}
+
+          <AssessmentDirectory exclude={page.slug} title="More self-checks" className="mt-10" />
 
           <CrisisLines className="mt-10" />
 
