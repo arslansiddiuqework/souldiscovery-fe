@@ -14,6 +14,8 @@ import { burnoutVsStress } from "@/lib/content/articles/burnout-vs-stress";
 import { lowMoodVsDepression } from "@/lib/content/articles/low-mood-vs-depression";
 import { journalingPrompts } from "@/lib/content/articles/journaling-prompts";
 import { groundingTechnique } from "@/lib/content/articles/grounding-technique";
+import { stopOverthinking } from "@/lib/content/articles/stop-overthinking";
+import { angerIssues } from "@/lib/content/articles/anger-issues";
 
 export type Author = {
   slug: string;
@@ -56,7 +58,7 @@ export const AUTHORS: Record<string, Author> = {
   },
 };
 
-export const ARTICLES: Article[] = [signsOfStress, anxietyStressWorry, sleepQuality, isAiTherapySafe, burnoutVsStress, lowMoodVsDepression, journalingPrompts, groundingTechnique];
+export const ARTICLES: Article[] = [signsOfStress, anxietyStressWorry, sleepQuality, isAiTherapySafe, burnoutVsStress, lowMoodVsDepression, journalingPrompts, groundingTechnique, stopOverthinking, angerIssues];
 
 export function getArticle(slug: string) {
   return ARTICLES.find((a) => a.slug === slug);
