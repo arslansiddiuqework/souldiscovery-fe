@@ -9,6 +9,8 @@ import {
   CONSENT_CHANGE_EVENT,
   GA_MEASUREMENT_ID,
   type ConsentChoice,
+  analyticsPath,
+  isTrackablePath,
   markAnalyticsReady,
   readConsent,
   trackPageView,
@@ -39,6 +41,19 @@ export function GoogleAnalytics() {
   const [consent, setConsent] = useState<ConsentChoice | null>(null);
   const [ready, setReady] = useState(false);
   const lastPath = useRef<string | null>(null);
+  // Google's tag sends one automatic page view with the full address when it
+  // starts, whatever our config says. So only start it on a page whose
+  // address is safe to share: never on a private route or an assessment.
+  const [canStart, setCanStart] = useState(false);
+
+  useEffect(() => {
+    const safeQuery = [...new URLSearchParams(window.location.search).keys()].every((k) =>
+      k.startsWith("utm_"),
+    );
+    if (!canStart && pathname && safeQuery && isTrackablePath(pathname) && analyticsPath(pathname) === pathname) {
+      setCanStart(true);
+    }
+  }, [canStart, pathname]);
 
   useEffect(() => {
     setConsent(readConsent());
@@ -76,7 +91,7 @@ export function GoogleAnalytics() {
     markAnalyticsReady();
   }, [ready, consent, pathname]);
 
-  if (!GA_MEASUREMENT_ID || consent !== "granted") return null;
+  if (!GA_MEASUREMENT_ID || consent !== "granted" || !canStart) return null;
 
   return (
     <>
