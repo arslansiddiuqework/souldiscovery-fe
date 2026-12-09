@@ -7,6 +7,7 @@ import {
   CONSENT_CHANGE_EVENT,
   GA_MEASUREMENT_ID,
   type ConsentChoice,
+  markAnalyticsReady,
   readConsent,
   trackPageView,
 } from "@/lib/analytics";
@@ -61,6 +62,8 @@ export function GoogleAnalytics() {
     if (lastPath.current === pathname) return;
     lastPath.current = pathname;
     trackPageView(pathname);
+    // Page view first, then any events queued before gtag loaded.
+    markAnalyticsReady();
   }, [ready, consent, pathname]);
 
   if (!GA_MEASUREMENT_ID || consent !== "granted") return null;

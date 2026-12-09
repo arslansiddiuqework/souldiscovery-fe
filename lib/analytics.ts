@@ -63,20 +63,45 @@ function gtag(): Gtag | null {
 }
 
 /**
- * Send a conversion or product event. A no-op until analytics is loaded,
- * which only happens after consent. Keep params free of personal or health
- * information.
+ * Path as reported to analytics. The assessment-taking screen is reported
+ * without its slug so GA never learns which assessment someone took.
+ */
+export function analyticsPath(pathname: string) {
+  if (/^\/assessments\/[^/]+\/take\/?$/.test(pathname)) return "/assessments/take";
+  return pathname;
+}
+
+/** Events fired before gtag is ready (e.g. on a full page load) wait here. */
+const pending: [string, Record<string, string>][] = [];
+let ready = false;
+
+/** Called once gtag.js has loaded; sends any queued events. */
+export function markAnalyticsReady() {
+  ready = true;
+  const fn = gtag();
+  while (fn && pending.length) {
+    const [name, params] = pending.shift()!;
+    fn("event", name, params);
+  }
+}
+
+/**
+ * Send a conversion or product event, only with consent. Keep params free of
+ * personal or health information.
  */
 export function trackEvent(name: "sign_up" | "assessment_start", params?: Record<string, string>) {
   if (!GA_MEASUREMENT_ID || readConsent() !== "granted") return;
-  gtag()?.("event", name, params ?? {});
+  const fn = gtag();
+  if (ready && fn) fn("event", name, params ?? {});
+  else pending.push([name, params ?? {}]);
 }
 
 export function trackPageView(pathname: string) {
   if (!GA_MEASUREMENT_ID || !isTrackablePath(pathname)) return;
+  const path = analyticsPath(pathname);
   gtag()?.("event", "page_view", {
-    page_path: pathname,
-    page_location: `${window.location.origin}${pathname}`,
+    page_path: path,
+    page_location: `${window.location.origin}${path}`,
     page_title: document.title,
   });
 }
