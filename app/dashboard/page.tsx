@@ -498,7 +498,7 @@ export default function Dashboard() {
         : "Log check-ins to track",
     },
     {
-      title: "Therapy Sessions",
+      title: "Companion Chats",
       value: `${dailyStats.mindfulnessCount}`,
       icon: Heart,
       color: "text-[#E0567B]",

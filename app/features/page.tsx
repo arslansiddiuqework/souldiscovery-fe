@@ -30,9 +30,9 @@ type Feature = {
 
 const features: Feature[] = [
   {
-    id: "ai-therapy",
+    id: "ai-companion",
     icon: Bot,
-    title: "AI Therapy Assistant",
+    title: "AI Wellness Companion",
     tagline: "Always-on companion",
     description:
       "A conversational AI that offers personalized emotional support and grows with your needs over time.",

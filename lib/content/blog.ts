@@ -8,6 +8,8 @@
 import type { AssessmentReview, AssessmentSource } from "@/lib/content/assessment-pages";
 import { anxietyStressWorry } from "@/lib/content/articles/anxiety-vs-stress-vs-worry";
 import { signsOfStress } from "@/lib/content/articles/signs-of-stress";
+import { sleepQuality } from "@/lib/content/articles/sleep-quality";
+import { isAiTherapySafe } from "@/lib/content/articles/is-ai-therapy-safe";
 
 export type Author = {
   slug: string;
@@ -50,7 +52,7 @@ export const AUTHORS: Record<string, Author> = {
   },
 };
 
-export const ARTICLES: Article[] = [signsOfStress, anxietyStressWorry];
+export const ARTICLES: Article[] = [signsOfStress, anxietyStressWorry, sleepQuality, isAiTherapySafe];
 
 export function getArticle(slug: string) {
   return ARTICLES.find((a) => a.slug === slug);

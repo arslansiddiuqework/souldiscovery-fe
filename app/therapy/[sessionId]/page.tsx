@@ -883,7 +883,7 @@ export default function TherapyPage() {
                   </div>
                   <span className="mb-3 inline-flex items-center gap-1.5 rounded-full bg-white/85 px-3 py-1 text-[11px] font-bold uppercase tracking-[0.14em] text-[#B74783] ring-1 ring-[#EADCE5]">
                     <Sparkles className="h-3 w-3" />
-                    AI Therapist
+                    AI Companion
                   </span>
                   <h1 className="font-display text-[30px] font-bold tracking-tight text-[#49263D] sm:text-[36px]">
                     How can I{" "}
