@@ -1,3 +1,4 @@
+import { BreadcrumbJsonLd } from "@/components/seo/json-ld";
 import { FAQ_ITEMS } from "@/lib/data/faq";
 import { pageMetadata } from "@/lib/site";
 
@@ -28,6 +29,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
           __html: JSON.stringify(faqStructuredData).replace(/</g, "\\u003c"),
         }}
       />
+      <BreadcrumbJsonLd name="FAQ" path="/faq" />
       {children}
     </>
   );

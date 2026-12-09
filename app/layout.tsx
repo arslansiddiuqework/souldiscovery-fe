@@ -148,6 +148,19 @@ export default function RootLayout({
         url: SITE_URL,
         publisher: { "@id": `${SITE_URL}/#organization` },
       },
+      {
+        "@type": "WebApplication",
+        "@id": `${SITE_URL}/#app`,
+        name: BRAND_NAME,
+        url: SITE_URL,
+        description: BRAND_DESCRIPTION,
+        applicationCategory: "HealthApplication",
+        operatingSystem: "Any (web browser)",
+        browserRequirements: "Requires JavaScript",
+        isAccessibleForFree: true,
+        offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+        publisher: { "@id": `${SITE_URL}/#organization` },
+      },
     ],
   };
 

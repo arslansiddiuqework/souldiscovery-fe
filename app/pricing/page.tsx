@@ -113,7 +113,7 @@ export default function PricingPage() {
                 Pricing & Care
               </span>
               <h1 className="mt-2 text-2xl font-bold tracking-tight text-[#3D2A28] sm:text-[1.85rem]">
-                Support that fits{" "}
+                Mental wellness support that fits{" "}
                 <span className="text-gradient-brand">your pace</span>
               </h1>
               <p className="mt-1 max-w-xl text-sm text-[#8A6B66]">

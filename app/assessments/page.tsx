@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { Suspense, useCallback, useEffect, useMemo, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
@@ -94,9 +94,22 @@ const FEELING_VISUAL: Record<
   },
 };
 
+/**
+ * Opens the "learn more" modal for ?learn=<slug>. Kept in its own Suspense
+ * boundary so reading search params does not force the whole page to render
+ * only in the browser (which left search engines with an empty page).
+ */
+function LearnParamSync({ onLearn }: { onLearn: (slug: string) => void }) {
+  const searchParams = useSearchParams();
+  useEffect(() => {
+    const fromQuery = searchParams.get("learn");
+    if (fromQuery) onLearn(fromQuery);
+  }, [searchParams, onLearn]);
+  return null;
+}
+
 export default function AssessmentCenterPage() {
   const router = useRouter();
-  const searchParams = useSearchParams();
   const { isAuthenticated } = useSession();
   const reduceMotion = useReducedMotion();
 
@@ -122,25 +135,20 @@ export default function AssessmentCenterPage() {
   const openLearnMore = useCallback(
     (slug: string) => {
       setLearnSlug(slug);
-      const params = new URLSearchParams(searchParams.toString());
+      const params = new URLSearchParams(window.location.search);
       params.set("learn", slug);
       router.replace(`/assessments?${params.toString()}`, { scroll: false });
     },
-    [router, searchParams]
+    [router]
   );
 
   const closeLearnMore = useCallback(() => {
     setLearnSlug(null);
-    const params = new URLSearchParams(searchParams.toString());
+    const params = new URLSearchParams(window.location.search);
     params.delete("learn");
     const qs = params.toString();
     router.replace(qs ? `/assessments?${qs}` : "/assessments", { scroll: false });
-  }, [router, searchParams]);
-
-  useEffect(() => {
-    const fromQuery = searchParams.get("learn");
-    if (fromQuery) setLearnSlug(fromQuery);
-  }, [searchParams]);
+  }, [router]);
 
   useEffect(() => {
     const t = setTimeout(() => setDebouncedSearch(search), 220);
@@ -318,6 +326,9 @@ export default function AssessmentCenterPage() {
 
   return (
     <div className="relative min-h-screen bg-[#FBF9FF] text-[#49263D]">
+      <Suspense fallback={null}>
+        <LearnParamSync onLearn={setLearnSlug} />
+      </Suspense>
       <div
         aria-hidden
         className="pointer-events-none absolute inset-x-0 top-0 h-[420px] bg-[radial-gradient(ellipse_at_top,_rgba(183,71,131,0.14),_transparent_58%),radial-gradient(ellipse_at_top_right,_rgba(120,99,198,0.1),_transparent_45%)]"
@@ -361,6 +372,9 @@ export default function AssessmentCenterPage() {
                   </div>
 
                   <h1 className="mt-5 font-display text-[2rem] font-bold leading-[1.1] tracking-tight text-[#302B3D] sm:text-[2.55rem]">
+                    <span className="mb-2 block font-sans text-[13px] font-bold uppercase tracking-[0.14em] text-[#6D5BD0] sm:text-sm">
+                      Self-check assessments for stress, sleep &amp; mood
+                    </span>
                     How are you{" "}
                     <span className="text-gradient-brand">feeling?</span>
                   </h1>

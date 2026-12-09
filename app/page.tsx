@@ -315,6 +315,9 @@ export default function Home() {
                   lineHeight: 1.12,
                 }}
               >
+                <span className="mb-3 block text-[13px] font-bold uppercase tracking-[0.16em] text-[#B74783] md:text-sm">
+                  Your AI mental wellness companion
+                </span>
                 <span className="text-[#49263D]">Discover clarity.</span>{" "}
                 <span className="text-[#9A6F8E]">
                   Find balance. Grow with confidence.

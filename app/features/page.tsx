@@ -193,7 +193,7 @@ export default function FeaturesPage() {
                 </span>
               </div>
               <h1 className="mt-2 text-2xl font-bold tracking-tight text-[#302B3D] sm:text-3xl lg:text-[2.15rem] lg:leading-tight">
-                Tools that feel{" "}
+                Mental wellness tools that feel{" "}
                 <span className="text-gradient-brand">alive with you</span>
               </h1>
               <p className="mt-1.5 max-w-xl text-sm leading-relaxed text-[#716B7D] sm:text-[15px]">

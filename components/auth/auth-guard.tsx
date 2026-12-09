@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { useRouter, usePathname } from "next/navigation";
 import { useSession } from "@/lib/contexts/session-context";
 import { Loader2 } from "lucide-react";
+import { PRIVATE_ROUTE_PREFIXES } from "@/lib/site";
 
 const publicRoutes = [
   "/",
@@ -26,7 +27,14 @@ const publicPrefixes = ["/assessments"];
 
 function isPublicPath(pathname: string) {
   if (publicRoutes.includes(pathname)) return true;
-  return publicPrefixes.some(
+  if (
+    publicPrefixes.some((prefix) => pathname === prefix || pathname.startsWith(`${prefix}/`))
+  ) {
+    return true;
+  }
+  // Anything that is not a signed-in area (including unknown URLs, which
+  // should show the 404 page rather than redirect to login) renders as-is.
+  return !PRIVATE_ROUTE_PREFIXES.some(
     (prefix) => pathname === prefix || pathname.startsWith(`${prefix}/`)
   );
 }

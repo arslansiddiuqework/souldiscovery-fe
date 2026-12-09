@@ -15,7 +15,7 @@ export default function FaqPage() {
       badge="FAQ"
       title={
         <>
-          Questions, answered{" "}
+          Soul Discovery questions, answered{" "}
           <span className="text-gradient-brand">clearly</span>
         </>
       }
