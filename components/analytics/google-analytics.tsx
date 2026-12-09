@@ -3,6 +3,8 @@
 import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import Script from "next/script";
+
+const GTAG_READY_EVENT = "sd:gtag-ready";
 import {
   CONSENT_CHANGE_EVENT,
   GA_MEASUREMENT_ID,
@@ -58,6 +60,14 @@ export function GoogleAnalytics() {
   }, []);
 
   useEffect(() => {
+    const w = window as unknown as { __sdGtagLoaded?: boolean };
+    if (w.__sdGtagLoaded) setReady(true);
+    const onReady = () => setReady(true);
+    window.addEventListener(GTAG_READY_EVENT, onReady);
+    return () => window.removeEventListener(GTAG_READY_EVENT, onReady);
+  }, []);
+
+  useEffect(() => {
     if (!ready || consent !== "granted" || !pathname) return;
     if (lastPath.current === pathname) return;
     lastPath.current = pathname;
@@ -96,14 +106,22 @@ gtag('config', '${GA_MEASUREMENT_ID}', {
   page_location: sdClean(location.href),
   page_referrer: document.referrer ? sdClean(document.referrer) : ''
 });
+// Load gtag.js only now, after config is queued. If it loads first it
+// configures itself with defaults (automatic page view with the full URL)
+// and then ignores this config as a duplicate.
+if (!window.__sdGtagRequested) {
+  window.__sdGtagRequested = true;
+  var s = document.createElement('script');
+  s.async = true;
+  s.src = 'https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}';
+  s.onload = function () {
+    window.__sdGtagLoaded = true;
+    window.dispatchEvent(new Event('${GTAG_READY_EVENT}'));
+  };
+  document.head.appendChild(s);
+}
         `}
       </Script>
-      <Script
-        id="ga-gtag"
-        src={`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`}
-        strategy="afterInteractive"
-        onReady={() => setReady(true)}
-      />
     </>
   );
 }
