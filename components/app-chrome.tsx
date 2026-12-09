@@ -39,6 +39,7 @@ function showFooter(pathname: string | null) {
   if (!pathname) return false;
   const normalized = pathname.length > 1 ? pathname.replace(/\/+$/, "") : pathname;
   if (FOOTER_ROUTES.has(normalized || "/")) return true;
+  if (normalized === "/blog" || normalized.startsWith("/blog/")) return true;
   // Public assessment landing pages (not the take flow or results).
   return /^\/assessments\/(?!results$)[^/]+$/.test(normalized);
 }

@@ -38,6 +38,7 @@ const productLinks = [
 
 const exploreLinks = [
   { label: "FAQ", href: "/faq" },
+  { label: "Guides", href: "/blog" },
   { label: "About Us", href: "/about" },
   { label: "Contact Us", href: "/contact" },
   { label: "Privacy Policy", href: "/privacy" },

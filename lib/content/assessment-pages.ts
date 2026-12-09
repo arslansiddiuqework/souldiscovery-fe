@@ -319,7 +319,328 @@ export const ASSESSMENT_PAGES: Record<string, AssessmentPageContent> = {
     review: null,
     lastUpdated: "2026-12-09",
   },
+  ...comingSoonPages(),
 };
+
+type ComingSoonInput = {
+  slug: string;
+  topic: string;
+  seoTitle: string;
+  metaDescription: string;
+  eyebrow: string;
+  h1: string;
+  intro: string;
+  whatItWillCover: string;
+  whoItsFor: string;
+  extraLimits?: string[];
+  extraFaqs?: { question: string; answer: string }[];
+  sources: AssessmentSource[];
+};
+
+/**
+ * Pages for assessments that are listed but not yet available (licensing and
+ * clinical review pending). They explain what's coming, point to the live
+ * check-ins, and share the same shape so FAQPage data stays consistent.
+ */
+function comingSoon(input: ComingSoonInput): AssessmentPageContent {
+  return {
+    slug: input.slug,
+    seoTitle: input.seoTitle,
+    metaDescription: input.metaDescription,
+    eyebrow: input.eyebrow,
+    h1: input.h1,
+    intro: [
+      input.intro,
+      `${input.whatItWillCover} It isn't available yet: we're still confirming the instrument, scoring, licensing and attribution, and a licensed clinician will review it before launch.`,
+    ],
+    whoItsFor: [
+      input.whoItsFor,
+      "In the meantime, the free Daily Well-being Reflection and Stress Check-In are available now, with no account needed.",
+    ],
+    limits: [
+      "When it launches, it will be a screening and reflection tool, not a diagnosis.",
+      ...(input.extraLimits ?? []),
+      "Only a qualified professional can assess and diagnose a mental health condition.",
+    ],
+    faqs: [
+      {
+        question: `When will the ${input.topic} be available?`,
+        answer:
+          "Once licensing and clinical review are complete. We won't launch it before then. Our free well-being, stress, sleep and anger check-ins are available now.",
+      },
+      {
+        question: `Will the ${input.topic} give me a diagnosis?`,
+        answer: NOT_A_DIAGNOSIS,
+      },
+      ...(input.extraFaqs ?? []),
+    ],
+    sources: input.sources,
+    review: null,
+    lastUpdated: "2026-12-09",
+  };
+}
+
+function comingSoonPages(): Record<string, AssessmentPageContent> {
+  const pages: ComingSoonInput[] = [
+    {
+      slug: "depression-symptoms-screening",
+      topic: "depression self-check",
+      seoTitle: "Depression Self-Check for Adults (Coming Soon)",
+      metaDescription:
+        "Soul Discovery's depression self-check is coming soon, pending licensing and clinical review. Learn what it will cover and where to get support now.",
+      eyebrow: "Depression self-check for adults",
+      h1: "Depression Symptoms Screening (coming soon)",
+      intro:
+        "Everyone has low days. When low mood, loss of interest, tiredness or changes in sleep and appetite last for two weeks or more, it may be depression, and it's worth talking to a doctor.",
+      whatItWillCover:
+        "We're preparing a self-check that looks at recent changes in mood, interest, energy, sleep and everyday functioning.",
+      whoItsFor: "Adults (18+) who want to reflect on low mood and how it's affecting daily life, once it launches.",
+      extraFaqs: [
+        {
+          question: "What should I do if I think I'm depressed?",
+          answer:
+            "Talk to a doctor or a licensed mental health professional. Depression is common and treatable. If you are thinking about harming yourself, contact a crisis line now: 988 in the US and Canada, Samaritans on 116 123 in the UK and Ireland, or 112 in the EU.",
+        },
+      ],
+      sources: [
+        { title: "Depression", publisher: "National Institute of Mental Health (NIMH)", url: "https://www.nimh.nih.gov/health/topics/depression" },
+        { title: "Depression in adults", publisher: "NHS", url: "https://www.nhs.uk/mental-health/conditions/depression-in-adults/overview/" },
+      ],
+    },
+    {
+      slug: "social-anxiety-screening",
+      topic: "social anxiety self-check",
+      seoTitle: "Social Anxiety Self-Check for Adults (Coming Soon)",
+      metaDescription:
+        "A social anxiety self-check from Soul Discovery is coming soon, pending licensing and clinical review. See what it will cover and what's available now.",
+      eyebrow: "Social anxiety self-check",
+      h1: "Social Anxiety Screening (coming soon)",
+      intro:
+        "Feeling nervous before a presentation or a party is common. Social anxiety is more than shyness: it's a strong, lasting fear of being judged that can lead people to avoid everyday situations.",
+      whatItWillCover:
+        "We're preparing a self-check that explores discomfort, worry and avoidance in social situations.",
+      whoItsFor: "Adults (18+) who notice that social situations cause them a lot of worry, once it launches.",
+      extraFaqs: [
+        {
+          question: "Is social anxiety the same as being shy?",
+          answer:
+            "No. Shyness is a personality trait. Social anxiety disorder involves intense, persistent fear that affects work, school or relationships. A professional can help tell the difference, and effective treatments exist.",
+        },
+      ],
+      sources: [
+        { title: "Social Anxiety Disorder: More Than Just Shyness", publisher: "National Institute of Mental Health (NIMH)", url: "https://www.nimh.nih.gov/health/publications/social-anxiety-disorder-more-than-just-shyness" },
+        { title: "Social anxiety (social phobia)", publisher: "NHS", url: "https://www.nhs.uk/mental-health/conditions/social-anxiety/" },
+      ],
+    },
+    {
+      slug: "mood-patterns-education",
+      topic: "mood patterns guide",
+      seoTitle: "Understanding Mood Patterns: Free Guide (Coming Soon)",
+      metaDescription:
+        "A free educational guide to mood changes, sleep, energy and daily patterns is coming soon from Soul Discovery. It won't diagnose bipolar disorder.",
+      eyebrow: "Mood patterns guide",
+      h1: "Mood Patterns Education (coming soon)",
+      intro:
+        "Mood naturally shifts with sleep, stress and life events. Some people notice bigger swings: periods of very high energy or little need for sleep, followed by low periods. Those patterns are worth discussing with a professional.",
+      whatItWillCover:
+        "We're preparing an educational experience about mood changes, sleep, energy and daily patterns. It is education only and will not screen for or diagnose bipolar disorder.",
+      whoItsFor: "Adults (18+) who want to understand their own mood patterns better, once it launches.",
+      extraLimits: ["It will not screen for or diagnose bipolar disorder or any other condition."],
+      sources: [
+        { title: "Bipolar Disorder", publisher: "National Institute of Mental Health (NIMH)", url: "https://www.nimh.nih.gov/health/topics/bipolar-disorder" },
+        { title: "Bipolar disorder", publisher: "NHS", url: "https://www.nhs.uk/mental-health/conditions/bipolar-disorder/overview/" },
+      ],
+    },
+    {
+      slug: "attention-focus-screening",
+      topic: "attention and focus self-check",
+      seoTitle: "Attention and Focus Self-Check for Adults (Coming Soon)",
+      metaDescription:
+        "An attention and focus self-check from Soul Discovery is coming soon, pending licensing and clinical review. It is not an ADHD test.",
+      eyebrow: "Attention and focus self-check",
+      h1: "Attention and Focus Screening (coming soon)",
+      intro:
+        "Most people lose focus when they're tired, stressed or overloaded. For some adults, trouble with attention, organization and restlessness has been there since childhood and affects work and relationships. Only a qualified clinician can assess ADHD.",
+      whatItWillCover:
+        "We're preparing a self-check that explores attention, organization, finishing tasks and restlessness.",
+      whoItsFor: "Adults (18+) who want to reflect on focus and organization in daily life, once it launches.",
+      extraLimits: ["It will not be an ADHD test and can't tell you whether you have ADHD."],
+      sources: [
+        { title: "Attention-Deficit/Hyperactivity Disorder (ADHD)", publisher: "National Institute of Mental Health (NIMH)", url: "https://www.nimh.nih.gov/health/topics/attention-deficit-hyperactivity-disorder-adhd" },
+        { title: "Attention deficit hyperactivity disorder (ADHD)", publisher: "NHS", url: "https://www.nhs.uk/conditions/attention-deficit-hyperactivity-disorder-adhd/" },
+      ],
+    },
+    {
+      slug: "ocd-symptoms-screening",
+      topic: "OCD self-check",
+      seoTitle: "OCD Self-Check for Adults (Coming Soon)",
+      metaDescription:
+        "An OCD self-check from Soul Discovery is coming soon, pending licensing and clinical review. Learn what it will cover and where to find support.",
+      eyebrow: "OCD self-check for adults",
+      h1: "OCD Symptoms Screening (coming soon)",
+      intro:
+        "Obsessive-compulsive disorder (OCD) involves unwanted, repeated thoughts and urges, and behaviors people feel driven to repeat to ease the distress. Liking things tidy isn't OCD; OCD takes up time and gets in the way of daily life.",
+      whatItWillCover:
+        "We're preparing a self-check that explores repetitive thoughts and behaviors and how much they interfere with daily life.",
+      whoItsFor: "Adults (18+) who notice repetitive thoughts or routines that are hard to stop, once it launches.",
+      sources: [
+        { title: "Obsessive-Compulsive Disorder", publisher: "National Institute of Mental Health (NIMH)", url: "https://www.nimh.nih.gov/health/topics/obsessive-compulsive-disorder-ocd" },
+        { title: "Obsessive compulsive disorder (OCD)", publisher: "NHS", url: "https://www.nhs.uk/mental-health/conditions/obsessive-compulsive-disorder-ocd/overview/" },
+      ],
+    },
+    {
+      slug: "eating-body-image-check-in",
+      topic: "eating and body image check-in",
+      seoTitle: "Eating and Body Image Check-In (Coming Soon)",
+      metaDescription:
+        "A gentle check-in on your relationship with food and body image is coming soon from Soul Discovery, after clinical review. Support options are listed here.",
+      eyebrow: "Eating and body image check-in",
+      h1: "Eating and Body Image Check-In (coming soon)",
+      intro:
+        "How we feel about food and our bodies can affect mood, confidence and health. If thoughts about eating, weight or shape are taking up a lot of your day or causing distress, support is available and recovery is possible.",
+      whatItWillCover:
+        "We're preparing a carefully worded check-in on your relationship with food, body image and related distress. It will never give diet advice.",
+      whoItsFor: "Adults (18+) who want to reflect on their relationship with food and body image, once it launches.",
+      extraLimits: ["It will never give diet, weight or calorie advice."],
+      extraFaqs: [
+        {
+          question: "Where can I get support now?",
+          answer:
+            "Talk to a doctor. In the UK and Ireland, Beat offers eating disorder support; in the US, ANAD runs a free helpline. If you are in crisis, call 988 (US and Canada), 116 123 (UK and Ireland) or 112 (EU).",
+        },
+      ],
+      sources: [
+        { title: "Eating Disorders", publisher: "National Institute of Mental Health (NIMH)", url: "https://www.nimh.nih.gov/health/topics/eating-disorders" },
+        { title: "Eating disorders", publisher: "NHS", url: "https://www.nhs.uk/mental-health/feelings-symptoms-behaviours/behaviours/eating-disorders/overview/" },
+        { title: "Beat Eating Disorders", publisher: "Beat (UK charity)", url: "https://www.beateatingdisorders.org.uk/" },
+        { title: "ANAD", publisher: "National Association of Anorexia Nervosa and Associated Disorders (US)", url: "https://www.anad.org/" },
+      ],
+    },
+    {
+      slug: "substance-use-screening",
+      topic: "substance use self-check",
+      seoTitle: "Alcohol and Substance Use Self-Check (Coming Soon)",
+      metaDescription:
+        "A private alcohol and substance use self-check from Soul Discovery is coming soon, pending licensing and clinical review. Find support options now.",
+      eyebrow: "Alcohol and substance use self-check",
+      h1: "Substance Use Screening (coming soon)",
+      intro:
+        "Alcohol and drugs can creep into how we cope with stress, sleep or social life. Noticing patterns early, such as needing more, finding it hard to cut down or seeing effects on health, work or relationships, makes change easier.",
+      whatItWillCover:
+        "We're preparing a private self-check that explores whether alcohol or other substance use may be affecting your health or daily life.",
+      whoItsFor: "Adults (18+) who want to take an honest, private look at their drinking or substance use, once it launches.",
+      extraFaqs: [
+        {
+          question: "Where can I get confidential help now?",
+          answer:
+            "In the US, SAMHSA's National Helpline (1-800-662-4357) is free, confidential and open 24/7. In the UK, the NHS lists local addiction support services. You can also talk to your doctor.",
+        },
+      ],
+      sources: [
+        { title: "Addiction Science", publisher: "National Institute on Drug Abuse (NIDA)", url: "https://nida.nih.gov/research-topics/addiction-science" },
+        { title: "Addiction: get help", publisher: "NHS", url: "https://www.nhs.uk/live-well/addiction-support/" },
+      ],
+    },
+    {
+      slug: "ptsd-symptoms-screening",
+      topic: "PTSD self-check",
+      seoTitle: "PTSD Self-Check for Adults (Coming Soon)",
+      metaDescription:
+        "A sensitive, optional PTSD self-check from Soul Discovery is coming soon, pending licensing and clinical review. Learn more and find support now.",
+      eyebrow: "PTSD self-check for adults",
+      h1: "PTSD Symptoms Screening (coming soon)",
+      intro:
+        "After a frightening or distressing event, it's common to feel shaken for a while. When memories, nightmares, feeling on edge or avoiding reminders continue for more than a month, it may be post-traumatic stress disorder (PTSD), which is treatable.",
+      whatItWillCover:
+        "We're preparing a sensitive, optional self-check for people experiencing distress after traumatic events. You'll be able to stop at any time.",
+      whoItsFor: "Adults (18+) who are still affected by a distressing experience, once it launches.",
+      extraFaqs: [
+        {
+          question: "Where can I learn more about PTSD now?",
+          answer:
+            "The US Department of Veterans Affairs' National Center for PTSD has information for everyone, not just veterans. The NHS and NIMH also explain symptoms and treatments. A doctor can refer you to trauma-focused therapy.",
+        },
+      ],
+      sources: [
+        { title: "Post-Traumatic Stress Disorder", publisher: "National Institute of Mental Health (NIMH)", url: "https://www.nimh.nih.gov/health/topics/post-traumatic-stress-disorder-ptsd" },
+        { title: "Post-traumatic stress disorder (PTSD)", publisher: "NHS", url: "https://www.nhs.uk/mental-health/conditions/post-traumatic-stress-disorder-ptsd/overview/" },
+        { title: "National Center for PTSD", publisher: "US Department of Veterans Affairs", url: "https://www.ptsd.va.gov/" },
+      ],
+    },
+    {
+      slug: "postpartum-emotional-wellbeing",
+      topic: "postpartum well-being check-in",
+      seoTitle: "Postpartum Emotional Well-being Check-In (Coming Soon)",
+      metaDescription:
+        "A check-in on emotional well-being during pregnancy and after birth is coming soon from Soul Discovery, after clinical review. Support options are listed here.",
+      eyebrow: "Pregnancy and postpartum well-being",
+      h1: "Postpartum Emotional Well-being (coming soon)",
+      intro:
+        "Pregnancy and the months after birth bring big changes. Feeling teary or overwhelmed in the first couple of weeks (the \"baby blues\") is common. Low mood, anxiety or feeling unable to cope that lasts longer can be perinatal depression or anxiety, and help works.",
+      whatItWillCover:
+        "We're preparing a check-in that supports reflection on emotional well-being during pregnancy and after childbirth.",
+      whoItsFor: "Pregnant and postpartum adults, and partners who want to understand what to look out for, once it launches.",
+      extraFaqs: [
+        {
+          question: "Where can I get support now?",
+          answer:
+            "Talk to your doctor, midwife or health visitor. In the US, the National Maternal Mental Health Hotline (1-833-852-6262) is free and open 24/7, and Postpartum Support International offers help worldwide. In a crisis, call 988 (US and Canada), 116 123 (UK and Ireland) or 112 (EU).",
+        },
+      ],
+      sources: [
+        { title: "Perinatal Depression", publisher: "National Institute of Mental Health (NIMH)", url: "https://www.nimh.nih.gov/health/publications/perinatal-depression" },
+        { title: "Postnatal depression", publisher: "NHS", url: "https://www.nhs.uk/mental-health/conditions/post-natal-depression/overview/" },
+        { title: "Postpartum Support International", publisher: "Postpartum Support International", url: "https://postpartum.net/" },
+      ],
+    },
+    {
+      slug: "youth-wellbeing",
+      topic: "youth well-being check-in",
+      seoTitle: "Youth Well-being Check-In (Coming Soon)",
+      metaDescription:
+        "A youth well-being check-in is planned at Soul Discovery. It will require guardian consent and clinical review before launch. Resources for families are here.",
+      eyebrow: "Youth well-being",
+      h1: "Youth Well-being (coming soon)",
+      intro:
+        "Young people's mental health matters just as much as adults'. Changes in mood, sleep, friendships or schoolwork can be signs that a young person needs support from a trusted adult.",
+      whatItWillCover:
+        "We're planning an age-appropriate well-being experience for young people. It will require guardian consent and follow child-safety and privacy rules.",
+      whoItsFor: "Parents, guardians and educators looking for trusted resources now. Soul Discovery accounts are currently for adults (18+).",
+      extraLimits: ["Soul Discovery is currently for adults (18+). This experience will require guardian consent."],
+      extraFaqs: [
+        {
+          question: "Where can families find support now?",
+          answer:
+            "Start with your child's doctor or school counselor. NIMH and the NHS have guides on children's and young people's mental health. In a crisis, call 988 (US and Canada), 116 123 (UK and Ireland) or 112 (EU).",
+        },
+      ],
+      sources: [
+        { title: "Child and Adolescent Mental Health", publisher: "National Institute of Mental Health (NIMH)", url: "https://www.nimh.nih.gov/health/topics/child-and-adolescent-mental-health" },
+        { title: "Children and young people's mental health", publisher: "NHS", url: "https://www.nhs.uk/mental-health/children-and-young-adults/" },
+      ],
+    },
+    {
+      slug: "general-mental-wellbeing-check-in",
+      topic: "general mental well-being check-in",
+      seoTitle: "General Mental Well-being Check-In (Coming Soon)",
+      metaDescription:
+        "A short, non-diagnostic mental well-being check-in. Until it launches, try Soul Discovery's free Daily Well-being Reflection, available now.",
+      eyebrow: "Mental well-being check-in",
+      h1: "General Mental Well-being Check-In (coming soon)",
+      intro:
+        "Mental well-being is about more than the absence of illness: it's how you feel, cope, connect and get through the day. Checking in regularly helps you notice changes early.",
+      whatItWillCover:
+        "We're preparing a short, non-diagnostic reflection on mood, stress, sleep, energy, connection and everyday functioning. Until then, the Daily Well-being Reflection covers similar ground.",
+      whoItsFor: "Adults (18+) who want a regular, private check-in on how they're doing.",
+      sources: [
+        { title: "Mental health: strengthening our response", publisher: "World Health Organization", url: "https://www.who.int/news-room/fact-sheets/detail/mental-health-strengthening-our-response" },
+        { title: "Caring for Your Mental Health", publisher: "National Institute of Mental Health (NIMH)", url: "https://www.nimh.nih.gov/health/topics/caring-for-your-mental-health" },
+        { title: "Every Mind Matters", publisher: "NHS", url: "https://www.nhs.uk/every-mind-matters/" },
+      ],
+    },
+  ];
+  return Object.fromEntries(pages.map((p) => [p.slug, comingSoon(p)]));
+}
 
 /** Slugs whose page has been clinically reviewed and may be indexed. */
 export function reviewedAssessmentSlugs(): string[] {
