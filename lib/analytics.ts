@@ -98,10 +98,15 @@ export function trackEvent(name: "sign_up" | "assessment_start", params?: Record
 
 export function trackPageView(pathname: string) {
   if (!GA_MEASUREMENT_ID || !isTrackablePath(pathname)) return;
+  const fn = gtag();
+  if (!fn) return;
   const path = analyticsPath(pathname);
-  gtag()?.("event", "page_view", {
-    page_path: path,
+  // Set globally (not just on the event): GA otherwise reports the real
+  // document URL, including the assessment slug and query string.
+  fn("set", {
     page_location: `${window.location.origin}${path}`,
+    page_path: path,
     page_title: document.title,
   });
+  fn("event", "page_view");
 }

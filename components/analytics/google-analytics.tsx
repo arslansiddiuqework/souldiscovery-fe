@@ -81,11 +81,20 @@ gtag('consent', 'default', {
   ad_personalization: 'denied',
   analytics_storage: 'granted'
 });
+function sdClean(url) {
+  try {
+    var u = new URL(url);
+    var p = u.pathname.replace(/^\\/assessments\\/[^/]+\\/take\\/?$/, '/assessments/take');
+    return u.origin + p;
+  } catch (e) { return ''; }
+}
 gtag('js', new Date());
 gtag('config', '${GA_MEASUREMENT_ID}', {
   send_page_view: false,
   allow_google_signals: false,
-  allow_ad_personalization_signals: false
+  allow_ad_personalization_signals: false,
+  page_location: sdClean(location.href),
+  page_referrer: document.referrer ? sdClean(document.referrer) : ''
 });
         `}
       </Script>
