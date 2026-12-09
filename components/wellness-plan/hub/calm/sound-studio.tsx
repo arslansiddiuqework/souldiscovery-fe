@@ -6,12 +6,12 @@ import { Bird, CloudRain, Flame, Leaf, Waves, Wind } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const SOUNDS = [
-  { id: "rain", title: "Rain", src: "/sounds/rain%20sound.mp3", art: "/calm/rain-blossom.jpg", icon: CloudRain },
-  { id: "waves", title: "Ocean", src: "/sounds/waves.mp3", art: "/calm/calm-ocean.jpg", icon: Waves },
-  { id: "birds", title: "Birds", src: "/sounds/birds.mp3", art: "/calm/calm-birds.jpg", icon: Bird },
-  { id: "wind", title: "Wind", src: "/sounds/wind.mp3", art: "/calm/wind-grass.jpg", icon: Wind },
-  { id: "leaves", title: "Leaves", src: "/sounds/leaves.mp3", art: "/calm/calm-leaves.jpg", icon: Leaf },
-  { id: "fire", title: "Fire", src: "/sounds/campfire.mp3", art: "/calm/calm-fire.jpg", icon: Flame },
+  { id: "rain", title: "Rain", src: "/sounds/rain%20sound.mp3", art: "/calm/rain-blossom.webp", icon: CloudRain },
+  { id: "waves", title: "Ocean", src: "/sounds/waves.mp3", art: "/calm/calm-ocean.webp", icon: Waves },
+  { id: "birds", title: "Birds", src: "/sounds/birds.mp3", art: "/calm/calm-birds.webp", icon: Bird },
+  { id: "wind", title: "Wind", src: "/sounds/wind.mp3", art: "/calm/wind-grass.webp", icon: Wind },
+  { id: "leaves", title: "Leaves", src: "/sounds/leaves.mp3", art: "/calm/calm-leaves.webp", icon: Leaf },
+  { id: "fire", title: "Fire", src: "/sounds/campfire.mp3", art: "/calm/calm-fire.webp", icon: Flame },
 ] as const;
 
 type SoundId = (typeof SOUNDS)[number]["id"];

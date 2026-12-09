@@ -178,7 +178,7 @@ export function WellnessPlanDetails({
               }}
             >
               <Image
-                src="/images/plan-preview-lotus.jpg"
+                src="/images/plan-preview-lotus.webp"
                 alt=""
                 fill
                 className="scale-110 object-cover object-center opacity-95"

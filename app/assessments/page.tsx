@@ -51,7 +51,7 @@ type HistoryEntry = {
 type StatusFilter = "all" | "not_started" | "completed";
 
 const HERO_LANDSCAPE_SRC =
-  "/branding/a_serene_minimal_pastel_dreamy_landscape_illustr.png";
+  "/branding/assessments-hero-landscape.webp";
 
 const FEELING_VISUAL: Record<
   FeelingId,

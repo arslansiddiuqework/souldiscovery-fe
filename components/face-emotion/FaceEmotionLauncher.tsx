@@ -1,16 +1,29 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useCallback, useState } from "react";
+import dynamic from "next/dynamic";
 import { Button } from "@/components/ui/button";
 import { Camera } from "lucide-react";
-import { FaceEmotionModal } from "./FaceEmotionModal";
-import { warmupLandmarker } from "./mediapipeService";
+
+// The camera modal pulls in MediaPipe; load it only when it is needed.
+const FaceEmotionModal = dynamic(
+  () => import("./FaceEmotionModal").then((m) => m.FaceEmotionModal),
+  { ssr: false }
+);
 
 interface FaceEmotionLauncherProps {
   onMoodConfirmed: (score: number, mood: string) => void;
   className?: string;
   variant?: "default" | "destructive" | "outline" | "secondary" | "ghost" | "link";
   text?: string;
+}
+
+/**
+ * Prefetch the WASM runtime and face model (~7 MB) only when the visitor shows
+ * intent (hover, focus or touch on the button), not on every page load.
+ */
+function warmup() {
+  void import("./mediapipeService").then((m) => m.warmupLandmarker());
 }
 
 export function FaceEmotionLauncher({
@@ -20,11 +33,9 @@ export function FaceEmotionLauncher({
   text = "Use Camera Mood",
 }: FaceEmotionLauncherProps) {
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const [modalLoaded, setModalLoaded] = useState(false);
 
-  // Prefetch WASM + face model while the user is on the page
-  useEffect(() => {
-    warmupLandmarker();
-  }, []);
+  const onIntent = useCallback(() => warmup(), []);
 
   return (
     <>
@@ -32,9 +43,12 @@ export function FaceEmotionLauncher({
         type="button"
         variant={variant}
         className={className}
+        onPointerEnter={onIntent}
+        onFocus={onIntent}
+        onTouchStart={onIntent}
         onClick={() => {
-          // Kick warmup again in case idle callback hasn't run yet
-          warmupLandmarker();
+          warmup();
+          setModalLoaded(true);
           setIsModalOpen(true);
         }}
       >
@@ -42,11 +56,13 @@ export function FaceEmotionLauncher({
         {text}
       </Button>
 
-      <FaceEmotionModal
-        isOpen={isModalOpen}
-        onClose={() => setIsModalOpen(false)}
-        onConfirm={onMoodConfirmed}
-      />
+      {modalLoaded ? (
+        <FaceEmotionModal
+          isOpen={isModalOpen}
+          onClose={() => setIsModalOpen(false)}
+          onConfirm={onMoodConfirmed}
+        />
+      ) : null}
     </>
   );
 }

@@ -9,14 +9,14 @@ export const BRAND_CAPTION =
 export const BRAND_ASSET_VERSION = "7";
 
 /** Circular mark for nav / tab / app icons */
-export const BRAND_ICON_SRC = "/branding/soul-discovery-icon-circle.png";
+export const BRAND_ICON_SRC = "/branding/soul-discovery-icon-circle.webp";
 
 /** Full lockup artwork (icon + name + caption) */
 export const BRAND_LOGO_SRC = "/branding/soul-discovery-logo.png";
 
 /** Pastel landscape shared by Dashboard + Wellness Plan (tone differs in CSS) */
 export const BRAND_PASTEL_BACKGROUND_SRC =
-  "/branding/soul-discovery-pastel-background.png?v=4";
+  "/branding/soul-discovery-pastel-background.webp";
 
 export const BRAND_TITLE =
   "Soul Discovery – Mental Wellness & Professional Support";

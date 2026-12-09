@@ -29,12 +29,12 @@ export function PastelLandscapeBackground({
         !children && className
       )}
     >
-      {/* eslint-disable-next-line @next/next/no-img-element -- public PNG; avoid optimizer re-encode */}
+      {/* eslint-disable-next-line @next/next/no-img-element -- pre-sized WebP in public/ */}
       <img
         src={BRAND_PASTEL_BACKGROUND_SRC}
         alt=""
-        width={3840}
-        height={2160}
+        width={2560}
+        height={1440}
         decoding="async"
         fetchPriority="low"
         draggable={false}
