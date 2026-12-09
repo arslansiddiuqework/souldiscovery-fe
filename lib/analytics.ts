@@ -63,11 +63,14 @@ function gtag(): Gtag | null {
 }
 
 /**
- * Path as reported to analytics. The assessment-taking screen is reported
- * without its slug so GA never learns which assessment someone took.
+ * Path as reported to analytics. Assessment pages are reported without their
+ * slug so GA never learns which assessment someone viewed or took.
  */
 export function analyticsPath(pathname: string) {
   if (/^\/assessments\/[^/]+\/take\/?$/.test(pathname)) return "/assessments/take";
+  // Assessment landing pages: report without the slug too (privacy policy:
+  // GA never receives assessment names). Search Console covers per-page SEO.
+  if (/^\/assessments\/[^/]+\/?$/.test(pathname)) return "/assessments/page";
   return pathname;
 }
 

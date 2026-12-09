@@ -35,6 +35,8 @@ export const PUBLIC_ROUTES: { path: string; priority: number; changeFrequency: "
   { path: "/privacy", priority: 0.3, changeFrequency: "yearly" },
   { path: "/terms", priority: 0.3, changeFrequency: "yearly" },
   { path: "/cookies", priority: 0.3, changeFrequency: "yearly" },
+  { path: "/editorial-policy", priority: 0.4, changeFrequency: "yearly" },
+  { path: "/data-protection", priority: 0.3, changeFrequency: "yearly" },
 ];
 
 /** Signed-in app areas: kept out of search results. */

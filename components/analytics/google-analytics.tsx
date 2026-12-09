@@ -110,6 +110,7 @@ function sdClean(url) {
   try {
     var u = new URL(url);
     var p = u.pathname.replace(/^\\/assessments\\/[^/]+\\/take\\/?$/, '/assessments/take');
+    p = p.replace(/^\\/assessments\\/(?!take$|page$)[^/]+\\/?$/, '/assessments/page');
     return u.origin + p;
   } catch (e) { return ''; }
 }

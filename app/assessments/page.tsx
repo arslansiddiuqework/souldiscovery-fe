@@ -22,6 +22,7 @@ import {
   ComingSoonSection,
 } from "@/components/assessments/assessment-card";
 import { AssessmentIcon } from "@/components/assessments/assessment-icons";
+import { BreadcrumbJsonLd } from "@/components/seo/json-ld";
 import { NeedSupportNow } from "@/components/assessments/crisis-support";
 import { AssessmentLearnMoreModal } from "@/components/assessments/assessment-learn-more-modal";
 import { HelpMeChoose } from "@/components/assessments/help-me-choose";
@@ -326,6 +327,7 @@ export default function AssessmentCenterPage() {
 
   return (
     <div className="relative min-h-screen bg-[#FBF9FF] text-[#49263D]">
+      <BreadcrumbJsonLd name="Self-Check Assessments" path="/assessments" />
       <Suspense fallback={null}>
         <LearnParamSync onLearn={setLearnSlug} />
       </Suspense>

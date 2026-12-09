@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { CrisisLines } from "@/components/support/crisis-lines";
 import { FormEvent, useState } from "react";
 import { ArrowRight, Heart, Leaf, Mail, MapPin, Sparkles } from "lucide-react";
 import { BrandLogo } from "@/components/brand-logo";
@@ -45,6 +46,8 @@ const exploreLinks = [
 const supportLinks = [
   { label: "Terms & Conditions", href: "/terms" },
   { label: "Cookie Policy", href: "/cookies" },
+  { label: "Data Protection", href: "/data-protection" },
+  { label: "Editorial Policy", href: "/editorial-policy" },
   { label: "Help Center", href: "/help" },
 ];
 
@@ -586,7 +589,12 @@ export function Footer() {
             </div>
           </div>
 
-          <div className="relative z-10 mt-10 flex flex-col gap-2.5 border-t border-[#E65BA5]/12 pt-5 sm:mt-12 sm:flex-row sm:items-center sm:justify-between sm:gap-6 sm:pt-6">
+          <CrisisLines
+            compact
+            className="relative z-10 mt-10 rounded-2xl border border-[#E65BA5]/20 bg-white/[0.04] px-4 py-3 text-[#F9DCEB]/85"
+          />
+
+          <div className="relative z-10 mt-6 flex flex-col gap-2.5 border-t border-[#E65BA5]/12 pt-5 sm:flex-row sm:items-center sm:justify-between sm:gap-6 sm:pt-6">
             <p className="text-[12px] leading-none text-[#F9DCEB]/65">
               © 2026 Soul Discovery. All rights reserved.
             </p>

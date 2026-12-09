@@ -30,13 +30,17 @@ const FOOTER_ROUTES = new Set([
   "/privacy",
   "/terms",
   "/cookies",
+  "/editorial-policy",
+  "/data-protection",
   "/assessments",
 ]);
 
 function showFooter(pathname: string | null) {
   if (!pathname) return false;
   const normalized = pathname.length > 1 ? pathname.replace(/\/+$/, "") : pathname;
-  return FOOTER_ROUTES.has(normalized || "/");
+  if (FOOTER_ROUTES.has(normalized || "/")) return true;
+  // Public assessment landing pages (not the take flow or results).
+  return /^\/assessments\/(?!results$)[^/]+$/.test(normalized);
 }
 
 export function AppChrome({ children }: { children: React.ReactNode }) {
