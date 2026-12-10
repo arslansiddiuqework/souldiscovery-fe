@@ -32,15 +32,18 @@ import React from "react";
 import { useSession } from "@/lib/contexts/session-context";
 import { getMoodHistory, trackMood } from "@/lib/api/mood";
 import { useToast } from "@/components/ui/use-toast";
-import { VoiceModal } from "@/components/voice/VoiceModal";
 import { createChatSession } from "@/lib/api/chat";
-import { BreathingGame } from "@/components/games/breathing-game";
-import { ZenGarden } from "@/components/games/zen-garden";
-import { ForestGame } from "@/components/games/forest-game";
-import { OceanWaves } from "@/components/games/ocean-waves";
 import { X } from "lucide-react";
 import { FaceEmotionLauncher } from "@/components/face-emotion/FaceEmotionLauncher";
 import { SmallStepsSection } from "@/components/small-steps-section";
+import dynamic from "next/dynamic";
+
+// Shown only after a click, so they load on demand.
+const VoiceModal = dynamic(() => import("@/components/voice/VoiceModal").then((m) => m.VoiceModal), { ssr: false });
+const BreathingGame = dynamic(() => import("@/components/games/breathing-game").then((m) => m.BreathingGame), { ssr: false });
+const ZenGarden = dynamic(() => import("@/components/games/zen-garden").then((m) => m.ZenGarden), { ssr: false });
+const ForestGame = dynamic(() => import("@/components/games/forest-game").then((m) => m.ForestGame), { ssr: false });
+const OceanWaves = dynamic(() => import("@/components/games/ocean-waves").then((m) => m.OceanWaves), { ssr: false });
 
 export default function Home() {
   const router = useRouter();
@@ -405,6 +408,7 @@ export default function Home() {
                   })}
                 </div>
                 <Slider
+                  aria-label="Mood"
                   value={[emotion]}
                   onValueChange={(value) => {
                     setEmotion(value[0]);
@@ -635,14 +639,17 @@ export default function Home() {
         </DialogContent>
       </Dialog>
 
-      <VoiceModal
-        open={showVoiceModal}
-        onOpenChange={setShowVoiceModal}
-        sessionId={voiceSessionId}
-        onActivityTrigger={(type, reason) => handleActivityTrigger(type as any, reason)}
-        activityActive={!!stressPrompt}
-        onSessionChange={(newId) => setVoiceSessionId(newId)}
-      />
+      {/* Stays mounted once opened, so closing it can stop the microphone. */}
+      {(showVoiceModal || voiceSessionId) && (
+        <VoiceModal
+          open={showVoiceModal}
+          onOpenChange={setShowVoiceModal}
+          sessionId={voiceSessionId}
+          onActivityTrigger={(type, reason) => handleActivityTrigger(type as any, reason)}
+          activityActive={!!stressPrompt}
+          onSessionChange={(newId) => setVoiceSessionId(newId)}
+        />
+      )}
 
       {/* Activity Modal Overlay (shared with voice mode) */}
       {stressPrompt && (

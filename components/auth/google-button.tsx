@@ -1,6 +1,6 @@
 "use client";
 
-import { useGoogleLogin } from "@react-oauth/google";
+import { GoogleOAuthProvider, useGoogleLogin } from "@react-oauth/google";
 import { Button } from "@/components/ui/button";
 import { useState } from "react";
 import { Loader2 } from "lucide-react";
@@ -23,7 +23,25 @@ export function GoogleButton(props: GoogleButtonProps) {
   if (!clientId || !clientId.includes(".apps.googleusercontent.com")) {
     return null;
   }
-  return <GoogleButtonInner {...props} />;
+  return <GoogleButtonWithScript clientId={clientId} {...props} />;
+}
+
+/**
+ * Loads Google's sign-in script only where the button is shown, instead of on
+ * every page. The button stays disabled until the script is ready, because a
+ * click before then would do nothing.
+ */
+function GoogleButtonWithScript({
+  clientId,
+  disabled,
+  ...props
+}: GoogleButtonProps & { clientId: string }) {
+  const [ready, setReady] = useState(false);
+  return (
+    <GoogleOAuthProvider clientId={clientId} onScriptLoadSuccess={() => setReady(true)}>
+      <GoogleButtonInner {...props} disabled={disabled || !ready} />
+    </GoogleOAuthProvider>
+  );
 }
 
 function GoogleButtonInner({

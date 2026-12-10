@@ -7,7 +7,6 @@ import { Toaster } from "@/components/ui/toaster";
 import { GoogleAnalytics } from "@/components/analytics/google-analytics";
 import { ConsentBanner } from "@/components/analytics/consent-banner";
 import { Providers } from "@/components/providers";
-import { GoogleOAuthProvider } from "@react-oauth/google";
 import { ConnectedParticlesBackground } from "@/components/ui/connected-particles-background";
 import {
   BRAND_CAPTION,
@@ -110,11 +109,6 @@ export default function RootLayout({
 }: {
   children: React.ReactNode;
 }) {
-  const rawGoogleClientId = process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID?.trim() || "";
-  const googleClientId = rawGoogleClientId.includes(".apps.googleusercontent.com")
-    ? rawGoogleClientId
-    : "";
-
   const app = (
     <Providers>
       <div className="pointer-events-none fixed inset-0 z-0 overflow-hidden" aria-hidden>
@@ -182,11 +176,7 @@ export default function RootLayout({
             __html: JSON.stringify(structuredData).replace(/</g, "\\u003c"),
           }}
         />
-        {googleClientId ? (
-          <GoogleOAuthProvider clientId={googleClientId}>{app}</GoogleOAuthProvider>
-        ) : (
-          app
-        )}
+        {app}
       </body>
     </html>
   );

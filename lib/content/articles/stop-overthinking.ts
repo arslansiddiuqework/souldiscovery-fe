@@ -2,7 +2,7 @@ import type { Article } from "@/lib/content/blog";
 
 export const stopOverthinking: Article = {
   slug: "how-to-stop-overthinking",
-  seoTitle: "How to Stop Overthinking: 9 Techniques That Help",
+  seoTitle: "How to Stop Overthinking: 9 Techniques",
   metaDescription:
     "Why we overthink, how to tell rumination from problem-solving, and 9 practical techniques to stop overthinking, including worry time and grounding.",
   title: "How to stop overthinking: 9 techniques that actually help",

@@ -1,6 +1,6 @@
 # Clinician reviewer: brief, shortlist and outreach (Week 2, Days 8–10)
 
-Assessment pages stay `noindex` until a named, licensed clinician reviews them (see `lib/content/assessment-pages.ts`). This doc is everything needed to find that person.
+Condition-related assessment pages stay `noindex` until a named, licensed clinician reviews them; four everyday check-ins are already open to search, labeled "Not clinically reviewed" (see `lib/content/assessment-pages.ts`). This doc is everything needed to find that person.
 
 ## What the reviewer does
 
@@ -39,7 +39,7 @@ Freelance clinical content review typically costs about $50–150 per page, depe
 >
 > I run Soul Discovery (souldiscovery.online), a mental wellness app with free, non-diagnostic self-check-ins for stress, sleep, anger and daily wellbeing.
 >
-> We'd like a licensed clinician to review our assessment pages before we let search engines show them. Each page is about 600 words: what the check-in covers, who it's for, what it can't tell you, FAQs, crisis lines and sources (NHS, NIMH, WHO, APA). We're asking you to check accuracy and safety, suggest changes, and, if you're happy, be credited as the reviewer with your name, credentials and the review date.
+> We'd like a licensed clinician to review our assessment pages. Four everyday check-ins are already public and labeled as not clinically reviewed; we're keeping the condition-related pages out of search engines until they've been reviewed. Each page is about 600 words: what the check-in covers, who it's for, what it can't tell you, FAQs, crisis lines and sources (NHS, NIMH, WHO, APA). We're asking you to check accuracy and safety, suggest changes, and, if you're happy, be credited as the reviewer with your name, credentials and the review date.
 >
 > It's 5 pages to start (roughly 2–3 hours in total), with about 12 more and some articles over the next two months. We'd pay [rate] per page.
 >

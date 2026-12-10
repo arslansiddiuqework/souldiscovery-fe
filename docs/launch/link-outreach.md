@@ -5,7 +5,7 @@ Nothing has been sent. ⚑ You approve and send each email from your own address
 
 ## When to send
 
-**Wait until the check-in pages are clinically reviewed and indexable.** Counseling centers vet what they list. A page that says "Clinical review in progress" and isn't in Google is a weak pitch, and a rejection now makes a second ask harder. Once a clinician has reviewed the stress, sleep and daily well-being pages, send in small batches (3–4 per week).
+**Wait until the check-in pages are clinically reviewed.** They have been open to search engines since December 11, 2026, but counseling centers vet what they list. A page that says "Not clinically reviewed" is a weak pitch, and a rejection now makes a second ask harder. Once a clinician has reviewed the stress, sleep and daily well-being pages, send in small batches (3–4 per week).
 
 ## What we're offering (and what we're not)
 

@@ -56,6 +56,8 @@ People reaching for these tools are often doing so because human care is hard to
 
 **Bio:** [Founder name] is the founder of Soul Discovery, a free AI wellness companion with self-check-ins. *(Disclosure: the author builds an AI wellness product.)*
 
+**Hold until our own pages match it.** The draft says educational material about anxiety, depression or burnout should be clinician-reviewed. Our burnout guide is open to search and labeled "Not clinically reviewed", so an editor could call that out. Send after the review, or soften that paragraph.
+
 **Before sending:** check each fact against the sources in `lib/content/articles/is-ai-therapy-safe.ts`, and confirm the crisis handling described matches how the product currently works.
 
 ---

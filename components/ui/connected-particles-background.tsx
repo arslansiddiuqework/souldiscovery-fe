@@ -119,6 +119,7 @@ export function ConnectedParticlesBackground() {
     if (!ctx) return;
 
     let raf = 0;
+    let frame = 0;
     let width = 0;
     let height = 0;
     let dpr = 1;
@@ -187,7 +188,8 @@ export function ConnectedParticlesBackground() {
 
     const drawFrame = (time: number, animate: boolean) => {
       ctx.clearRect(0, 0, width, height);
-      updateMaskRects();
+      // Re-measuring the page is slow, so do it every 10th frame, not every one.
+      if (frame++ % 10 === 0) updateMaskRects();
 
       const maxDist = connectDist;
       const maxDistSq = maxDist * maxDist;

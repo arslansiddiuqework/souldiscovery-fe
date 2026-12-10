@@ -6,17 +6,18 @@ Nothing here is posted or submitted. Every item needs your approval first.
 
 | Page | Status | Indexable? |
 |---|---|---|
-| 4 live assessment pages (stress, sleep, anger, daily well-being) | Published | No: waiting for clinician review |
+| 4 live assessment pages (stress, sleep, anger, daily well-being) | Published | Yes, since December 11 |
 | 12 coming-soon assessment pages | Published | No: waiting for clinician review |
-| `/blog`, 2 pillar guides, editorial team author page | Published | No: waiting for clinician review |
+| `/blog`, editorial team author page, stress guide | Published | Yes, since December 11 |
+| Anxiety guide | Published | No: waiting for clinician review |
 | `/editorial-policy`, `/data-protection` | Published | Yes, in sitemap |
 
-Indexing switches on page by page when a clinician's name and review date are added (`review` in `lib/content/assessment-pages.ts` and in each article file). That also adds the page to the sitemap.
+The low-risk pages are indexable now. For the rest, indexing switches on page by page when a clinician's name and review date are added (`review` in `lib/content/assessment-pages.ts` and in each article file). That also adds the page to the sitemap.
 
 ## Request indexing (Search Console, ⚑ you are signed in)
 
 Do now:
-1. Sitemaps → resubmit `https://www.souldiscovery.online/sitemap.xml` (now 13 URLs).
+1. ~~Resubmit the sitemap~~ Done December 11 (24 URLs, read successfully).
 2. URL Inspection → Request indexing for `/editorial-policy` and `/data-protection`.
 
 Do after clinical review, for each reviewed page:
@@ -27,7 +28,7 @@ Don't request indexing for `noindex` pages. Google will report them as "Excluded
 
 ## Social drafts (⚑ you approve and post)
 
-Hold the article posts until the articles are reviewed. The check-in posts can go out now.
+The check-in and stress guide posts can go out now. Hold the anxiety guide post until it is reviewed.
 
 **LinkedIn: check-ins**
 > Most of us don't notice stress until it shows up as a headache, a short temper or a 3 a.m. wake-up.
@@ -45,9 +46,8 @@ Hold the article posts until the articles are reviewed. The check-in posts can g
 > Tired even after a full night? Sleep quality is about more than hours. Our free Sleep and Rest Check-In takes 4 minutes and needs no account. Link in bio. 🌙
 > #sleephealth #mentalwellness #selfcare
 
-**LinkedIn: stress guide (after review)**
+**LinkedIn: stress guide**
 > Stress doesn't always feel like stress. Our new guide covers the physical, emotional and behavioral signs, and the small, evidence-based changes that help.
-> Reviewed by [clinician name, credentials].
 > https://www.souldiscovery.online/blog/signs-of-stress
 
 **LinkedIn: anxiety guide (after review)**

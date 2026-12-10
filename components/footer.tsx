@@ -484,7 +484,7 @@ export function Footer() {
                 href="/about"
                 className="mt-4 inline-flex h-9 items-center gap-1.5 rounded-full border border-white/50 px-3.5 text-[13px] font-semibold text-white transition hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E65BA5]"
               >
-                Learn more
+                About Soul Discovery
                 <ArrowRight className="h-3.5 w-3.5" />
               </Link>
             </div>

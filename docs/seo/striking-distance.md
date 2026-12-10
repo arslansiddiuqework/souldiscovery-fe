@@ -1,8 +1,8 @@
 # Improving pages close to page one (positions 8–30)
 
-Status, December 10, 2026: **not run yet.** Search Console isn't signed in on this machine, so there was no ranking data to use. It's also too early: only the 13 core pages are indexable, because every assessment page and guide stays noindex until clinician review.
+Status, December 11, 2026: **checked, nothing to improve yet.** Search Console has two days of data and one query in this range ("soul discovery", position 29, 1 impression). See `day-50-review.md`.
 
-Run this once Search Console has at least 4 weeks of data after the reviewed pages go into the sitemap.
+Run this from January 8, 2027, when the low-risk pages will have been open to search for 4 weeks.
 
 ## 1. Pull the data (about 5 minutes, ⚑ needs your Search Console sign-in)
 
