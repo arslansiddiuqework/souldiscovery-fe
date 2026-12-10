@@ -5,7 +5,7 @@ import { ArrowRight, CheckCircle2, Clock, ListChecks, ShieldCheck, Users } from 
 import { getBackendApiUrl } from "@/lib/getBackendUrl";
 import { pageMetadata, SITE_URL } from "@/lib/site";
 import { BRAND_NAME } from "@/lib/branding";
-import { ASSESSMENT_PAGES, type AssessmentPageContent } from "@/lib/content/assessment-pages";
+import { ASSESSMENT_PAGES, isAssessmentIndexable, type AssessmentPageContent } from "@/lib/content/assessment-pages";
 import { JsonLd } from "@/components/seo/json-ld";
 import { CrisisLines } from "@/components/support/crisis-lines";
 import { AssessmentDirectory } from "@/components/assessments/assessment-directory";
@@ -78,8 +78,8 @@ export async function generateMetadata({
     // The /assessments layout sets a plain title, which drops the root
     // "%s | Soul Discovery" template for children, so set it in full here.
     title: { absolute: `${page.seoTitle} | ${BRAND_NAME}` },
-    // YMYL: only index once a named clinician has reviewed the page.
-    robots: page.review ? undefined : { index: false, follow: true },
+    // YMYL: higher-risk pages stay out of search until a clinician reviews them.
+    robots: isAssessmentIndexable(page) ? undefined : { index: false, follow: true },
   };
 }
 
@@ -280,8 +280,8 @@ export default async function AssessmentLandingPage({ params }: { params: { slug
               </p>
             ) : (
               <p>
-                Clinical review in progress. This page will show the reviewer&apos;s name and date once a licensed
-                clinician has reviewed it. See our <Link href="/editorial-policy" className="underline">editorial policy</Link>.
+                Not clinically reviewed. If a licensed clinician reviews this page, we&apos;ll show their name and the
+                review date here. See our <Link href="/editorial-policy" className="underline">editorial policy</Link>.
               </p>
             )}
             {page.lastUpdated ? <p className="mt-1">Last updated {formatDate(page.lastUpdated)}.</p> : null}

@@ -5,9 +5,10 @@
  * from the backend catalog at request time. This file holds the page copy,
  * FAQs and sources.
  *
- * YMYL rule: a page is only indexable once `review` names a real clinician
- * who has reviewed it. Until then it renders with `noindex` and stays out of
- * the sitemap.
+ * YMYL rule: a page is indexable once `review` names a real clinician who has
+ * reviewed it, or if it is on the low-risk list (INDEXABLE_WITHOUT_REVIEW),
+ * where it is labeled as not clinically reviewed. Everything else renders with
+ * `noindex` and stays out of the sitemap.
  */
 
 export type AssessmentSource = {
@@ -654,9 +655,22 @@ function comingSoonPages(): Record<string, AssessmentPageContent> {
   return Object.fromEntries(pages.map((p) => [p.slug, comingSoon(p)]));
 }
 
-/** Slugs whose page has been clinically reviewed and may be indexed. */
-export function reviewedAssessmentSlugs(): string[] {
+/** Everyday, non-diagnostic check-ins that may be indexed before clinical review. */
+const INDEXABLE_WITHOUT_REVIEW = new Set([
+  "stress-check-in",
+  "sleep-rest-check-in",
+  "anger-management",
+  "daily-wellbeing-reflection",
+]);
+
+/** Whether search engines may index this page. */
+export function isAssessmentIndexable(page: Pick<AssessmentPageContent, "slug" | "review">): boolean {
+  return Boolean(page.review) || INDEXABLE_WITHOUT_REVIEW.has(page.slug);
+}
+
+/** Slugs of the assessment pages listed in the sitemap. */
+export function indexableAssessmentSlugs(): string[] {
   return Object.values(ASSESSMENT_PAGES)
-    .filter((p) => p.review)
+    .filter(isAssessmentIndexable)
     .map((p) => p.slug);
 }

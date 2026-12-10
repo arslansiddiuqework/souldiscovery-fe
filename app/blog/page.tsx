@@ -4,7 +4,7 @@ import { ArrowRight } from "lucide-react";
 import { BreadcrumbJsonLd } from "@/components/seo/json-ld";
 import { InfoPageShell } from "@/components/marketing/info-page-shell";
 import { pageMetadata } from "@/lib/site";
-import { ARTICLES, AUTHORS, readingMinutes, reviewedArticleSlugs } from "@/lib/content/blog";
+import { ARTICLES, AUTHORS, readingMinutes, indexableArticleSlugs } from "@/lib/content/blog";
 
 export const metadata: Metadata = {
   ...pageMetadata({
@@ -13,8 +13,8 @@ export const metadata: Metadata = {
       "Clear, sourced guides on stress, anxiety, sleep and everyday mental wellness from the Soul Discovery editorial team.",
     path: "/blog",
   }),
-  // Keep the index out of search until at least one article is clinically reviewed.
-  robots: reviewedArticleSlugs().length > 0 ? undefined : { index: false, follow: true },
+  // Keep the index out of search until at least one article is indexable.
+  robots: indexableArticleSlugs().length > 0 ? undefined : { index: false, follow: true },
 };
 
 function formatDate(iso: string) {

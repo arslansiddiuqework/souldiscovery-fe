@@ -8,7 +8,7 @@ import { BRAND_NAME } from "@/lib/branding";
 export const metadata = pageMetadata({
   title: "Editorial Policy",
   description:
-    "How Soul Discovery writes, sources and clinically reviews its self-check assessments and mental wellness content.",
+    "How Soul Discovery writes, sources and reviews its self-check assessments and mental wellness content.",
   path: "/editorial-policy",
 });
 
@@ -26,7 +26,7 @@ export default function EditorialPolicyPage() {
         description="Mental health information should be accurate, honest about its limits and easy to understand. This is how we work toward that."
       >
         <LegalCard>
-          <p className="text-sm text-[#806A79]">Last updated: December 9, 2026</p>
+          <p className="text-sm text-[#806A79]">Last updated: December 11, 2026</p>
 
           <LegalSection title="What our content is (and isn't)">
             <p>
@@ -48,10 +48,14 @@ export default function EditorialPolicyPage() {
 
           <LegalSection title="Clinical review">
             <p>
-              Before an assessment page or health article is shown in search results, a licensed clinician reviews
-              it for accuracy and safety. Reviewed pages show the reviewer&apos;s name, credentials and the review
-              date. Pages still waiting for review are labeled &ldquo;Clinical review in progress&rdquo; and are
-              kept out of search engines until review is complete.
+              Some of our pages have not been reviewed by a licensed clinician. Those pages are labeled
+              &ldquo;Not clinically reviewed&rdquo;. Pages that have been reviewed show the reviewer&apos;s name,
+              credentials and the review date.
+            </p>
+            <p>
+              Everyday self-care content, such as stress, sleep and journaling, may appear in search results
+              before a clinician has reviewed it. Content about mental health conditions and other higher-risk
+              topics is kept out of search engines until review is complete.
             </p>
           </LegalSection>
 

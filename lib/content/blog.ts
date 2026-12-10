@@ -3,7 +3,8 @@
  * registered here. Bodies are Markdown (rendered with react-markdown).
  *
  * YMYL rule, same as assessment pages: an article is only indexable and
- * listed in the sitemap once `review` names a licensed clinician.
+ * listed in the sitemap once `review` names a licensed clinician, or if it is
+ * on the low-risk list (INDEXABLE_WITHOUT_REVIEW).
  */
 import type { AssessmentReview, AssessmentSource } from "@/lib/content/assessment-pages";
 import { anxietyStressWorry } from "@/lib/content/articles/anxiety-vs-stress-vs-worry";
@@ -53,7 +54,7 @@ export const AUTHORS: Record<string, Author> = {
     role: "Mental wellness writers and editors",
     bio: [
       "The Soul Discovery editorial team writes our guides and self-check pages. We base every article on public health sources such as the NHS, NIMH and the World Health Organization, and link to them so you can check our work.",
-      "Health articles are reviewed by a licensed clinician before they appear in search results. Each reviewed article shows the reviewer's name, credentials and review date. Read our editorial policy to learn how we work.",
+      "Articles that a licensed clinician has reviewed show the reviewer's name, credentials and review date. Articles that haven't been reviewed say so. Read our editorial policy to learn how we work.",
     ],
   },
 };
@@ -64,8 +65,21 @@ export function getArticle(slug: string) {
   return ARTICLES.find((a) => a.slug === slug);
 }
 
-export function reviewedArticleSlugs() {
-  return ARTICLES.filter((a) => a.review).map((a) => a.slug);
+/** Everyday self-care guides that may be indexed before clinical review. */
+const INDEXABLE_WITHOUT_REVIEW = new Set(
+  [signsOfStress, sleepQuality, burnoutVsStress, groundingTechnique, journalingPrompts, stopOverthinking].map(
+    (a) => a.slug
+  )
+);
+
+/** Whether search engines may index this article. */
+export function isArticleIndexable(article: Article): boolean {
+  return Boolean(article.review) || INDEXABLE_WITHOUT_REVIEW.has(article.slug);
+}
+
+/** Slugs of the articles listed in the sitemap. */
+export function indexableArticleSlugs() {
+  return ARTICLES.filter(isArticleIndexable).map((a) => a.slug);
 }
 
 export function readingMinutes(body: string) {

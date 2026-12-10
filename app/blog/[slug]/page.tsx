@@ -7,7 +7,7 @@ import { ArticleBody } from "@/components/blog/article-body";
 import { CrisisLines } from "@/components/support/crisis-lines";
 import { pageMetadata, SITE_URL } from "@/lib/site";
 import { BRAND_NAME } from "@/lib/branding";
-import { ARTICLES, AUTHORS, getArticle, readingMinutes } from "@/lib/content/blog";
+import { ARTICLES, AUTHORS, getArticle, isArticleIndexable, readingMinutes } from "@/lib/content/blog";
 import { ASSESSMENT_PAGES } from "@/lib/content/assessment-pages";
 
 export const dynamicParams = false;
@@ -32,8 +32,8 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
       publishedTime: article.publishedOn,
       modifiedTime: article.updatedOn,
     },
-    // YMYL: only index once a named clinician has reviewed the article.
-    robots: article.review ? undefined : { index: false, follow: true },
+    // YMYL: higher-risk articles stay out of search until a clinician reviews them.
+    robots: isArticleIndexable(article) ? undefined : { index: false, follow: true },
   };
 }
 
@@ -138,7 +138,7 @@ export default function ArticlePage({ params }: { params: { slug: string } }) {
                 </>
               ) : (
                 <>
-                  Clinical review in progress.{" "}
+                  Not clinically reviewed.{" "}
                   <Link href="/editorial-policy" className="underline underline-offset-2">How we review content</Link>
                 </>
               )}

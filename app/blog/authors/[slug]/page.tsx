@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { JsonLd } from "@/components/seo/json-ld";
 import { InfoPageShell } from "@/components/marketing/info-page-shell";
 import { pageMetadata, SITE_URL } from "@/lib/site";
-import { ARTICLES, AUTHORS, reviewedArticleSlugs } from "@/lib/content/blog";
+import { ARTICLES, AUTHORS, indexableArticleSlugs } from "@/lib/content/blog";
 
 export const dynamicParams = false;
 
@@ -21,7 +21,7 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
       description: `Articles and guides by the ${author.name}, and how we write and review mental wellness content.`,
       path: `/blog/authors/${author.slug}`,
     }),
-    robots: reviewedArticleSlugs().length > 0 ? undefined : { index: false, follow: true },
+    robots: indexableArticleSlugs().length > 0 ? undefined : { index: false, follow: true },
   };
 }
 
