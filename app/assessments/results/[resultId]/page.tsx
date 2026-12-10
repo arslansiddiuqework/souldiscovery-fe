@@ -236,11 +236,13 @@ export default function AssessmentResultsPage() {
           </div>
         ) : (
           <motion.main
-            className="relative mx-auto flex min-h-0 w-full max-w-[720px] flex-1 flex-col items-center justify-center"
+            className="relative mx-auto min-h-0 w-full flex-1 overflow-y-auto overflow-x-hidden"
             initial={reduceMotion ? false : { opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.4 }}
           >
+            {/* Centered when it fits, scrolls from the top when it doesn't. */}
+            <div className="relative mx-auto flex min-h-full w-full max-w-[720px] flex-col items-center justify-center py-4">
             <div
               aria-hidden
               className="pointer-events-none absolute left-1/2 top-[18%] h-64 w-64 -translate-x-1/2 rounded-full bg-[radial-gradient(circle,rgba(183,71,131,0.18),transparent_70%)] blur-2xl"
@@ -263,7 +265,12 @@ export default function AssessmentResultsPage() {
               />
             </div>
 
-            {/* Compact metric row — visual, not paragraphs */}
+            {scoring.interpretationSummary && (
+              <p className="relative mt-5 max-w-[52ch] px-2 text-center text-[15px] leading-relaxed text-[#49263D]">
+                {scoring.interpretationSummary}
+              </p>
+            )}
+
             <div className="relative mt-5 flex flex-wrap items-center justify-center gap-2">
               <span className="inline-flex items-center gap-1.5 rounded-full bg-white/90 px-3 py-1.5 text-[12px] font-bold text-[#49263D] ring-1 ring-[#EADCE5]">
                 <span className="h-2 w-2 rounded-full bg-[#287D58]" />
@@ -280,7 +287,7 @@ export default function AssessmentResultsPage() {
               )}
             </div>
 
-            {/* Short theme chips instead of essay blocks */}
+            {/* Theme chips */}
             <div className="relative mt-5 flex max-w-full flex-wrap justify-center gap-2 px-1">
               {chips.map((chip, i) => {
                 const className = cn(
@@ -346,6 +353,11 @@ export default function AssessmentResultsPage() {
                   History
                 </Link>
               )}
+            </div>
+
+            <p className="relative mt-6 max-w-[56ch] px-2 text-center text-[13px] leading-relaxed text-[#6B5364]">
+              {scoring.disclaimer || "This is a wellness reflection, not a diagnosis."}
+            </p>
             </div>
           </motion.main>
         )}

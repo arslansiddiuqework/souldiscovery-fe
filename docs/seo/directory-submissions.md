@@ -1,6 +1,6 @@
 # Directory submissions kit (Week 4, Days 22–25)
 
-Ready-to-paste copy for each listing. Nothing has been submitted.
+Ready-to-paste copy for each listing. Status: SaaSHub submitted; the rest not yet.
 ⚑ You create each account (Claude can't create accounts or enter passwords) and approve each submission. Once you're signed in, Claude can fill in the forms for you to review before you press Submit.
 
 ## Wording rule for every listing
@@ -35,7 +35,7 @@ The site uses the same wording: the feature formerly called "AI Therapy Assistan
 > Free mental wellness check-ins and an AI companion
 
 **Short description (≤160 characters)**
-> Soul Discovery is a free AI wellness companion: talk things through, track your mood, take 4-minute self-check-ins, and book a licensed psychologist if you want one.
+> Free AI wellness companion: talk things through, track your mood, take 4–6 minute self-check-ins, and book a licensed psychologist if you want one.
 
 **Medium description (about 80 words)**
 > Soul Discovery is a free, privacy-minded mental wellness app. Talk through stress and hard days with a warm AI companion, track your mood (including optional camera mood detection that runs entirely in your browser), and take free 4–6 minute check-ins for stress, sleep, anger and daily well-being, with no account needed. When you want human support, book a private online session with a licensed clinical psychologist. Soul Discovery is a wellness tool, not a replacement for therapy or emergency care.
@@ -56,9 +56,9 @@ The site uses the same wording: the feature formerly called "AI Therapy Assistan
 > mental wellness, mood tracker, AI companion, self-care, stress, sleep, journaling, well-being check-in, mental health app, mindfulness
 
 **"Alternative to" (for AlternativeTo and SaaSHub)**
-> Wysa, Headspace, Calm, Youper, Daylio, Earkick
+> Wysa, Headspace, Calm, Daylio
 
-Check each one is still active before adding it.
+Checked December 11, 2026. Youper and Earkick were dropped: both were reported missing from app stores, and their current status is unclear.
 
 **Screenshots to capture (1280×800, ⚑ or Claude from the live site)**
 1. Home page hero with the mood picker
@@ -70,13 +70,28 @@ Check each one is still active before adding it.
 
 ## Directory by directory
 
-### 1. AlternativeTo — alternativeto.net (free)
-- Add the app at alternativeto.net/software/new (requires an account).
-- Use: Name, URL, short description as the summary, long description as the description, license **Freemium**, platform **Online / Web**, the tags above.
-- After approval, open the Wysa, Daylio and Youper pages and "Suggest alternative" → Soul Discovery. That's where most traffic comes from.
+### 1. AlternativeTo — alternativeto.net (free; low priority)
+Checked against its FAQ on December 11, 2026:
+- **Links are usually nofollow**, and paying doesn't change that, so it's little help for rankings.
+- **The free queue holds several thousand apps**, and most won't be looked at for a very long time. Priority review costs a one-time fee; not recommended.
+- **Descriptions can't contain phone numbers, emails or links.** Don't paste the long description above: it has crisis numbers. Use the version below.
+- You need an account with a verified email. Choose "Suggest new application" in the top-right menu.
+- License **Freemium**, platform **Online / Web**, icon `public/branding/icon-512.png`.
 
-### 2. SaaSHub — saashub.com (free; paid options exist)
-- Submit at saashub.com/submit-a-product. The listing is reviewed by hand and can take a few weeks; a paid "verified" option is faster but isn't needed.
+**AlternativeTo description**
+> Soul Discovery is a mental wellness companion for everyday ups and downs. It combines an AI chat companion, mood tracking and short self-reflection check-ins, with optional online sessions with a licensed psychologist.
+>
+> - Talk things through with an AI companion that suggests small, practical next steps.
+> - Track your mood by tapping how you feel, or with optional camera mood detection that runs on your device. Video is never uploaded.
+> - Take free check-ins for stress, sleep, anger and daily well-being. They take 4–6 minutes, need no account, and aren't a diagnosis.
+> - Follow personalized wellness plans, daily missions and progress reports.
+>
+> The AI features are free. Soul Discovery is a wellness tool and doesn't replace professional care or emergency services.
+
+### 2. SaaSHub — saashub.com (free; paid options exist; do this one first)
+- **Submitted by the owner on December 11, 2026; awaiting approval.**
+- It shows a bot check, so ⚑ open it yourself at https://www.saashub.com/services/submit. Its form asks people, not AI agents, to submit. Sources disagree on whether its links are followed.
+- The listing is reviewed by hand and can take a few weeks; a paid "verified" option is faster but isn't needed.
 - Use: tagline, medium description, category **Health & Fitness** or **Mental Health**, the alternatives above.
 
 ### 3. There's An AI For That — theresanaiforthat.com (paid, about $49 one-time per third-party sources)
